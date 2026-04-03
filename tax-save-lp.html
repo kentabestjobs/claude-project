@@ -3,8 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>中小企業経営強化税制を活用した即時償却サポート｜元国税庁調査官監修</title>
-  <meta name="description" content="利益が出た期に有効な「中小企業経営強化税制」を活用し、1000万円からの事業導入で初年度の全額経費化（即時償却）をサポート。">
+  <title>中小企業経営強化税制｜即時償却で今期の法人税を最大100%削減｜元国税庁調査官監修</title>
+  <meta name="description" content="今期利益が出た中小企業向け。中小企業経営強化税制の即時償却で1,000万円〜の設備投資を初年度に全額経費化、法人税を最大ゼロに。元国税庁調査官監修・税務リスクなし。無料診断受付中。">
+  <!-- Google広告 / OGP -->
+  <meta name="keywords" content="中小企業経営強化税制,即時償却,節税,法人税,経費化,税制優遇,設備投資,節税対策,中小企業,税務リスク">
+  <meta property="og:title" content="中小企業経営強化税制｜即時償却で今期の法人税を最大100%削減">
+  <meta property="og:description" content="1,000万円〜の設備投資を初年度全額経費化。元国税庁調査官監修の安全な節税設計。無料診断受付中。">
+  <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Serif+JP:wght@400;700&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
@@ -176,6 +181,60 @@
         linear-gradient(160deg, rgba(53,121,102,0.04) 0%, transparent 50%),
         #FAFCFB;
     }
+
+    /* ── DARK SECTION ────────────────────── */
+    .sec.sec--dark {
+      background: #0C1E18;
+      border-bottom-color: rgba(255,255,255,0.07);
+    }
+    .sec.sec--dark::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.038) 1px, transparent 1px);
+      background-size: 30px 30px;
+      pointer-events: none;
+    }
+    .sec.sec--dark .sec-in { position: relative; z-index: 1; }
+    .sec.sec--dark .sec-label { color: rgba(80,215,155,0.85); }
+    .sec.sec--dark .sec-title { color: #DFF0EB; }
+    .sec.sec--dark .sec-desc { color: rgba(205,232,227,0.65); }
+    /* PROBLEM ダーク版 */
+    .sec--dark .prob-item {
+      background: rgba(255,255,255,0.055);
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+    .sec--dark .prob-item:hover { background: rgba(255,255,255,0.10); }
+    .sec--dark .prob-txt strong { color: #DFF0EB; }
+    .sec--dark .prob-txt p { color: rgba(205,232,227,0.65); }
+    .sec--dark .prob-bridge {
+      background: rgba(53,121,102,0.25);
+      border-color: rgba(80,200,150,0.32);
+    }
+    .sec--dark .prob-bridge p { color: rgba(205,232,227,0.72); }
+    .sec--dark .prob-bridge strong { color: #DFF0EB; }
+    /* CASES ダーク版（chart・note） */
+    .sec--dark .chart-wrap {
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(255,255,255,0.10);
+    }
+    .sec--dark .chart-title { color: #DFF0EB; }
+    .sec--dark .chart-sub { color: rgba(205,232,227,0.55); }
+    .sec--dark .cases-note { color: rgba(205,232,227,0.45); }
+    /* SUPERVISOR / MERIT / FLOW ダーク版（使用時対応） */
+    .sec--dark .sv-card { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.1); }
+    .sec--dark .sv-name { color: #DFF0EB; }
+    .sec--dark .sv-text { color: rgba(205,232,227,0.65); }
+    .sec--dark .sv-tag { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.1); color: rgba(205,232,227,0.65); }
+    .sec--dark .faq-item { background: rgba(255,255,255,0.055); }
+    .sec--dark .faq-q:hover { background: rgba(255,255,255,0.10); }
+    .sec--dark .faq-q-text { color: #DFF0EB; }
+    .sec--dark .faq-a { color: rgba(205,232,227,0.65); }
+    .sec--dark .faq-icon { color: rgba(205,232,227,0.4); }
+    /* ウォーム（クリーム）セクション */
+    .sec.sec--warm { background: #FEFCF6; }
+    /* スレートセクション */
+    .sec.sec--slate { background: #F0F5F9; }
+
     .sec-in { max-width: 760px; margin: 0 auto; }
     .sec-label {
       font-family: 'Lato', sans-serif;
@@ -417,9 +476,18 @@
     .cta-sec {
       padding: 96px 32px;
       background:
-        radial-gradient(ellipse 80% 60% at 50% 100%, rgba(53,121,102,0.08) 0%, transparent 60%),
-        linear-gradient(180deg, #FFFFFF 0%, #F0F7F5 100%);
+        radial-gradient(ellipse 80% 70% at 50% 110%, rgba(53,180,120,0.18) 0%, transparent 55%),
+        linear-gradient(155deg, #0C1E18 0%, #172E22 100%);
+      position: relative;
     }
+    .cta-sec::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.038) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+    .cta-sec .cta-in { position: relative; z-index: 1; }
     .cta-in {
       max-width: 640px; margin: 0 auto;
     }
@@ -542,6 +610,7 @@
     .fade { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
     .fade.visible { opacity: 1; transform: none; }
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 </head>
 <body>
 
@@ -549,7 +618,7 @@
 <header class="header">
   <div class="header-in">
     <div class="header-logo">HS<b>PROMOTION</b> — 節税サポート</div>
-    <a href="#cta" class="header-btn">無料相談を予約する →</a>
+    <a href="#cta" class="header-btn">無料で節税診断を受ける →</a>
   </div>
 </header>
 
@@ -558,17 +627,18 @@
   <div class="hero-in">
     <div class="badge">
       <span class="badge-dot"></span>
-      元国税庁調査官 監修
+      元国税庁調査官 監修｜税務リスクゼロの節税設計
     </div>
     <h1 class="hero-title">
-      1,000万円〜の事業導入で<br>
-      当期<em>全額経費化</em>の特例を<br>
-      活用してみませんか？
+      今期の法人税、<br>
+      <em>合法的にゼロ</em>にできます。<br>
+      <span style="font-size:clamp(18px,2.8vw,32px);color:var(--text-muted);">中小企業経営強化税制｜即時償却サポート</span>
     </h1>
     <p class="hero-sub">
-      「中小企業経営強化税制」を活用した即時償却サポート。<br>
-      利益が出た期に、税務リスクなく・確実に節税できる方法を<br>
-      元国税庁調査官の監修のもとご提案します。
+      1,000万円〜の設備投資を<strong>初年度に全額経費化</strong>することで、<br>
+      今期の課税所得を最大ゼロに圧縮できます。<br>
+      国が認めた正式な税制優遇措置を、元国税庁調査官の監修で<br>
+      <strong>税務調査でも否認されない</strong>安全なプランにして提案します。
     </p>
     <div class="hero-nums fade">
       <div class="hero-num">
@@ -585,21 +655,21 @@
       </div>
     </div>
     <a href="#cta" class="hero-cta">
-      適用可否を確認する（無料）
+      今すぐ無料で節税診断を受ける
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-        <path d="M3 8h10M9 4l4 4-4 4" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M3 8h10M9 4l4 4-4 4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </a>
-    <span class="hero-cta-note">※ 費用は一切かかりません。強引な勧誘もしません。</span>
+    <span class="hero-cta-note">※ 診断・相談は完全無料｜強引な勧誘なし｜守秘義務厳守</span>
   </div>
 </section>
 
 <!-- PROBLEM -->
-<section class="sec sec--tint">
+<section class="sec sec--dark">
   <div class="sec-in">
     <div class="sec-label">PROBLEM</div>
-    <h2 class="sec-title">こんなお悩みはありませんか？</h2>
-    <p class="sec-desc">利益が出た期に多くの経営者が直面する課題です。</p>
+    <h2 class="sec-title">今期、このまま高い法人税を払い続けますか？</h2>
+    <p class="sec-desc">利益が出るほど税負担が重くなる——多くの経営者が抱える悩みです。解決策はあります。</p>
     <div class="prob-list fade">
       <div class="prob-item">
         <div class="prob-ico">😩</div>
@@ -631,8 +701,9 @@
       </div>
     </div>
     <div class="prob-bridge fade">
-      <p>これらを全て解決するのが</p>
+      <p>これらを全て解決するのが——</p>
       <strong>「中小企業経営強化税制 × 即時償却サポート」</strong>
+      <p style="margin-top:12px;font-size:14px;">国が認めた合法制度で、<b style="color:var(--text)">今期の法人税を最大ゼロに。</b><br>相談・診断は完全無料で、まず「使えるかどうか」だけ確認できます。</p>
     </div>
   </div>
 </section>
@@ -665,11 +736,16 @@
         </div>
       </div>
     </div>
+    <div class="chart-wrap fade">
+      <div class="chart-title">年度別 経費計上額の推移（設備投資額 3,000万円の場合）</div>
+      <div class="chart-sub">通常の減価償却では節税効果が10年間に分散されますが、即時償却では初年度に集中します</div>
+      <canvas id="mechChart" height="120"></canvas>
+    </div>
   </div>
 </section>
 
 <!-- SIMULATION -->
-<section class="sec sec--tint">
+<section class="sec sec--slate">
   <div class="sec-in">
     <div class="sec-label">SIMULATION</div>
     <h2 class="sec-title">節税効果シミュレーション</h2>
@@ -762,6 +838,11 @@
       </div>
     </div>
 
+    <div class="chart-wrap fade">
+      <div class="chart-title">通常の減価償却 vs 即時償却　主要指標比較（万円）</div>
+      <div class="chart-sub">即時償却を活用することで課税所得・法人税がゼロになり、手元キャッシュが大幅に改善します</div>
+      <canvas id="simChart" height="100"></canvas>
+    </div>
     <p class="sim-note">※ 上記はあくまで試算例です。実際の節税効果は利益額・設備の種類・税率により異なります。詳しくは無料相談にてシミュレーションいたします。</p>
   </div>
 </section>
@@ -883,13 +964,15 @@
 </style>
 
 <!-- CASES -->
-<section class="sec sec--alt" id="cases">
+<section class="sec sec--dark" id="cases">
   <div class="sec-in cases-sec-in">
     <div class="sec-label">CASES</div>
     <h2 class="sec-title">事業別シミュレーション事例</h2>
     <p class="sec-desc">実際の導入事業をもとに、節税効果と事業収益イメージを具体的にご確認いただけます。</p>
 
-    <div class="cases-grid">
+    <div class="cases-carousel-wrap">
+      <div class="cases-grid" id="casesGrid">
+      <div class="cases-track" id="casesTrack">
 
       <!-- CASE 01 -->
       <div class="case-card fade">
@@ -990,6 +1073,22 @@
         </div>
       </div>
 
+      </div><!-- /cases-track -->
+      </div><!-- /cases-grid -->
+      <div class="cases-nav" id="casesNav">
+        <button class="cases-nav-btn" id="casesPrev" aria-label="前へ">&#8249;</button>
+        <div class="cases-dots">
+          <span class="cases-dot active" onclick="goCase(0)"></span>
+          <span class="cases-dot" onclick="goCase(1)"></span>
+          <span class="cases-dot" onclick="goCase(2)"></span>
+        </div>
+        <button class="cases-nav-btn" id="casesNext" aria-label="次へ">&#8250;</button>
+      </div>
+    </div><!-- /cases-carousel-wrap -->
+    <div class="chart-wrap fade" style="margin-top:32px">
+      <div class="chart-title">事業別 節税効果・収益比較（万円）</div>
+      <div class="chart-sub">3事業の「節税効果」と「5年累計収益イメージ」を導入費と比較</div>
+      <canvas id="casesChart" height="90"></canvas>
     </div>
     <p class="cases-note">※ 上記はシミュレーション事例です。実際の節税効果・事業収益は導入規模・市況・運用状況により異なります。</p>
   </div>
@@ -998,14 +1097,65 @@
 <style>
   .cases-sec-in { max-width: 1040px; }
 
+  .cases-carousel-wrap { position: relative; margin-bottom: 20px; }
+
   .cases-grid {
+    overflow: hidden;
+  }
+  .cases-track {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
-    margin-bottom: 20px;
   }
+
+  /* カルーセルナビ：デスクトップでは非表示 */
+  .cases-nav { display: none; }
+
   @media (max-width: 900px) {
-    .cases-grid { grid-template-columns: 1fr; max-width: 480px; margin-left: auto; margin-right: auto; }
+    .cases-track {
+      display: flex;
+      gap: 0;
+      transition: transform 0.38s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .case-card {
+      flex: 0 0 100%;
+      min-width: 100%;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    .cases-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .cases-nav-btn {
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      font-size: 26px; line-height: 1;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .cases-nav-btn:hover { background: var(--orange-dim); transform: scale(1.05); }
+    .cases-dots { display: flex; gap: 8px; align-items: center; }
+    .cases-dot {
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: var(--line);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      border: 1px solid rgba(53,121,102,0.2);
+    }
+    .cases-dot.active {
+      background: var(--orange);
+      transform: scale(1.25);
+      border-color: var(--orange);
+    }
   }
 
   .case-card {
@@ -1107,8 +1257,8 @@
 <section class="sec sec--alt">
   <div class="sec-in">
     <div class="sec-label">WHY US</div>
-    <h2 class="sec-title">私たちが選ばれる理由</h2>
-    <p class="sec-desc">元国税庁調査官が監修する、信頼と実績のサポートです。</p>
+    <h2 class="sec-title">税務リスクゼロで確実に節税できる、3つの理由</h2>
+    <p class="sec-desc">「グレーな節税はしたくない」——その不安を解消する体制が整っています。</p>
     <div class="merit-list">
       <div class="merit-item fade">
         <div class="merit-num">01</div>
@@ -1139,11 +1289,11 @@
 </section>
 
 <!-- FLOW -->
-<section class="sec sec--tint">
+<section class="sec sec--warm">
   <div class="sec-in">
     <div class="sec-label">FLOW</div>
-    <h2 class="sec-title">ご相談から導入までの流れ</h2>
-    <p class="sec-desc">最短4ステップで、節税効果を確定させます。</p>
+    <h2 class="sec-title">最短30日で節税効果を確定させるフロー</h2>
+    <p class="sec-desc">決算直前でも動ける、スピード対応の4ステップです。</p>
     <div class="flow-list fade">
       <div class="flow-item">
         <div class="flow-step-num"><span>STEP</span><span>01</span></div>
@@ -1211,7 +1361,7 @@
 </section>
 
 <!-- FAQ -->
-<section class="sec sec--tint">
+<section class="sec sec--slate">
   <div class="sec-in">
     <div class="sec-label">FAQ</div>
     <h2 class="sec-title">よくある質問</h2>
@@ -1264,10 +1414,10 @@
 <section class="cta-sec" id="cta">
   <div class="cta-in">
     <div class="cta-box fade">
-      <div class="cta-box-head">FREE CONSULTATION — まず無料で適用可否を診断します</div>
+      <div class="cta-box-head">FREE CONSULTATION — 今期の節税余地、30分で数字にします</div>
       <div class="cta-box-body">
-        <h2 class="cta-title">御社に節税余地があるか、<br>30分で明確にします。</h2>
-        <p class="cta-desc">診断後に必ず契約になるわけではありません。まずはお気軽にご相談ください。</p>
+        <h2 class="cta-title">まず「いくら節税できるか」<br>無料シミュレーションで確認しませんか？</h2>
+        <p class="cta-desc">診断後に契約が必須になることはありません。節税余地がないと判明した場合も費用ゼロ。<br>まずは数字を見てから判断ください。</p>
         <div class="form-row">
           <div class="fg"><label>会社名</label><input type="text" placeholder="株式会社〇〇"></div>
           <div class="fg"><label>お名前</label><input type="text" placeholder="山田 太郎"></div>
@@ -1278,7 +1428,7 @@
         </div>
         <div class="form-row">
           <div class="fg">
-            <label>今期の利益見込み</label>
+            <label>今期の課税前利益（概算）</label>
             <select>
               <option value="">選択してください</option>
               <option>1,000万円未満</option>
@@ -1299,11 +1449,11 @@
             </select>
           </div>
         </div>
-        <button class="form-submit" type="button">適用可否を確認する（無料）→</button>
+        <button class="form-submit" type="button">無料で節税シミュレーションを受ける →</button>
         <div class="cta-assure">
-          <span class="cta-assure-item">相談・診断料は無料</span>
-          <span class="cta-assure-item">強引な勧誘は一切しません</span>
-          <span class="cta-assure-item">守秘義務を厳守します</span>
+          <span class="cta-assure-item">✓ 相談・診断料は完全無料</span>
+          <span class="cta-assure-item">✓ 強引な勧誘は一切しません</span>
+          <span class="cta-assure-item">✓ 守秘義務を厳守します</span>
         </div>
       </div>
     </div>
@@ -1324,8 +1474,26 @@
 
 <!-- STICKY (mobile) -->
 <div class="sticky">
-  <a href="#cta">無料で節税診断を受ける →</a>
+  <a href="#cta">今すぐ無料で節税額を確認する →</a>
 </div>
+
+<style>
+  .chart-wrap {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 28px 28px 20px;
+    margin-top: 32px;
+  }
+  .chart-title {
+    font-size: 13px; font-weight: 700;
+    color: var(--text); margin-bottom: 4px;
+  }
+  .chart-sub {
+    font-size: 12px; color: var(--text-faint);
+    margin-bottom: 20px; line-height: 1.6;
+  }
+</style>
 
 <script>
   function toggleFaq(el) {
@@ -1337,6 +1505,172 @@
   }, { threshold: 0.08 });
 
   document.querySelectorAll('.fade').forEach(el => io.observe(el));
+
+  /* ── CASES CAROUSEL ─────────────────── */
+  (function() {
+    const track = document.getElementById('casesTrack');
+    const dots  = document.querySelectorAll('.cases-dot');
+    const total = 3;
+    let cur = 0;
+
+    function goCase(n) {
+      if (window.innerWidth > 900) return;
+      cur = ((n % total) + total) % total;
+      track.style.transform = `translateX(-${cur * 100}%)`;
+      dots.forEach((d, i) => d.classList.toggle('active', i === cur));
+    }
+
+    window.goCase = goCase;
+
+    document.getElementById('casesPrev')?.addEventListener('click', () => goCase(cur - 1));
+    document.getElementById('casesNext')?.addEventListener('click', () => goCase(cur + 1));
+
+    // タッチスワイプ
+    let tx = 0;
+    track?.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+    track?.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - tx;
+      if (Math.abs(dx) > 40) goCase(dx < 0 ? cur + 1 : cur - 1);
+    });
+
+    // リサイズ時にリセット
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 900) {
+        track.style.transform = '';
+      } else {
+        goCase(cur);
+      }
+    });
+  })();
+
+  /* ── CHART DEFAULTS ─────────────────── */
+  Chart.defaults.font.family = "'Noto Sans JP', sans-serif";
+  Chart.defaults.color = '#8AADA5';
+  const GRN      = 'rgba(53,121,102,0.85)';
+  const GRN_MUTE = 'rgba(138,173,165,0.65)';
+  const GOLD     = 'rgba(240,185,50,0.85)';
+  const GRID_CLR = 'rgba(53,121,102,0.07)';
+
+  /* ── CHART 1: 年度別経費計上額 ─────── */
+  new Chart(document.getElementById('mechChart'), {
+    type: 'bar',
+    data: {
+      labels: ['1年目','2年目','3年目','4年目','5年目','6年目','7年目','8年目','9年目','10年目'],
+      datasets: [
+        {
+          label: '通常の減価償却',
+          data: [300,300,300,300,300,300,300,300,300,300],
+          backgroundColor: GRN_MUTE,
+          borderRadius: 3,
+        },
+        {
+          label: '即時償却（中小企業経営強化税制）',
+          data: [3000,0,0,0,0,0,0,0,0,0],
+          backgroundColor: GRN,
+          borderRadius: 3,
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { labels: { font: { size: 12 }, color: '#4A6B62', boxWidth: 14 } },
+        tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${c.parsed.y.toLocaleString()}万円` } }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          grid: { color: GRID_CLR },
+          ticks: { callback: v => v.toLocaleString() + '万円', font: { size: 11 } }
+        },
+        x: { grid: { color: GRID_CLR }, ticks: { font: { size: 11 } } }
+      }
+    }
+  });
+
+  /* ── CHART 2: 主要指標比較（横棒） ─── */
+  new Chart(document.getElementById('simChart'), {
+    type: 'bar',
+    data: {
+      labels: ['課税所得', '法人税負担', '手元に残るキャッシュ'],
+      datasets: [
+        {
+          label: '通常の減価償却',
+          data: [2700, 810, 2190],
+          backgroundColor: GRN_MUTE,
+          borderRadius: 4,
+        },
+        {
+          label: '即時償却',
+          data: [0, 0, 3000],
+          backgroundColor: GRN,
+          borderRadius: 4,
+        }
+      ]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      plugins: {
+        legend: { labels: { font: { size: 12 }, color: '#4A6B62', boxWidth: 14 } },
+        tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${c.parsed.x.toLocaleString()}万円` } }
+      },
+      scales: {
+        x: {
+          beginAtZero: true,
+          grid: { color: GRID_CLR },
+          ticks: { callback: v => v.toLocaleString() + '万円', font: { size: 11 } }
+        },
+        y: { grid: { display: false }, ticks: { font: { size: 12 }, color: '#1A2E28' } }
+      }
+    }
+  });
+
+  /* ── CHART 3: 事業別比較（グループ棒） ─ */
+  new Chart(document.getElementById('casesChart'), {
+    type: 'bar',
+    data: {
+      labels: ['デジタルサイネージ', 'AI GPUサーバー', 'AIビーコン'],
+      datasets: [
+        {
+          label: '事業導入費',
+          data: [15000, 11000, 1100],
+          backgroundColor: GRN_MUTE,
+          borderRadius: 4,
+        },
+        {
+          label: '節税効果（当期）',
+          data: [4500, 3300, 330],
+          backgroundColor: GRN,
+          borderRadius: 4,
+        },
+        {
+          label: '事業収益イメージ（累計5年）',
+          data: [16500, 13750, 1320],
+          backgroundColor: GOLD,
+          borderRadius: 4,
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { labels: { font: { size: 12 }, color: '#4A6B62', boxWidth: 14 } },
+        tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${c.parsed.y.toLocaleString()}万円` } }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          grid: { color: GRID_CLR },
+          ticks: {
+            callback: v => v >= 10000 ? (v / 10000).toFixed(1).replace('.0','') + '億' : v.toLocaleString() + '万',
+            font: { size: 11 }
+          }
+        },
+        x: { grid: { display: false }, ticks: { font: { size: 12 }, color: '#1A2E28' } }
+      }
+    }
+  });
 </script>
 </body>
 </html>

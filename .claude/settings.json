@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "defaultMode": "default",
+    "allow": [
+      "Bash(npm run:*)",
+      "Bash(npx remotion:*)",
+      "Bash(open:*)",
+      "Read(src/**)",
+      "Read(public/**)",
+      "Read(.claude/**)",
+      "Write(src/**/*.tsx)",
+      "Edit(src/**/*.tsx)"
+    ],
+    "deny": [
+      "Bash(rm -rf:*)",
+      "Read(.env*)"
+    ]
+  },
+  "env": {
+    "REMOTION_PROJECT": "skills-demo"
+  }
+}

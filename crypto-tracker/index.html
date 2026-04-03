@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crypto Wallet Tracker</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0f1117;
+      color: #e2e8f0;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #1a1d27;
+      border-bottom: 1px solid #2d3148;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo span { color: #6c63ff; }
+
+    .price-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .price-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #252836;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .price-item .symbol {
+      font-weight: 700;
+      color: #a0aec0;
+    }
+
+    .price-item .value {
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .price-item .change {
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .change.up { color: #48bb78; }
+    .change.down { color: #fc8181; }
+
+    .coin-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .coin-btc { background: #f7931a; color: #fff; }
+    .coin-eth { background: #627eea; color: #fff; }
+    .coin-xrp { background: #00aae4; color: #fff; }
+    .coin-sol { background: #9945ff; color: #fff; }
+
+    .refresh-info {
+      font-size: 12px;
+      color: #718096;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #48bb78;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #a0aec0;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Portfolio Summary */
+    .portfolio-card {
+      background: linear-gradient(135deg, #1a1d27 0%, #1e2235 100%);
+      border: 1px solid #3d4166;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 28px;
+    }
+
+    .portfolio-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .portfolio-total-label {
+      font-size: 12px;
+      color: #718096;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .portfolio-total {
+      font-size: 36px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+
+    .portfolio-coins {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .portfolio-coin-item {
+      background: #0f1117;
+      border: 1px solid #2d3148;
+      border-radius: 8px;
+      padding: 12px 16px;
+      min-width: 110px;
+    }
+
+    .portfolio-coin-name {
+      font-size: 11px;
+      font-weight: 700;
+      color: #718096;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .portfolio-coin-amount {
+      font-size: 13px;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 2px;
+    }
+
+    .portfolio-coin-jpy {
+      font-size: 12px;
+      color: #a0aec0;
+    }
+
+    .portfolio-bar {
+      display: flex;
+      height: 6px;
+      border-radius: 3px;
+      overflow: hidden;
+      background: #2d3148;
+      margin-top: 16px;
+    }
+
+    .portfolio-bar-seg {
+      height: 100%;
+      transition: width 0.4s ease;
+    }
+
+    /* Add wallet form */
+    .add-wallet-card {
+      background: #1a1d27;
+      border: 1px solid #2d3148;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 28px;
+    }
+
+    .add-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .coin-select {
+      background: #252836;
+      border: 1px solid #3d4166;
+      color: #e2e8f0;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      min-width: 90px;
+    }
+
+    .addr-input {
+      flex: 1;
+      min-width: 240px;
+      background: #252836;
+      border: 1px solid #3d4166;
+      color: #e2e8f0;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: 'Courier New', monospace;
+    }
+
+    .addr-input::placeholder { color: #4a5568; }
+    .addr-input:focus, .coin-select:focus {
+      outline: none;
+      border-color: #6c63ff;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn:hover { opacity: 0.85; }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .btn-primary { background: #6c63ff; color: #fff; }
+    .btn-sm { padding: 6px 12px; font-size: 12px; }
+    .btn-refresh { background: #2d3748; color: #a0aec0; }
+    .btn-delete { background: #742a2a; color: #fc8181; }
+    .btn-copy { background: #2d3748; color: #a0aec0; }
+    .btn-copy.copied { background: #1a4731; color: #48bb78; }
+
+    /* Wallet list controls */
+    .wallet-list-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .refresh-timer {
+      font-size: 12px;
+      color: #4a5568;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .refresh-timer.refreshing { color: #6c63ff; }
+
+    /* Wallet cards */
+    .wallet-card {
+      background: #1a1d27;
+      border: 1px solid #2d3148;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      overflow: hidden;
+      transition: border-color 0.3s;
+    }
+
+    .wallet-card.refreshing {
+      border-color: #6c63ff44;
+    }
+
+    .wallet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      background: #252836;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .wallet-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .wallet-address {
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      color: #cbd5e0;
+    }
+
+    .wallet-label {
+      font-size: 12px;
+      color: #718096;
+      margin-top: 2px;
+    }
+
+    .wallet-meta {
+      font-size: 11px;
+      color: #4a5568;
+      margin-top: 2px;
+    }
+
+    .wallet-balance {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      text-align: right;
+    }
+
+    .wallet-balance-jpy {
+      font-size: 12px;
+      color: #718096;
+    }
+
+    .wallet-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Transaction table */
+    .tx-table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th {
+      background: #1e2130;
+      color: #718096;
+      font-weight: 600;
+      padding: 10px 16px;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px 16px;
+      border-top: 1px solid #1e2130;
+      white-space: nowrap;
+    }
+
+    tr:hover td { background: #1e2130; }
+
+    .tx-in { color: #48bb78; font-weight: 600; }
+    .tx-out { color: #fc8181; font-weight: 600; }
+
+    .tx-hash {
+      font-family: 'Courier New', monospace;
+      color: #6c63ff;
+      text-decoration: none;
+      font-size: 12px;
+    }
+
+    .tx-hash:hover { text-decoration: underline; }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: #4a5568;
+    }
+
+    .empty-state .icon { font-size: 36px; margin-bottom: 10px; }
+
+    .loading {
+      text-align: center;
+      padding: 30px;
+      color: #718096;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 2px solid #3d4166;
+      border-top-color: #6c63ff;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .error-msg {
+      background: #2d1b1b;
+      border: 1px solid #742a2a;
+      color: #fc8181;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      margin: 10px 16px;
+    }
+
+    /* Settings */
+    .settings-card {
+      background: #1a1d27;
+      border: 1px solid #2d3148;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 28px;
+    }
+
+    .settings-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .settings-label {
+      font-size: 13px;
+      color: #a0aec0;
+      min-width: 200px;
+    }
+
+    .key-input {
+      flex: 1;
+      min-width: 200px;
+      background: #252836;
+      border: 1px solid #3d4166;
+      color: #e2e8f0;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: 'Courier New', monospace;
+    }
+
+    .key-input:focus { outline: none; border-color: #6c63ff; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .badge-ok { background: #1a4731; color: #48bb78; }
+    .badge-ng { background: #2d1b1b; color: #fc8181; }
+
+    .page-btns {
+      display: flex;
+      gap: 6px;
+      padding: 12px 16px;
+      justify-content: center;
+    }
+
+    .page-btn {
+      background: #252836;
+      border: 1px solid #3d4166;
+      color: #a0aec0;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .page-btn.active { background: #6c63ff; border-color: #6c63ff; color: #fff; }
+    .page-btn:hover:not(.active) { background: #2d3748; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <span>◈</span> Crypto Wallet Tracker
+  </div>
+  <a href="tracer.html" style="background:#742a2a;color:#fc8181;border:1px solid #742a2a;padding:7px 14px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:600;">🔍 送金追跡ツール</a>
+  <div class="price-bar" id="priceBar">
+    <div class="price-item">
+      <div class="coin-icon coin-btc">₿</div>
+      <span class="symbol">BTC</span>
+      <span class="value" id="btcPrice">--</span>
+      <span class="change" id="btcChange">--</span>
+    </div>
+    <div class="price-item">
+      <div class="coin-icon coin-eth">Ξ</div>
+      <span class="symbol">ETH</span>
+      <span class="value" id="ethPrice">--</span>
+      <span class="change" id="ethChange">--</span>
+    </div>
+    <div class="price-item">
+      <div class="coin-icon coin-xrp">X</div>
+      <span class="symbol">XRP</span>
+      <span class="value" id="xrpPrice">--</span>
+      <span class="change" id="xrpChange">--</span>
+    </div>
+    <div class="price-item">
+      <div class="coin-icon coin-sol">◎</div>
+      <span class="symbol">SOL</span>
+      <span class="value" id="solPrice">--</span>
+      <span class="change" id="solChange">--</span>
+    </div>
+  </div>
+  <div class="refresh-info">
+    <div class="dot"></div>
+    <span id="lastUpdate">更新中...</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- Portfolio Summary -->
+  <div class="portfolio-card" id="portfolioCard" style="display:none">
+    <div class="portfolio-top">
+      <div>
+        <div class="portfolio-total-label">ポートフォリオ合計</div>
+        <div class="portfolio-total" id="portfolioTotal">¥--</div>
+      </div>
+    </div>
+    <div class="portfolio-coins" id="portfolioCoins"></div>
+    <div class="portfolio-bar" id="portfolioBar"></div>
+  </div>
+
+  <!-- API Settings -->
+  <div class="settings-card">
+    <div class="section-title">⚙ API設定</div>
+    <div class="settings-row">
+      <span class="settings-label">Etherscan API Key <span class="badge badge-ng" id="ethKeyBadge">未設定</span></span>
+      <input class="key-input" id="ethApiKey" type="password" placeholder="ETH履歴取得に必要（無料: etherscan.io/apis）">
+      <button class="btn btn-primary btn-sm" onclick="saveEthKey()">保存</button>
+    </div>
+    <div style="font-size:12px; color:#4a5568; margin-top:8px;">
+      ※ BTC・XRP・SOLはキー不要。ETHはEtherscanの無料APIキーを取得してください。
+    </div>
+  </div>
+
+  <!-- Add Wallet -->
+  <div class="add-wallet-card">
+    <div class="section-title">＋ ウォレット追加</div>
+    <div class="add-form">
+      <select class="coin-select" id="coinSelect">
+        <option value="BTC">BTC</option>
+        <option value="ETH">ETH</option>
+        <option value="XRP">XRP</option>
+        <option value="SOL">SOL</option>
+      </select>
+      <input class="addr-input" id="addrInput" type="text"
+        placeholder="ウォレットアドレスを入力">
+      <input class="addr-input" id="labelInput" type="text"
+        placeholder="ラベル（任意）" style="max-width:180px;">
+      <button class="btn btn-primary" onclick="addWallet()">追加</button>
+    </div>
+  </div>
+
+  <!-- Wallet List -->
+  <div class="wallet-list-header" id="walletListHeader" style="display:none">
+    <div class="section-title" style="margin-bottom:0">ウォレット一覧</div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span class="refresh-timer" id="refreshTimer">次回自動更新: 60s</span>
+      <button class="btn btn-refresh btn-sm" onclick="refreshAllWallets()">↻ 全て更新</button>
+    </div>
+  </div>
+
+  <div id="walletList">
+    <div class="empty-state">
+      <div class="icon">🔍</div>
+      <div>ウォレットアドレスを追加してください</div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+// ==================== State ====================
+let wallets = JSON.parse(localStorage.getItem('cw_wallets') || '[]');
+let ethApiKey = localStorage.getItem('cw_ethkey') || '';
+let prices = { BTC: null, ETH: null, XRP: null, SOL: null };
+let balanceMap = {}; // key -> { amount: number, unit: string }
+let autoRefreshTimer = 60;
+let autoRefreshInterval = null;
+
+const COIN_COLORS = {
+  BTC: '#f7931a',
+  ETH: '#627eea',
+  XRP: '#00aae4',
+  SOL: '#9945ff',
+};
+
+// ==================== Init ====================
+document.addEventListener('DOMContentLoaded', () => {
+  if (ethApiKey) {
+    document.getElementById('ethApiKey').value = ethApiKey;
+    document.getElementById('ethKeyBadge').textContent = '設定済み';
+    document.getElementById('ethKeyBadge').className = 'badge badge-ok';
+  }
+  fetchPrices();
+  renderWallets();
+  setInterval(fetchPrices, 30000);
+  startAutoRefresh();
+});
+
+// ==================== Auto Refresh ====================
+function startAutoRefresh() {
+  autoRefreshTimer = 60;
+  clearInterval(autoRefreshInterval);
+  autoRefreshInterval = setInterval(() => {
+    autoRefreshTimer--;
+    const el = document.getElementById('refreshTimer');
+    if (el) el.textContent = `次回自動更新: ${autoRefreshTimer}s`;
+    if (autoRefreshTimer <= 0) {
+      refreshAllWallets();
+      autoRefreshTimer = 60;
+    }
+  }, 1000);
+}
+
+async function refreshAllWallets() {
+  if (wallets.length === 0) return;
+  const el = document.getElementById('refreshTimer');
+  if (el) {
+    el.classList.add('refreshing');
+    el.textContent = '更新中...';
+  }
+  await Promise.allSettled(wallets.map(w => loadTransactions(w.coin, w.addr, true)));
+  autoRefreshTimer = 60;
+  if (el) {
+    el.classList.remove('refreshing');
+    el.textContent = `次回自動更新: 60s`;
+  }
+}
+
+// ==================== Settings ====================
+function saveEthKey() {
+  ethApiKey = document.getElementById('ethApiKey').value.trim();
+  localStorage.setItem('cw_ethkey', ethApiKey);
+  const badge = document.getElementById('ethKeyBadge');
+  if (ethApiKey) {
+    badge.textContent = '設定済み';
+    badge.className = 'badge badge-ok';
+    alert('ETH APIキーを保存しました。');
+  } else {
+    badge.textContent = '未設定';
+    badge.className = 'badge badge-ng';
+  }
+}
+
+// ==================== Prices ====================
+async function fetchPrices() {
+  try {
+    const res = await fetch(
+      'https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,ripple,solana&vs_currencies=jpy&include_24hr_change=true'
+    );
+    const data = await res.json();
+    prices.BTC = data.bitcoin;
+    prices.ETH = data.ethereum;
+    prices.XRP = data.ripple;
+    prices.SOL = data.solana;
+    updatePriceBar();
+    updatePortfolioSummary();
+    document.getElementById('lastUpdate').textContent =
+      '最終更新: ' + new Date().toLocaleTimeString('ja-JP');
+  } catch (e) {
+    document.getElementById('lastUpdate').textContent = '価格取得エラー';
+  }
+}
+
+function updatePriceBar() {
+  const map = {
+    BTC: ['btcPrice', 'btcChange', prices.BTC],
+    ETH: ['ethPrice', 'ethChange', prices.ETH],
+    XRP: ['xrpPrice', 'xrpChange', prices.XRP],
+    SOL: ['solPrice', 'solChange', prices.SOL],
+  };
+  for (const [, [priceId, changeId, data]] of Object.entries(map)) {
+    if (!data) continue;
+    document.getElementById(priceId).textContent =
+      '¥' + data.jpy.toLocaleString('ja-JP', { maximumFractionDigits: 0 });
+    const change = data.jpy_24h_change;
+    const el = document.getElementById(changeId);
+    el.textContent = (change >= 0 ? '+' : '') + change.toFixed(2) + '%';
+    el.className = 'change ' + (change >= 0 ? 'up' : 'down');
+  }
+}
+
+// ==================== Portfolio Summary ====================
+function updatePortfolioSummary() {
+  const byCoin = {};
+  for (const { amount, unit } of Object.values(balanceMap)) {
+    byCoin[unit] = (byCoin[unit] || 0) + amount;
+  }
+
+  const card = document.getElementById('portfolioCard');
+  if (Object.keys(byCoin).length === 0) {
+    card.style.display = 'none';
+    return;
+  }
+  card.style.display = 'block';
+
+  let totalJpy = 0;
+  const coinDetails = [];
+  for (const [coin, amount] of Object.entries(byCoin)) {
+    const price = getPriceForUnit(coin);
+    const jpy = price != null ? amount * price : null;
+    if (jpy != null) totalJpy += jpy;
+    coinDetails.push({ coin, amount, jpy });
+  }
+
+  document.getElementById('portfolioTotal').textContent =
+    '¥' + totalJpy.toLocaleString('ja-JP', { maximumFractionDigits: 0 });
+
+  document.getElementById('portfolioCoins').innerHTML = coinDetails.map(({ coin, amount, jpy }) => `
+    <div class="portfolio-coin-item">
+      <div class="portfolio-coin-name" style="color:${COIN_COLORS[coin] || '#718096'}">${coin}</div>
+      <div class="portfolio-coin-amount">${formatCoinAmount(coin, amount)}</div>
+      <div class="portfolio-coin-jpy">${jpy != null ? '¥' + jpy.toLocaleString('ja-JP', { maximumFractionDigits: 0 }) : '--'}</div>
+    </div>
+  `).join('');
+
+  // Proportional color bar
+  const barEl = document.getElementById('portfolioBar');
+  if (totalJpy > 0) {
+    barEl.innerHTML = coinDetails
+      .filter(c => c.jpy != null && c.jpy > 0)
+      .map(({ coin, jpy }) => {
+        const pct = (jpy / totalJpy * 100).toFixed(1);
+        return `<div class="portfolio-bar-seg" style="width:${pct}%;background:${COIN_COLORS[coin] || '#718096'}" title="${coin}: ${pct}%"></div>`;
+      }).join('');
+  }
+}
+
+function formatCoinAmount(coin, amount) {
+  if (coin === 'BTC') return amount.toFixed(8);
+  if (coin === 'XRP' || coin === 'SOL') return amount.toFixed(4);
+  return amount.toFixed(6);
+}
+
+// ==================== Wallet CRUD ====================
+function addWallet() {
+  const coin = document.getElementById('coinSelect').value;
+  const addr = document.getElementById('addrInput').value.trim();
+  const label = document.getElementById('labelInput').value.trim();
+
+  if (!addr) { alert('アドレスを入力してください。'); return; }
+  if (wallets.find(w => w.coin === coin && w.addr === addr)) {
+    alert('このアドレスは既に追加されています。'); return;
+  }
+
+  wallets.push({ coin, addr, label, addedAt: Date.now() });
+  localStorage.setItem('cw_wallets', JSON.stringify(wallets));
+  document.getElementById('addrInput').value = '';
+  document.getElementById('labelInput').value = '';
+  renderWallets();
+}
+
+function removeWallet(coin, addr) {
+  if (!confirm('このウォレットを削除しますか？')) return;
+  wallets = wallets.filter(w => !(w.coin === coin && w.addr === addr));
+  localStorage.setItem('cw_wallets', JSON.stringify(wallets));
+  const key = coin + '_' + addr;
+  delete balanceMap[key];
+  delete window['pg_' + key.replace(/[^a-z0-9]/gi, '_')];
+  renderWallets();
+  updatePortfolioSummary();
+}
+
+function copyAddr(btn, addr) {
+  navigator.clipboard.writeText(addr).then(() => {
+    btn.textContent = '✓ コピー済';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = '📋';
+      btn.classList.remove('copied');
+    }, 1500);
+  }).catch(() => {
+    alert('コピーに失敗しました');
+  });
+}
+
+// ==================== Render ====================
+function renderWallets() {
+  const container = document.getElementById('walletList');
+  const header = document.getElementById('walletListHeader');
+
+  if (wallets.length === 0) {
+    container.innerHTML = `<div class="empty-state"><div class="icon">🔍</div><div>ウォレットアドレスを追加してください</div></div>`;
+    header.style.display = 'none';
+    return;
+  }
+
+  header.style.display = 'flex';
+  container.innerHTML = wallets.map(w => buildWalletCard(w)).join('');
+  wallets.forEach(w => loadTransactions(w.coin, w.addr));
+}
+
+function buildWalletCard(w) {
+  const key = w.coin + '_' + w.addr;
+  const shortAddr = w.addr.length > 20
+    ? w.addr.slice(0, 10) + '...' + w.addr.slice(-8)
+    : w.addr;
+  const iconClass = 'coin-' + w.coin.toLowerCase();
+  const iconText = { BTC: '₿', ETH: 'Ξ', XRP: 'X', SOL: '◎' }[w.coin] || w.coin[0];
+
+  return `
+    <div class="wallet-card" id="card_${key}">
+      <div class="wallet-header">
+        <div class="wallet-info">
+          <div class="coin-icon ${iconClass}">${iconText}</div>
+          <div>
+            <div class="wallet-address">${shortAddr}</div>
+            ${w.label ? `<div class="wallet-label">${escHtml(w.label)}</div>` : ''}
+            <div class="wallet-meta">追加日: ${new Date(w.addedAt).toLocaleDateString('ja-JP')}</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+          <div>
+            <div class="wallet-balance" id="bal_${key}">--</div>
+            <div class="wallet-balance-jpy" id="balJpy_${key}"></div>
+          </div>
+          <div class="wallet-actions">
+            <button class="btn btn-refresh btn-sm" onclick="loadTransactions('${w.coin}','${escHtml(w.addr)}')">↻</button>
+            <button class="btn btn-copy btn-sm" onclick="copyAddr(this,'${escHtml(w.addr)}')">📋</button>
+            <button class="btn btn-delete btn-sm" onclick="removeWallet('${w.coin}','${escHtml(w.addr)}')">削除</button>
+          </div>
+        </div>
+      </div>
+      <div id="tx_${key}">
+        <div class="loading"><span class="spinner"></span>読み込み中...</div>
+      </div>
+    </div>
+  `;
+}
+
+// ==================== Transaction Loaders ====================
+async function loadTransactions(coin, addr, silent = false) {
+  const key = coin + '_' + addr;
+  const txDiv = document.getElementById('tx_' + key);
+  const card = document.getElementById('card_' + key);
+  if (!txDiv) return;
+
+  if (!silent) {
+    txDiv.innerHTML = '<div class="loading"><span class="spinner"></span>読み込み中...</div>';
+  } else {
+    card?.classList.add('refreshing');
+  }
+
+  try {
+    if (coin === 'BTC') await loadBTC(addr, key);
+    else if (coin === 'ETH') await loadETH(addr, key);
+    else if (coin === 'XRP') await loadXRP(addr, key);
+    else if (coin === 'SOL') await loadSOL(addr, key);
+  } catch (e) {
+    if (!silent) {
+      txDiv.innerHTML = `<div class="error-msg">❌ 取得エラー: ${escHtml(e.message)}</div>`;
+    }
+  } finally {
+    card?.classList.remove('refreshing');
+  }
+}
+
+// --- BTC ---
+async function loadBTC(addr, key) {
+  const [addrRes, txRes] = await Promise.all([
+    fetch(`https://blockstream.info/api/address/${addr}`),
+    fetch(`https://blockstream.info/api/address/${addr}/txs`)
+  ]);
+
+  if (!addrRes.ok) throw new Error(`アドレス情報取得失敗 (${addrRes.status})`);
+  const addrData = await addrRes.json();
+  const txData = txRes.ok ? await txRes.json() : [];
+
+  const balSat = addrData.chain_stats.funded_txo_sum - addrData.chain_stats.spent_txo_sum;
+  const balBTC = balSat / 1e8;
+  updateBalance(key, balBTC.toFixed(8) + ' BTC', prices.BTC ? balBTC * prices.BTC.jpy : null, balBTC, 'BTC');
+
+  const txs = txData.map(tx => {
+    const inputAddrs = tx.vin.flatMap(v => v.prevout?.scriptpubkey_address ? [v.prevout.scriptpubkey_address] : []);
+    const isSender = inputAddrs.includes(addr);
+    let amount = 0;
+    if (isSender) {
+      tx.vout.forEach(o => {
+        if (o.scriptpubkey_address && o.scriptpubkey_address !== addr) amount += o.value;
+      });
+      amount = -(amount / 1e8);
+    } else {
+      tx.vout.forEach(o => {
+        if (o.scriptpubkey_address === addr) amount += o.value;
+      });
+      amount = amount / 1e8;
+    }
+    return {
+      hash: tx.txid,
+      time: tx.status.confirmed ? tx.status.block_time * 1000 : null,
+      amount,
+      unit: 'BTC',
+      confirmed: tx.status.confirmed,
+      explorer: `https://blockstream.info/tx/${tx.txid}`
+    };
+  });
+
+  renderTxTable(key, txs);
+}
+
+// --- ETH ---
+async function loadETH(addr, key) {
+  if (!ethApiKey) {
+    document.getElementById('tx_' + key).innerHTML =
+      '<div class="error-msg">⚠ ETHの履歴取得にはEtherscan APIキーが必要です。上部の設定欄で入力してください。</div>';
+    try {
+      const r = await fetch(`https://api.etherscan.io/api?module=account&action=balance&address=${addr}&tag=latest`);
+      const d = await r.json();
+      if (d.status === '1') {
+        const balETH = parseInt(d.result) / 1e18;
+        updateBalance(key, balETH.toFixed(6) + ' ETH', prices.ETH ? balETH * prices.ETH.jpy : null, balETH, 'ETH');
+      }
+    } catch(e) {}
+    return;
+  }
+
+  const [balRes, txRes] = await Promise.all([
+    fetch(`https://api.etherscan.io/api?module=account&action=balance&address=${addr}&tag=latest&apikey=${ethApiKey}`),
+    fetch(`https://api.etherscan.io/api?module=account&action=txlist&address=${addr}&startblock=0&endblock=99999999&sort=desc&apikey=${ethApiKey}`)
+  ]);
+
+  const balData = await balRes.json();
+  const txData = await txRes.json();
+
+  if (balData.status === '1') {
+    const balETH = parseInt(balData.result) / 1e18;
+    updateBalance(key, balETH.toFixed(6) + ' ETH', prices.ETH ? balETH * prices.ETH.jpy : null, balETH, 'ETH');
+  }
+
+  if (txData.status !== '1' && txData.message !== 'No transactions found') {
+    throw new Error(txData.message || 'Etherscan APIエラー');
+  }
+
+  const txs = (txData.result || []).slice(0, 50).map(tx => {
+    const isSender = tx.from.toLowerCase() === addr.toLowerCase();
+    const amountETH = parseInt(tx.value) / 1e18;
+    return {
+      hash: tx.hash,
+      time: parseInt(tx.timeStamp) * 1000,
+      amount: isSender ? -amountETH : amountETH,
+      unit: 'ETH',
+      confirmed: true,
+      explorer: `https://etherscan.io/tx/${tx.hash}`
+    };
+  });
+
+  renderTxTable(key, txs);
+}
+
+// --- XRP ---
+async function loadXRP(addr, key) {
+  const [balRes, txRes] = await Promise.all([
+    fetch(`https://data.ripple.com/v2/accounts/${addr}/balances`),
+    fetch(`https://data.ripple.com/v2/accounts/${addr}/transactions?limit=50&descending=true`)
+  ]);
+
+  if (!balRes.ok) throw new Error(`XRPアドレス情報取得失敗 (${balRes.status})`);
+  const balData = await balRes.json();
+  const txData = txRes.ok ? await txRes.json() : { transactions: [] };
+
+  const xrpBal = balData.balances?.find(b => b.currency === 'XRP');
+  if (xrpBal) {
+    const balXRP = parseFloat(xrpBal.value);
+    updateBalance(key, balXRP.toFixed(4) + ' XRP', prices.XRP ? balXRP * prices.XRP.jpy : null, balXRP, 'XRP');
+  }
+
+  const txs = (txData.transactions || []).map(item => {
+    const tx = item.tx;
+    const meta = item.meta;
+    if (tx.TransactionType !== 'Payment') return null;
+    const isSender = tx.Account === addr;
+    let amountXRP = typeof tx.Amount === 'string' ? parseInt(tx.Amount) / 1e6 : 0;
+    if (meta?.delivered_amount && typeof meta.delivered_amount === 'string') {
+      amountXRP = parseInt(meta.delivered_amount) / 1e6;
+    }
+    return {
+      hash: tx.hash,
+      time: item.date ? new Date(item.date).getTime() : null,
+      amount: isSender ? -amountXRP : amountXRP,
+      unit: 'XRP',
+      confirmed: true,
+      explorer: `https://livenet.xrpl.org/transactions/${tx.hash}`
+    };
+  }).filter(Boolean);
+
+  renderTxTable(key, txs);
+}
+
+// --- SOL ---
+async function loadSOL(addr, key) {
+  const RPC = 'https://api.mainnet-beta.solana.com';
+
+  const rpc = (method, params) => fetch(RPC, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params })
+  }).then(r => r.json());
+
+  // Balance
+  const balData = await rpc('getBalance', [addr]);
+  if (balData.error) throw new Error(balData.error.message);
+  const balSOL = balData.result.value / 1e9;
+  updateBalance(key, balSOL.toFixed(6) + ' SOL', prices.SOL ? balSOL * prices.SOL.jpy : null, balSOL, 'SOL');
+
+  // Recent signatures
+  const sigData = await rpc('getSignaturesForAddress', [addr, { limit: 20 }]);
+  const sigs = sigData.result || [];
+
+  // Fetch each transaction for amount
+  const txDetails = await Promise.allSettled(
+    sigs.map(sig => rpc('getTransaction', [sig.signature, { encoding: 'json', maxSupportedTransactionVersion: 0 }]))
+  );
+
+  const txs = sigs.map((sig, i) => {
+    let amount = 0;
+    const r = txDetails[i];
+    if (r.status === 'fulfilled' && r.value.result) {
+      const tx = r.value.result;
+      const keys = tx.transaction.message.accountKeys;
+      const idx = keys.indexOf(addr);
+      if (idx >= 0) {
+        const pre = tx.meta.preBalances[idx];
+        const post = tx.meta.postBalances[idx];
+        amount = (post - pre) / 1e9;
+      }
+    }
+    return {
+      hash: sig.signature,
+      time: sig.blockTime ? sig.blockTime * 1000 : null,
+      amount,
+      unit: 'SOL',
+      confirmed: !sig.err,
+      explorer: `https://solscan.io/tx/${sig.signature}`
+    };
+  });
+
+  renderTxTable(key, txs);
+}
+
+// ==================== Helpers ====================
+function updateBalance(key, balText, jpyAmount, rawAmount, unit) {
+  const el = document.getElementById('bal_' + key);
+  const jpyEl = document.getElementById('balJpy_' + key);
+  if (el) el.textContent = balText;
+  if (jpyEl && jpyAmount != null) {
+    jpyEl.textContent = '≈ ¥' + jpyAmount.toLocaleString('ja-JP', { maximumFractionDigits: 0 });
+  }
+  if (rawAmount !== undefined && unit) {
+    balanceMap[key] = { amount: rawAmount, unit };
+    updatePortfolioSummary();
+  }
+}
+
+function renderTxTable(key, txs) {
+  const el = document.getElementById('tx_' + key);
+  if (!el) return;
+
+  if (txs.length === 0) {
+    el.innerHTML = '<div class="empty-state"><div class="icon">📭</div><div>取引履歴がありません</div></div>';
+    return;
+  }
+
+  const PAGE = 20;
+  const fnName = 'pg_' + key.replace(/[^a-z0-9]/gi, '_');
+
+  function render(p) {
+    const slice = txs.slice(p * PAGE, (p + 1) * PAGE);
+    const totalPages = Math.ceil(txs.length / PAGE);
+
+    const rows = slice.map(tx => {
+      const sign = tx.amount >= 0 ? '+' : '';
+      const cls = tx.amount >= 0 ? 'tx-in' : 'tx-out';
+      const dir = tx.amount >= 0 ? '受信' : '送信';
+      const timeStr = tx.time ? new Date(tx.time).toLocaleString('ja-JP') : '未承認';
+      const hashShort = tx.hash.slice(0, 10) + '...' + tx.hash.slice(-6);
+      const price = getPriceForUnit(tx.unit);
+      const jpyAmt = price != null
+        ? '¥' + Math.abs(tx.amount * price).toLocaleString('ja-JP', { maximumFractionDigits: 0 })
+        : '';
+      return `<tr>
+        <td>${timeStr}</td>
+        <td class="${cls}">${dir}</td>
+        <td class="${cls}">${sign}${Math.abs(tx.amount).toFixed(6)} ${tx.unit}</td>
+        <td style="color:#718096;font-size:12px;">${jpyAmt}</td>
+        <td><a class="tx-hash" href="${tx.explorer}" target="_blank" rel="noopener">${hashShort} ↗</a></td>
+        <td style="font-size:11px;color:${tx.confirmed ? '#48bb78' : '#ecc94b'}">${tx.confirmed ? '確認済' : '未承認'}</td>
+      </tr>`;
+    }).join('');
+
+    const pagination = totalPages > 1
+      ? `<div class="page-btns">${
+          Array.from({ length: totalPages }, (_, i) =>
+            `<button class="page-btn${i === p ? ' active' : ''}" onclick="${fnName}(${i})">${i + 1}</button>`
+          ).join('')
+        }</div>`
+      : '';
+
+    el.innerHTML = `
+      <div class="tx-table-wrap">
+        <table>
+          <thead><tr>
+            <th>日時</th><th>種類</th><th>金額</th><th>JPY概算</th><th>TX Hash</th><th>状態</th>
+          </tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+      ${pagination}
+    `;
+  }
+
+  window[fnName] = render;
+  render(0);
+}
+
+function getPriceForUnit(unit) {
+  return prices[unit]?.jpy ?? null;
+}
+
+function escHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+</script>
+</body>
+</html>

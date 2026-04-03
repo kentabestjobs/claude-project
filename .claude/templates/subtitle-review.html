@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STEP 3 字幕レビュー - {{CNT}} {{TITLE}}</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #1a1a2e; color: #fff; padding: 20px; }
+    h1 { text-align: center; margin-bottom: 8px; font-size: 1.6em; }
+    .meta { text-align: center; color: #aaa; font-size: 0.9em; margin-bottom: 16px; }
+    /* サマリー（固定） */
+    .summary { position: fixed; top: 12px; right: 12px; background: #16213e; padding: 10px 16px; border-radius: 8px; border: 2px solid #4cc9f0; box-shadow: 0 2px 8px rgba(0,0,0,0.3); z-index: 100; font-size: 0.85em; }
+    .summary span { font-weight: bold; }
+    .s-line { color: #ea4335; }
+    .s-bal { color: #ff9800; }
+    .s-rot { color: #9c27b0; }
+    /* フィルター */
+    .filters { display: flex; gap: 8px; margin-bottom: 16px; justify-content: center; flex-wrap: wrap; }
+    .fbtn { padding: 6px 14px; border: 2px solid #444; border-radius: 6px; background: transparent; color: #ccc; font-size: 0.8em; font-weight: 600; cursor: pointer; }
+    .fbtn:hover { background: #333; }
+    .fbtn.active { border-color: #4cc9f0; background: rgba(76,201,240,0.15); color: #4cc9f0; }
+    /* グリッド */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; max-width: 1400px; margin: 0 auto; }
+    .section-label { grid-column: 1 / -1; background: #16213e; padding: 10px 16px; border-radius: 8px; font-weight: 700; color: #4cc9f0; font-size: 1em; margin-top: 8px; }
+    /* カード */
+    .card { position: relative; border-radius: 10px; overflow: hidden; background: #000; cursor: pointer; transition: transform 0.2s; }
+    .card:hover { transform: scale(1.02); }
+    .card.line-ng { outline: 3px solid #ea4335; }
+    .card.balance-ng { outline: 3px solid #ff9800; }
+    .card.rotation-ng { outline: 3px solid #9c27b0; }
+    .card-inner { position: relative; width: 100%; aspect-ratio: 9/16; }
+    .card-inner.landscape { aspect-ratio: 16/9; }
+    .card-inner img { width: 100%; height: 100%; object-fit: cover; display: block; object-position: var(--img-pos, top); }
+    /* CenterSubtitle再現 */
+    .subtitle-overlay {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      transform: translateY(-50%);
+      background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.7) 8%, rgba(0,0,0,0.7) 92%, rgba(0,0,0,0) 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px 0;
+    }
+    .subtitle-text {
+      color: white;
+      font-size: 18px;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.4;
+      white-space: pre-line;
+      max-width: 95%;
+    }
+    /* NGボタン */
+    .card-buttons { position: absolute; bottom: 6px; right: 6px; display: flex; gap: 4px; z-index: 5; }
+    .nb { padding: 3px 8px; border: none; border-radius: 4px; font-size: 0.65em; font-weight: 700; cursor: pointer; opacity: 0.7; transition: opacity 0.2s; }
+    .nb:hover { opacity: 1; }
+    .nb.on { opacity: 1; outline: 2px solid #fff; outline-offset: 1px; }
+    .nb-line { background: #ea4335; color: #fff; }
+    .nb-bal { background: #ff9800; color: #fff; }
+    .nb-rot { background: #9c27b0; color: #fff; }
+    .card-id { position: absolute; top: 6px; left: 6px; background: rgba(0,0,0,0.7); color: #4cc9f0; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; z-index: 5; }
+    /* ライトボックス */
+    .lightbox { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 1000; justify-content: center; align-items: center; cursor: pointer; }
+    .lightbox.active { display: flex; }
+    .lb-inner { position: relative; height: 90vh; aspect-ratio: 9/16; }
+    .lb-inner.landscape { aspect-ratio: 16/9; height: auto; width: 90vw; }
+    .lb-inner img { width: 100%; height: 100%; object-fit: cover; object-position: var(--img-pos, top); }
+    .lb-inner .subtitle-overlay { padding: 24px 0; }
+    .lb-inner .subtitle-text { font-size: 36px; }
+    .lb-inner .card-id { font-size: 16px; padding: 6px 14px; }
+  </style>
+</head>
+<body>
+  <h1>STEP 3 字幕レビュー - {{CNT}} {{TITLE}}</h1>
+  <p class="meta">{{META}}</p>
+
+  <div class="summary">
+    改行NG: <span class="s-line" id="c-line">0</span> |
+    行幅NG: <span class="s-bal" id="c-bal">0</span> |
+    回転NG: <span class="s-rot" id="c-rot">0</span>
+  </div>
+
+  <div class="filters">
+    <button class="fbtn active" onclick="filter('all')">全て</button>
+    <button class="fbtn" onclick="filter('line-ng')">改行NG</button>
+    <button class="fbtn" onclick="filter('balance-ng')">行幅NG</button>
+    <button class="fbtn" onclick="filter('rotation-ng')">回転NG</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="lightbox" id="lb" onclick="closeLb()">
+    <div class="lb-inner" id="lb-inner"></div>
+  </div>
+
+  <!-- ============================================================
+       DATA: エージェントがここだけ書き換える
+       prefix: 音声/画像ファイルのプレフィックス
+       orientation: "portrait" or "landscape"
+       imagePosition: "top" or "center" (default: "top") — 画像のobject-position
+       subtitlePosition: "center" or "top" (default: "center") — 字幕位置
+         center: 上下中央 CenterSubtitle (top:50% translateY(-50%))
+         top: 上部8% ShortsSubtitle (top:8%)
+       sections: セクション区切り（オプション）
+       scenes: シーンデータ配列
+       ============================================================ -->
+  <script>
+    const DATA = {
+      prefix: "{{PREFIX}}",
+      orientation: "{{ORIENTATION}}",
+      imagePosition: "{{IMAGE_POSITION}}", // "top" (default) or "center"
+      subtitlePosition: "{{SUBTITLE_POSITION}}", // "center" (default) or "top"
+      sections: [
+        // { before: "01a", label: "シーン1: フック" },
+      ],
+      scenes: [
+        // { id: "01a", sub: "字幕テロップ" },
+      ]
+    };
+  </script>
+
+  <script>
+    const sectionMap = {};
+    DATA.sections.forEach(s => { sectionMap[s.before] = s.label; });
+
+    const isLandscape = DATA.orientation === 'landscape';
+    // 画像位置設定（デフォルト: top）
+    document.documentElement.style.setProperty('--img-pos', DATA.imagePosition || 'top');
+    // 字幕位置設定（デフォルト: center = 上下中央）
+    const subPos = DATA.subtitlePosition || 'center';
+    if (subPos === 'top') {
+      const style = document.createElement('style');
+      style.textContent = `.subtitle-overlay { top: 8% !important; transform: none !important; }
+        .lb-inner .subtitle-overlay { top: 8% !important; transform: none !important; }`;
+      document.head.appendChild(style);
+    }
+    const grid = document.getElementById('grid');
+
+    DATA.scenes.forEach(s => {
+      if (sectionMap[s.id]) {
+        const label = document.createElement('div');
+        label.className = 'section-label';
+        label.textContent = sectionMap[s.id];
+        grid.appendChild(label);
+      }
+
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.dataset.id = s.id;
+
+      card.innerHTML = `
+        <div class="card-inner${isLandscape ? ' landscape' : ''}">
+          <span class="card-id">${s.id}</span>
+          <img src="./images/${DATA.prefix}-${s.id}.png" alt="${s.id}">
+          <div class="subtitle-overlay">
+            <div class="subtitle-text">${s.sub}</div>
+          </div>
+        </div>
+        <div class="card-buttons">
+          <button class="nb nb-line" onclick="event.stopPropagation();tog('${s.id}','line-ng',this)">改行</button>
+          <button class="nb nb-bal" onclick="event.stopPropagation();tog('${s.id}','balance-ng',this)">行幅</button>
+          <button class="nb nb-rot" onclick="event.stopPropagation();tog('${s.id}','rotation-ng',this)">回転</button>
+        </div>
+      `;
+
+      card.onclick = () => openLb(s);
+      grid.appendChild(card);
+    });
+
+    function tog(id, type, btn) {
+      const card = document.querySelector(`.card[data-id="${id}"]`);
+      if (card.classList.contains(type)) {
+        card.classList.remove(type);
+        btn.classList.remove('on');
+      } else {
+        card.classList.add(type);
+        btn.classList.add('on');
+      }
+      updateCounts();
+    }
+
+    function updateCounts() {
+      document.getElementById('c-line').textContent = document.querySelectorAll('.card.line-ng').length;
+      document.getElementById('c-bal').textContent = document.querySelectorAll('.card.balance-ng').length;
+      document.getElementById('c-rot').textContent = document.querySelectorAll('.card.rotation-ng').length;
+    }
+
+    function filter(type) {
+      document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+      document.querySelectorAll('.card').forEach(c => {
+        c.style.display = (type === 'all' || c.classList.contains(type)) ? '' : 'none';
+      });
+      document.querySelectorAll('.section-label').forEach(l => {
+        l.style.display = type === 'all' ? '' : 'none';
+      });
+    }
+
+    function openLb(s) {
+      const inner = document.getElementById('lb-inner');
+      inner.className = `lb-inner${isLandscape ? ' landscape' : ''}`;
+      inner.innerHTML = `
+        <span class="card-id">${s.id}</span>
+        <img src="./images/${DATA.prefix}-${s.id}.png" alt="${s.id}">
+        <div class="subtitle-overlay">
+          <div class="subtitle-text">${s.sub}</div>
+        </div>
+      `;
+      document.getElementById('lb').classList.add('active');
+    }
+
+    function closeLb() {
+      document.getElementById('lb').classList.remove('active');
+    }
+  </script>
+</body>
+</html>

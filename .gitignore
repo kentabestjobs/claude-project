@@ -1,0 +1,11 @@
+.DS_Store
+*.pkg
+node_modules/
+skills-demo/node_modules/
+skills-demo/.env
+.env
+screencapture-*.png
+skills-demo/public/bgm/
+skills-demo/public/audio/
+skills-demo/public/generated/
+skills-demo/out/

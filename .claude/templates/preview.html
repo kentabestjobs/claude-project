@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STEP 2 プレビュー - {{CNT}} {{TITLE}}</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #fff; color: #333; padding: 16px; max-width: 1400px; margin: 0 auto; }
+    h1 { color: #1a73e8; font-size: 1.5em; margin-bottom: 6px; }
+    .meta { color: #666; font-size: 0.85em; margin-bottom: 12px; }
+    .controls { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+    .play-all { background: #1a73e8; color: #fff; padding: 10px 20px; border: none; border-radius: 8px; font-size: 1em; font-weight: 600; cursor: pointer; }
+    .play-all:hover { background: #1557b0; }
+    .speed-btn { padding: 6px 12px; border: 2px solid #1a73e8; border-radius: 6px; background: #fff; color: #1a73e8; font-size: 0.85em; font-weight: 600; cursor: pointer; }
+    .speed-btn.active { background: #1a73e8; color: #fff; }
+    .summary { position: fixed; top: 12px; right: 12px; background: #fff; padding: 10px 16px; border-radius: 8px; border: 2px solid #1a73e8; box-shadow: 0 2px 8px rgba(0,0,0,0.1); z-index: 100; font-size: 0.85em; }
+    .summary span { font-weight: bold; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85em; }
+    thead th { background: #f8f9fa; padding: 8px 6px; text-align: left; font-size: 0.8em; color: #666; border-bottom: 2px solid #e0e0e0; position: sticky; top: 0; z-index: 10; }
+    tbody tr { border-bottom: 1px solid #eee; transition: background 0.2s; }
+    tbody tr:hover { background: #f8f9fa; }
+    tbody tr.marked-ok { background: #e6f4ea; }
+    tbody tr.marked-ng { background: #fce8e6; }
+    td { padding: 6px; vertical-align: middle; }
+    .td-id { font-weight: bold; color: #1a73e8; white-space: nowrap; width: 40px; }
+    .td-img { width: 100px; }
+    .td-img img { width: 90px; height: 160px; object-fit: cover; border-radius: 4px; border: 1px solid #ddd; cursor: pointer; }
+    .td-img img.landscape { width: 160px; height: 90px; }
+    .td-tts { color: #1565c0; background: #f0f7ff; padding: 4px 8px; border-radius: 4px; line-height: 1.4; }
+    .td-sub { color: #e65100; background: #fff8f0; padding: 4px 8px; border-radius: 4px; line-height: 1.4; }
+    .td-audio { width: 180px; }
+    .td-audio audio { height: 32px; width: 170px; }
+    .td-btns { white-space: nowrap; width: 100px; }
+    .ob { padding: 4px 10px; border: none; border-radius: 4px; font-size: 0.8em; font-weight: 600; cursor: pointer; margin-right: 2px; }
+    .ob-ok { background: #34a853; color: #fff; }
+    .ob-ng { background: #ea4335; color: #fff; }
+    .section-header td { background: #e8f0fe; padding: 6px 10px; font-weight: 700; color: #1a73e8; font-size: 0.9em; }
+    .lightbox { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 1000; justify-content: center; align-items: center; cursor: pointer; }
+    .lightbox img { max-width: 90%; max-height: 90%; object-fit: contain; }
+    .lightbox.active { display: flex; }
+    .playing { background: #e8f0fe !important; }
+  </style>
+</head>
+<body>
+  <h1>{{TITLE}} - レンダリング前プレビュー</h1>
+  <p class="meta">{{META}}</p>
+
+  <div class="summary">
+    OK: <span id="c-ok">0</span> | NG: <span id="c-ng">0</span>
+  </div>
+
+  <div class="controls">
+    <button class="play-all" onclick="playAll()">全て連続再生</button>
+    <button class="speed-btn active" onclick="setSpeed(1.0,this)">1x</button>
+    <button class="speed-btn" onclick="setSpeed(1.5,this)">1.5x</button>
+    <button class="speed-btn" onclick="setSpeed(2.0,this)">2x</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>画像</th>
+        <th>読み文字（TTS）</th>
+        <th>字幕テロップ</th>
+        <th>音声</th>
+        <th>判定</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+
+  <div class="lightbox" id="lb" onclick="this.classList.remove('active')">
+    <img id="lb-img" src="">
+  </div>
+
+  <!-- ============================================================
+       DATA: エージェントがここだけ書き換える
+       ============================================================ -->
+  <script>
+    const DATA = {
+      prefix: "{{PREFIX}}",
+      orientation: "{{ORIENTATION}}",
+      sections: [
+        // { before: "01a", label: "シーン1: フック" },
+      ],
+      scenes: [
+        // { id: "01a", tts: "読み文字", subtitle: "字幕テロップ" },
+      ]
+    };
+  </script>
+
+  <script>
+    const tbody = document.getElementById('tbody');
+    let currentSpeed = 1.0;
+    let playQueue = [];
+    let playIdx = -1;
+    const sectionMap = {};
+    DATA.sections.forEach(s => { sectionMap[s.before] = s.label; });
+
+    DATA.scenes.forEach(s => {
+      if (sectionMap[s.id]) {
+        const sh = document.createElement('tr');
+        sh.className = 'section-header';
+        sh.innerHTML = `<td colspan="6">${sectionMap[s.id]}</td>`;
+        tbody.appendChild(sh);
+      }
+
+      const tr = document.createElement('tr');
+      tr.dataset.id = s.id;
+      const isLandscape = DATA.orientation === 'landscape';
+      const imgClass = isLandscape ? 'landscape' : '';
+
+      tr.innerHTML = `
+        <td class="td-id">${s.id}</td>
+        <td class="td-img"><img class="${imgClass}" src="./images/${DATA.prefix}-${s.id}.png" alt="${s.id}" onclick="openLb(this)"></td>
+        <td class="td-tts">${s.tts || ''}</td>
+        <td class="td-sub">${(s.subtitle || '').replace(/\\n/g, ' / ')}</td>
+        <td class="td-audio"><audio controls src="./audio/${DATA.prefix}-${s.id}.mp3"></audio></td>
+        <td class="td-btns">
+          <button class="ob ob-ok" onclick="mark('${s.id}','ok')">OK</button>
+          <button class="ob ob-ng" onclick="mark('${s.id}','ng')">NG</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    function mark(id, type) {
+      const tr = document.querySelector(`tr[data-id="${id}"]`);
+      tr.classList.remove('marked-ok', 'marked-ng');
+      tr.classList.add(type === 'ok' ? 'marked-ok' : 'marked-ng');
+      updateCounts();
+    }
+
+    function updateCounts() {
+      document.getElementById('c-ok').textContent = document.querySelectorAll('.marked-ok').length;
+      document.getElementById('c-ng').textContent = document.querySelectorAll('.marked-ng').length;
+    }
+
+    function setSpeed(speed, btn) {
+      currentSpeed = speed;
+      document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('audio').forEach(a => { a.playbackRate = speed; });
+    }
+
+    function playAll() {
+      playQueue = Array.from(document.querySelectorAll('audio'));
+      playIdx = -1;
+      playNext();
+    }
+
+    function playNext() {
+      if (playIdx >= 0) {
+        const prevTr = playQueue[playIdx]?.closest('tr');
+        if (prevTr) prevTr.classList.remove('playing');
+      }
+      playIdx++;
+      if (playIdx >= playQueue.length) return;
+      const audio = playQueue[playIdx];
+      audio.playbackRate = currentSpeed;
+      const tr = audio.closest('tr');
+      if (tr) { tr.classList.add('playing'); tr.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      audio.onended = playNext;
+      audio.play();
+    }
+
+    function openLb(img) {
+      document.getElementById('lb-img').src = img.src;
+      document.getElementById('lb').classList.add('active');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>送金追跡ツール | Crypto Tracker</title>
+  <script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0f1117;
+      color: #e2e8f0;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #1a1d27;
+      border-bottom: 1px solid #2d3148;
+      padding: 20px 24px;
+    }
+
+    .back-link {
+      color: #6c63ff;
+      text-decoration: none;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    header h1 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #718096;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+
+    /* Search Panel */
+    .search-card {
+      background: #1a1d27;
+      border: 1px solid #2d3148;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: flex-end;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #718096;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .coin-select, .depth-select, .addr-input {
+      background: #252836;
+      border: 1px solid #3d4166;
+      color: #e2e8f0;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .coin-select { min-width: 90px; cursor: pointer; }
+    .depth-select { min-width: 80px; cursor: pointer; }
+    .addr-input {
+      width: 440px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+    }
+    .addr-input::placeholder { color: #4a5568; }
+    .addr-input:focus, .coin-select:focus, .depth-select:focus {
+      outline: none;
+      border-color: #6c63ff;
+    }
+
+    .eth-key-row {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .eth-key-row label {
+      font-size: 12px;
+      color: #718096;
+      white-space: nowrap;
+    }
+    .eth-key-input {
+      background: #252836;
+      border: 1px solid #3d4166;
+      color: #e2e8f0;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-family: 'Courier New', monospace;
+      width: 300px;
+    }
+    .eth-key-input:focus { outline: none; border-color: #6c63ff; }
+
+    .btn {
+      padding: 10px 22px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      white-space: nowrap;
+    }
+    .btn:hover { opacity: 0.85; }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-primary { background: #6c63ff; color: #fff; }
+    .btn-danger  { background: #742a2a; color: #fc8181; }
+    .btn-sm { padding: 6px 12px; font-size: 12px; }
+    .btn-ghost { background: #2d3748; color: #a0aec0; }
+
+    /* Progress */
+    .progress-card {
+      background: #1a1d27;
+      border: 1px solid #3d4166;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      display: none;
+    }
+    .progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .progress-label {
+      font-size: 13px;
+      color: #a0aec0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .spinner {
+      display: inline-block;
+      width: 16px; height: 16px;
+      border: 2px solid #3d4166;
+      border-top-color: #6c63ff;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .progress-bar-wrap {
+      background: #252836;
+      border-radius: 4px;
+      height: 4px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 4px;
+      background: linear-gradient(90deg, #6c63ff, #9f7aea);
+      border-radius: 4px;
+      transition: width 0.3s;
+      width: 0%;
+    }
+    .progress-log {
+      margin-top: 10px;
+      font-size: 11px;
+      color: #4a5568;
+      font-family: 'Courier New', monospace;
+      max-height: 60px;
+      overflow-y: auto;
+    }
+
+    /* Summary Card */
+    .summary-card {
+      display: none;
+      background: #1a1d27;
+      border: 1px solid #2d3148;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+
+    .summary-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #718096;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .summary-item {
+      background: #0f1117;
+      border: 1px solid #2d3148;
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .summary-item-label { font-size: 11px; color: #718096; margin-bottom: 4px; }
+    .summary-item-value { font-size: 18px; font-weight: 700; color: #fff; }
+    .summary-item-sub   { font-size: 11px; color: #a0aec0; margin-top: 2px; }
+
+    .risk-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .risk-high   { background: #2d1b1b; color: #fc8181; border: 1px solid #742a2a; }
+    .risk-medium { background: #2d2200; color: #f6e05e; border: 1px solid #744210; }
+    .risk-low    { background: #1a4731; color: #68d391; border: 1px solid #276749; }
+    .risk-dormant{ background: #1a2234; color: #63b3ed; border: 1px solid #2c4a6e; }
+
+    .final-destination {
+      background: #0f1117;
+      border: 1px solid #3d4166;
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 13px;
+    }
+    .final-destination .fd-label { color: #718096; margin-bottom: 6px; }
+    .final-destination .fd-addr {
+      font-family: 'Courier New', monospace;
+      color: #e2e8f0;
+      word-break: break-all;
+      margin-bottom: 4px;
+    }
+    .final-destination .fd-entity { font-weight: 700; }
+
+    /* Graph */
+    .graph-card {
+      display: none;
+      background: #1a1d27;
+      border: 1px solid #2d3148;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .graph-header {
+      padding: 14px 20px;
+      background: #252836;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .graph-header h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #a0aec0;
+    }
+    .graph-legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: #718096;
+    }
+    .legend-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+    }
+    #networkGraph {
+      height: 480px;
+      background: #0f1117;
+    }
+
+    /* Hops Table */
+    .table-card {
+      display: none;
+      background: #1a1d27;
+      border: 1px solid #2d3148;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .table-header {
+      padding: 14px 20px;
+      background: #252836;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .table-header h3 { font-size: 14px; font-weight: 600; color: #a0aec0; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      background: #1e2130;
+      color: #718096;
+      font-weight: 600;
+      padding: 10px 14px;
+      text-align: left;
+      white-space: nowrap;
+    }
+    td {
+      padding: 10px 14px;
+      border-top: 1px solid #1e2130;
+      vertical-align: middle;
+    }
+    tr:hover td { background: #1e2130; }
+    .addr-cell {
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      color: #cbd5e0;
+    }
+    .hop-badge {
+      display: inline-block;
+      background: #252836;
+      color: #a0aec0;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .entity-tag {
+      display: inline-block;
+      background: #1a4731;
+      color: #68d391;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-left: 6px;
+    }
+    .entity-tag.suspect {
+      background: #2d1b1b;
+      color: #fc8181;
+    }
+    .tx-link {
+      color: #6c63ff;
+      text-decoration: none;
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+    }
+    .tx-link:hover { text-decoration: underline; }
+    .amount-cell { font-weight: 600; color: #e2e8f0; }
+    .copy-btn {
+      background: none;
+      border: 1px solid #2d3148;
+      color: #4a5568;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 10px;
+      cursor: pointer;
+      margin-left: 6px;
+    }
+    .copy-btn:hover { color: #a0aec0; border-color: #4a5568; }
+
+    /* Node tooltip */
+    .node-panel {
+      display: none;
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #1a1d27;
+      border: 1px solid #3d4166;
+      border-radius: 12px;
+      padding: 16px;
+      width: 300px;
+      box-shadow: 0 8px 32px #0008;
+      z-index: 100;
+    }
+    .node-panel h4 { font-size: 13px; color: #a0aec0; margin-bottom: 8px; }
+    .node-panel-addr {
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      color: #cbd5e0;
+      word-break: break-all;
+      margin-bottom: 8px;
+    }
+    .node-panel-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      padding: 3px 0;
+      border-bottom: 1px solid #1e2130;
+    }
+    .node-panel-row:last-child { border: none; }
+    .node-panel-key { color: #718096; }
+    .node-panel-val { color: #e2e8f0; font-weight: 600; }
+
+    .empty-state { text-align: center; padding: 40px; color: #4a5568; }
+
+    @media (max-width: 600px) {
+      .addr-input { width: 100%; }
+      .search-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="back-link">← ウォレット一覧に戻る</a>
+  <h1>🔍 送金追跡ツール</h1>
+  <p class="subtitle">不正送金・詐欺の疑いがある宛先アドレスから資金の流れを追跡・可視化します</p>
+</header>
+
+<main>
+
+  <!-- Search -->
+  <div class="search-card">
+    <div class="search-row">
+      <div class="field">
+        <label>コイン</label>
+        <select class="coin-select" id="coinSelect">
+          <option value="BTC">BTC</option>
+          <option value="ETH">ETH</option>
+        </select>
+      </div>
+      <div class="field" style="flex:1;min-width:240px;">
+        <label>追跡開始アドレス（送金先・詐欺疑いアドレス）</label>
+        <input class="addr-input" id="addrInput" type="text"
+          placeholder="1A1zP1eP5QGefi2DMPTfTL5SLmv7Divf...">
+      </div>
+      <div class="field">
+        <label>追跡深さ</label>
+        <select class="depth-select" id="depthSelect">
+          <option value="1">1ホップ</option>
+          <option value="2">2ホップ</option>
+          <option value="3" selected>3ホップ</option>
+          <option value="4">4ホップ</option>
+          <option value="5">5ホップ</option>
+        </select>
+      </div>
+      <div class="field" style="justify-content:flex-end;">
+        <label style="opacity:0">.</label>
+        <button class="btn btn-primary" id="traceBtn" onclick="startTrace()">🔍 追跡開始</button>
+      </div>
+    </div>
+    <div class="eth-key-row" id="ethKeyRow" style="display:none;">
+      <label>Etherscan APIキー (ETH必須):</label>
+      <input class="eth-key-input" id="ethKeyInput" type="password" placeholder="APIキーを入力...">
+      <button class="btn btn-ghost btn-sm" onclick="saveEthKey()">保存</button>
+      <span id="ethKeyStatus" style="font-size:12px;color:#718096;"></span>
+    </div>
+    <div style="margin-top:10px;font-size:12px;color:#4a5568;">
+      ⚠️ 追跡は公開ブロックチェーンデータのみ使用。取引所アドレスDB搭載（Binance/Coinbase/Kraken他）。
+      深いほど時間がかかります（推奨: 3ホップ）。
+    </div>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress-card" id="progressCard">
+    <div class="progress-top">
+      <span class="progress-label">
+        <span class="spinner"></span>
+        <span id="progressLabel">追跡中...</span>
+      </span>
+      <button class="btn btn-danger btn-sm" onclick="abortTrace()">中止</button>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="progress-log" id="progressLog"></div>
+  </div>
+
+  <!-- Summary -->
+  <div class="summary-card" id="summaryCard">
+    <div class="summary-title">追跡結果サマリー</div>
+    <div class="summary-grid" id="summaryGrid"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+      <div id="riskBadge"></div>
+      <button class="btn btn-ghost btn-sm" onclick="exportCSV()">📥 CSVエクスポート</button>
+    </div>
+    <div class="final-destination" id="finalDest"></div>
+  </div>
+
+  <!-- Graph -->
+  <div class="graph-card" id="graphCard">
+    <div class="graph-header">
+      <h3>資金フロー グラフ</h3>
+      <div class="graph-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#ef4444"></div>起点アドレス</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#f97316"></div>中継アドレス</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#22c55e"></div>取引所</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#3b82f6"></div>最終滞留</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#6b7280"></div>追跡上限</div>
+      </div>
+    </div>
+    <div id="networkGraph"></div>
+  </div>
+
+  <!-- Table -->
+  <div class="table-card" id="tableCard">
+    <div class="table-header">
+      <h3>ホップ別トランザクション詳細</h3>
+      <span style="font-size:12px;color:#4a5568;" id="tableCount"></span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ホップ</th>
+            <th>送信元</th>
+            <th>送信先</th>
+            <th>金額</th>
+            <th>日時</th>
+            <th>種別</th>
+            <th>TX</th>
+          </tr>
+        </thead>
+        <tbody id="hopsBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+</main>
+
+<!-- Node Detail Panel -->
+<div class="node-panel" id="nodePanel">
+  <h4>ノード詳細</h4>
+  <div class="node-panel-addr" id="nodePanelAddr">--</div>
+  <div id="nodePanelRows"></div>
+</div>
+
+<script>
+// ============================================================
+// KNOWN ENTITIES DATABASE
+// ============================================================
+const KNOWN_ENTITIES = {
+  // --- BTC ---
+  // Binance
+  '34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo': { name: 'Binance', type: 'exchange' },
+  '3LYJfcfHkFNoys5KQ1dMW9U3Xvhgt9rXdp': { name: 'Binance', type: 'exchange' },
+  '3JZq4atUahhuA9rLhXLMhhTo7J9FkVcPIH': { name: 'Binance', type: 'exchange' },
+  '1NDyJtNTjmwk5xPNhjgAMu4HDHigtobu1s': { name: 'Binance Cold', type: 'exchange' },
+  'bc1qgdjqv0av3q56jvd82tkdjpy7gdp9ut8tlqmgrpmv24sq90ecnvqqjwvw97': { name: 'Binance', type: 'exchange' },
+  // Coinbase
+  '3FHNBLobJnbCPujupADyiX9ma6eSPmR9XJ': { name: 'Coinbase', type: 'exchange' },
+  'bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh': { name: 'Coinbase', type: 'exchange' },
+  // Kraken
+  '3E5pMrfp5LjfEH7E3cMnTV8GbFhxPCT4Hq': { name: 'Kraken', type: 'exchange' },
+  '3FuFxDNZoWqyT9GAFsNRwLG7bQkLjETgPF': { name: 'Kraken', type: 'exchange' },
+  // Bitfinex
+  '3D2oetdNuZUqQHPJmcMDDHYoqkyNVsFk9r': { name: 'BitMEX', type: 'exchange' },
+  '3BMEXuDavBLZzDqTCBrn3MrxbGG2J9UQ28': { name: 'BitMEX', type: 'exchange' },
+  // OKX
+  '3LQUu4v9z6KNch71j7kbj8GPeAGUo1FW6a': { name: 'OKX', type: 'exchange' },
+  // Huobi
+  '3FbTgCQSmQmqTrGWmXBnVxQBQFrmSXv8K4': { name: 'Huobi', type: 'exchange' },
+  '1HckjUpRGcrrRAtFaaCAUaGjsPx9oYmLaZ': { name: 'Huobi', type: 'exchange' },
+  // Bybit
+  '1FFBkpqrn33SHjLfuALUWAqV7tgrFa5mqR': { name: 'Bybit', type: 'exchange' },
+
+  // --- ETH (lowercase) ---
+  // Binance
+  '0x28c6c06298d514db089934071355e5743bf21d60': { name: 'Binance', type: 'exchange' },
+  '0x21a31ee1afc51d94c2efccaa2092ad1028285549': { name: 'Binance', type: 'exchange' },
+  '0xf977814e90da44bfa03b6295a0616a897441acec': { name: 'Binance', type: 'exchange' },
+  '0xbe0eb53f46cd790cd13851d5eff43d12404d33e8': { name: 'Binance Cold', type: 'exchange' },
+  // Coinbase
+  '0xa9d1e08c7793af67e9d92fe308d5697fb81d3e43': { name: 'Coinbase', type: 'exchange' },
+  '0x71660c4005ba85c37ccec55d0c4493e66fe775d3': { name: 'Coinbase', type: 'exchange' },
+  '0x503828976d22510aad0201ac7ec88293211d23da': { name: 'Coinbase', type: 'exchange' },
+  // Kraken
+  '0x2910543af39aba0cd09dbb2d50200b3e800a63d2': { name: 'Kraken', type: 'exchange' },
+  '0x267be1c1d684f78cb4f6a176c4911b741e4ffdc0': { name: 'Kraken', type: 'exchange' },
+  // OKX
+  '0x6cc5f688a315f3dc28a7781717a9a798a59fda7b': { name: 'OKX', type: 'exchange' },
+  // Bitfinex
+  '0xe92d1a43df510f82c66382592a047d288f85226f': { name: 'Bitfinex', type: 'exchange' },
+  '0x742d35cc6634c0532925a3b844bc454e4438f44e': { name: 'Bitfinex', type: 'exchange' },
+  // Huobi
+  '0xab5c66752a9e8167967685f1450532fb96d5d24f': { name: 'Huobi', type: 'exchange' },
+  // Bybit
+  '0xf89d7b9c864f589bbf53a82105107622b35eaa40': { name: 'Bybit', type: 'exchange' },
+  // ── DEX: Uniswap ──────────────────────────────────────────
+  '0x7a250d5630b4cf539739df2c5dacb4c659f2488d': { name: 'Uniswap V2', type: 'dex', sub: 'AMM' },
+  '0xe592427a0aece92de3edee1f18e0157c05861564': { name: 'Uniswap V3', type: 'dex', sub: 'AMM' },
+  '0x68b3465833fb72a70ecdf485e0e4c7bd8665fc45': { name: 'Uniswap V3 R2', type: 'dex', sub: 'AMM' },
+  '0x3fc91a3afd70395cd496c647d5a6cc9d4b2b7fad': { name: 'Uniswap Universal', type: 'dex', sub: 'AMM' },
+  '0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f': { name: 'Uniswap V2 Factory', type: 'dex', sub: 'AMM' },
+  // ── DEX: SushiSwap ────────────────────────────────────────
+  '0xd9e1ce17f2641f24ae83637ab66a2cca9c378b9f': { name: 'SushiSwap', type: 'dex', sub: 'AMM' },
+  '0xc0aee478e3658e2610c5f7a4a2e1777ce9e4f2ac': { name: 'SushiSwap Factory', type: 'dex', sub: 'AMM' },
+  // ── DEX: Curve Finance ────────────────────────────────────
+  '0xbebc44782c7db0a1a60cb6fe97d0b483032ff1c7': { name: 'Curve 3Pool', type: 'dex', sub: 'StableSwap' },
+  '0xdc24316b9ae028f1497c275eb9192a3ea0f67022': { name: 'Curve stETH', type: 'dex', sub: 'StableSwap' },
+  '0xa5407eae9ba41422680e2e00537571bcc53efbfd': { name: 'Curve sUSD', type: 'dex', sub: 'StableSwap' },
+  '0x45f783cce6b7ff23b2ab2d70e416cdb7d6055f51': { name: 'Curve USDC/USDT', type: 'dex', sub: 'StableSwap' },
+  // ── DEX: Balancer ─────────────────────────────────────────
+  '0xba12222222228d8ba445958a75a0704d566bf2c8': { name: 'Balancer Vault', type: 'dex', sub: 'AMM' },
+  // ── DEX: dYdX ─────────────────────────────────────────────
+  '0x1e0447b19bb6ecfdae1e4ae1694b0c3659614e4e': { name: 'dYdX Solo', type: 'dex', sub: 'Perp/Margin' },
+  // ── DEX Aggregator ────────────────────────────────────────
+  '0x1111111254fb6c44bac0bed2854e76f90643097d': { name: '1inch V4', type: 'dex_aggregator' },
+  '0x1111111254eeb25477b68fb85ed929f73a960582': { name: '1inch V5', type: 'dex_aggregator' },
+  '0x111111125421ca6dc452d289314280a0f8842a65': { name: '1inch V6', type: 'dex_aggregator' },
+  '0xdef1c0ded9bec7f1a1670819833240f027b25eff': { name: '0x Exchange Proxy', type: 'dex_aggregator' },
+  '0x11111112542d85b3ef69ae05771c2dccff4faa26': { name: '1inch V3', type: 'dex_aggregator' },
+  // ── Lending ───────────────────────────────────────────────
+  '0x7d2768de32b0b80b7a3454c06bdac94a69ddc7a9': { name: 'Aave V2', type: 'lending' },
+  '0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2': { name: 'Aave V3', type: 'lending' },
+  '0x4ddc2d193948926d02f9b1fe9e1daa0718270ed5': { name: 'Compound cETH', type: 'lending' },
+  '0x3d9819210a31b4961b30ef54be2aed79b9c9cd3b': { name: 'Compound Ctrl', type: 'lending' },
+  '0x9759a6ac90977b93b58547b4a71c78317f391a28': { name: 'MakerDAO', type: 'lending' },
+  // ── NFT Market ────────────────────────────────────────────
+  '0x00000000006c3852cbef3e08e8df289169ede581': { name: 'OpenSea Seaport', type: 'nft_market' },
+  '0x7be8076f4ea4a4ad08075c2508e481d6c946d12b': { name: 'OpenSea Wyvern', type: 'nft_market' },
+  '0x59728544b08ab483533076417fbbb2fd0b17ce3a': { name: 'LooksRare', type: 'nft_market' },
+  '0x74312363e45dcaba76c59ec49a13aa114dd97711': { name: 'X2Y2', type: 'nft_market' },
+  // ── Bridge ────────────────────────────────────────────────
+  '0x8484ef722627bf18ca5ae6bcf031c23e6e922b30': { name: 'Polygon Bridge', type: 'bridge' },
+  '0x40ec5b33f54e0e8a33a975908c5ba1c14e5bbbdf': { name: 'Polygon Bridge ERC20', type: 'bridge' },
+  '0x4aa42145aa6ebf72e164c9bbc74fbd3788045016': { name: 'xDai Bridge', type: 'bridge' },
+  // ── Staking ───────────────────────────────────────────────
+  '0xae7ab96520de3a18e5e111b5eaab095312d7fe84': { name: 'Lido stETH', type: 'staking' },
+  '0x00000000219ab540356cbb839cbe05303d7705fa': { name: 'ETH2 Deposit', type: 'staking' },
+  // ── Mixer / High Risk ─────────────────────────────────────
+  '0xd90e2f925da726b50c4ed8d0fb90ad053324f31b': { name: 'Tornado Cash', type: 'mixer' },
+  '0x910cbd523d972eb0a6f4cae4618ad62622b39dbf': { name: 'Tornado Cash', type: 'mixer' },
+  '0xa160cdab225685da1d56aa342ad8841c3b53f291': { name: 'Tornado Cash', type: 'mixer' },
+  '0x722122df12d4e14e13ac3b6895a86e84145b6967': { name: 'Tornado Cash', type: 'mixer' },
+  '0xdd4c48c0b24039969fc16d1cdf626eab821d3384': { name: 'Tornado Cash', type: 'mixer' },
+};
+
+const NODE_COLORS = {
+  origin:    { background: '#ef4444', border: '#dc2626', font: { color: '#fff' } },
+  exchange:  { background: '#16a34a', border: '#15803d', font: { color: '#fff' } },
+  mixer:     { background: '#dc2626', border: '#b91c1c', font: { color: '#fff' } },
+  defi:      { background: '#7c3aed', border: '#6d28d9', font: { color: '#fff' } },
+  intermediate: { background: '#c2410c', border: '#b45309', font: { color: '#fff' } },
+  dormant:   { background: '#1d4ed8', border: '#1e40af', font: { color: '#fff' } },
+  maxdepth:  { background: '#4b5563', border: '#374151', font: { color: '#d1d5db' } },
+};
+
+const SLEEP = ms => new Promise(r => setTimeout(r, ms));
+
+// ============================================================
+// STATE
+// ============================================================
+let traceAbort = false;
+let network = null;
+let traceResult = null;
+let ethApiKey = localStorage.getItem('cw_ethkey') || '';
+
+// ============================================================
+// INIT
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+  if (ethApiKey) {
+    document.getElementById('ethKeyInput').value = ethApiKey;
+    document.getElementById('ethKeyStatus').textContent = '✓ 設定済み';
+  }
+  document.getElementById('coinSelect').addEventListener('change', e => {
+    document.getElementById('ethKeyRow').style.display = e.target.value === 'ETH' ? 'flex' : 'none';
+  });
+  document.getElementById('addrInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') startTrace();
+  });
+});
+
+function saveEthKey() {
+  ethApiKey = document.getElementById('ethKeyInput').value.trim();
+  localStorage.setItem('cw_ethkey', ethApiKey);
+  document.getElementById('ethKeyStatus').textContent = ethApiKey ? '✓ 保存済み' : '';
+}
+
+// ============================================================
+// API LAYER
+// ============================================================
+
+/**
+ * BTC: Get outgoing transfer list from addr via Blockstream
+ * Returns: [{ toAddr, amount (BTC), txHash, timestamp, isContract:false }]
+ */
+async function btcGetOutgoing(addr) {
+  await SLEEP(100);
+  const res = await fetch(`https://blockstream.info/api/address/${addr}/txs`);
+  if (!res.ok) throw new Error(`Blockstream API error (${res.status})`);
+  const txs = await res.json();
+
+  const outgoing = [];
+  for (const tx of txs) {
+    const inputAddrs = tx.vin.flatMap(v =>
+      v.prevout?.scriptpubkey_address ? [v.prevout.scriptpubkey_address] : []
+    );
+    if (!inputAddrs.includes(addr)) continue; // Not sent from this addr
+
+    // Collect outputs (exclude change back to self)
+    for (const vout of tx.vout) {
+      const toAddr = vout.scriptpubkey_address;
+      if (!toAddr || toAddr === addr) continue;
+      outgoing.push({
+        toAddr,
+        amount: vout.value / 1e8,
+        txHash: tx.txid,
+        timestamp: tx.status.confirmed ? tx.status.block_time * 1000 : null,
+      });
+    }
+  }
+  return outgoing;
+}
+
+/**
+ * BTC: Get balance for address
+ */
+async function btcGetBalance(addr) {
+  await SLEEP(100);
+  try {
+    const res = await fetch(`https://blockstream.info/api/address/${addr}`);
+    if (!res.ok) return null;
+    const d = await res.json();
+    const bal = (d.chain_stats.funded_txo_sum - d.chain_stats.spent_txo_sum) / 1e8;
+    return { balance: bal, txCount: d.chain_stats.tx_count };
+  } catch { return null; }
+}
+
+/**
+ * ETH: Get outgoing transfer list via Etherscan
+ */
+async function ethGetOutgoing(addr, apiKey) {
+  await SLEEP(250);
+  if (!apiKey) throw new Error('ETHの追跡にはEtherscan APIキーが必要です。');
+  const url = `https://api.etherscan.io/api?module=account&action=txlist&address=${addr}&sort=asc&apikey=${apiKey}`;
+  const res = await fetch(url);
+  const data = await res.json();
+  if (data.status !== '1' && data.message !== 'No transactions found') {
+    throw new Error(data.message || 'Etherscan error');
+  }
+  const txs = (data.result || []).filter(tx =>
+    tx.from.toLowerCase() === addr.toLowerCase() && tx.isError === '0' && tx.value !== '0'
+  );
+  return txs.map(tx => ({
+    toAddr: tx.to.toLowerCase(),
+    amount: parseInt(tx.value) / 1e18,
+    txHash: tx.hash,
+    timestamp: parseInt(tx.timeStamp) * 1000,
+  }));
+}
+
+/**
+ * ETH: Get balance
+ */
+async function ethGetBalance(addr, apiKey) {
+  if (!apiKey) return null;
+  await SLEEP(250);
+  try {
+    const res = await fetch(`https://api.etherscan.io/api?module=account&action=balance&address=${addr}&tag=latest&apikey=${apiKey}`);
+    const d = await res.json();
+    if (d.status !== '1') return null;
+    return { balance: parseInt(d.result) / 1e18, txCount: null };
+  } catch { return null; }
+}
+
+// ============================================================
+// TRACER (BFS)
+// ============================================================
+async function runTrace(coin, startAddr, maxDepth) {
+  const nodes = new Map();  // addr -> nodeData
+  const edges = [];
+  const hops  = [];
+  const queue = [{ addr: startAddr, depth: 0, parentAddr: null }];
+  const visited = new Set();
+  const MAX_NODES = 60;
+
+  let processed = 0;
+  const totalEstimate = Math.pow(3, maxDepth); // rough estimate
+
+  addNode(nodes, startAddr, 0, 'origin', coin);
+
+  while (queue.length > 0 && !traceAbort) {
+    const { addr, depth, parentAddr } = queue.shift();
+    if (visited.has(addr)) continue;
+    visited.add(addr);
+
+    if (nodes.size >= MAX_NODES) break;
+
+    processed++;
+    const pct = Math.min(95, Math.round(processed / totalEstimate * 80));
+    setProgress(pct, `ホップ ${depth}: ${shortAddr(addr, coin)}`);
+    logProgress(`[Hop ${depth}] ${addr}`);
+
+    // Classify this node
+    const entity = lookupEntity(addr, coin);
+    let nodeType = 'intermediate';
+    if (depth === 0)       nodeType = 'origin';
+    else if (entity?.type === 'exchange') nodeType = 'exchange';
+    else if (entity?.type === 'mixer')    nodeType = 'mixer';
+    else if (entity?.type === 'defi')     nodeType = 'defi';
+
+    // Get balance info for non-origin nodes
+    if (depth > 0) {
+      let balInfo = null;
+      try {
+        balInfo = coin === 'BTC'
+          ? await btcGetBalance(addr)
+          : await ethGetBalance(addr, ethApiKey);
+        if (balInfo) nodes.get(addr).balance = balInfo.balance;
+      } catch {}
+    }
+
+    // Don't expand exchanges, mixers, or max-depth nodes
+    if (depth < maxDepth && !['exchange','mixer','defi'].includes(nodeType)) {
+      try {
+        const outgoing = coin === 'BTC'
+          ? await btcGetOutgoing(addr)
+          : await ethGetOutgoing(addr, ethApiKey);
+
+        if (traceAbort) break;
+
+        if (outgoing.length === 0 && depth > 0) {
+          nodes.get(addr).type = 'dormant';
+        }
+
+        // Aggregate by destination to avoid duplicate edges
+        const destMap = new Map();
+        for (const tx of outgoing) {
+          const key = tx.toAddr;
+          if (!destMap.has(key)) {
+            destMap.set(key, { ...tx, count: 1 });
+          } else {
+            destMap.get(key).amount += tx.amount;
+            destMap.get(key).count++;
+            if (tx.timestamp && (!destMap.get(key).timestamp || tx.timestamp > destMap.get(key).timestamp)) {
+              destMap.get(key).timestamp = tx.timestamp;
+            }
+          }
+        }
+
+        for (const [toAddr, tx] of destMap) {
+          if (nodes.size >= MAX_NODES) break;
+
+          // Add child node if new
+          if (!nodes.has(toAddr)) {
+            const childEntity = lookupEntity(toAddr, coin);
+            let childType = 'intermediate';
+            if (depth + 1 >= maxDepth) childType = 'maxdepth';
+            if (childEntity?.type === 'exchange') childType = 'exchange';
+            if (childEntity?.type === 'mixer')    childType = 'mixer';
+            if (childEntity?.type === 'defi')     childType = 'defi';
+            addNode(nodes, toAddr, depth + 1, childType, coin, childEntity);
+          }
+
+          // Add edge
+          const edgeId = addr + '->' + toAddr;
+          edges.push({
+            id: edgeId,
+            from: addr,
+            to: toAddr,
+            label: `${formatAmount(tx.amount, coin)}\n${coin}`,
+            arrows: 'to',
+            smooth: { type: 'curvedCW', roundness: 0.1 },
+            color: { color: hopColor(depth), highlight: '#fff', hover: '#fff' },
+            width: Math.max(1, Math.min(4, tx.amount > 1 ? 3 : tx.amount > 0.1 ? 2 : 1)),
+          });
+
+          // Record hop
+          hops.push({
+            hop: depth + 1,
+            fromAddr: addr,
+            toAddr,
+            amount: tx.amount,
+            txHash: tx.txHash,
+            timestamp: tx.timestamp,
+            entity: lookupEntity(toAddr, coin),
+            coin,
+            txCount: tx.count,
+          });
+
+          // Enqueue
+          if (!visited.has(toAddr) && depth + 1 < maxDepth) {
+            queue.push({ addr: toAddr, depth: depth + 1, parentAddr: addr });
+          }
+        }
+      } catch (e) {
+        logProgress(`  ⚠ ${addr}: ${e.message}`);
+      }
+    } else if (depth >= maxDepth && depth > 0) {
+      if (nodes.has(addr)) nodes.get(addr).type = 'maxdepth';
+    }
+  }
+
+  setProgress(100, '追跡完了');
+  return { nodes: [...nodes.values()], edges, hops, coin, startAddr };
+}
+
+function addNode(map, addr, depth, type, coin, entity = null) {
+  if (map.has(addr)) return;
+  const e = entity || lookupEntity(addr, coin);
+  map.set(addr, {
+    id: addr,
+    addr,
+    depth,
+    type,
+    entity: e,
+    balance: null,
+    coin,
+  });
+}
+
+function lookupEntity(addr, coin) {
+  const key = coin === 'ETH' ? addr.toLowerCase() : addr;
+  return KNOWN_ENTITIES[key] || null;
+}
+
+function hopColor(depth) {
+  const colors = ['#ef4444','#f97316','#eab308','#22c55e','#3b82f6','#8b5cf6'];
+  return colors[Math.min(depth, colors.length - 1)];
+}
+
+// ============================================================
+// UI FUNCTIONS
+// ============================================================
+async function startTrace() {
+  const coin  = document.getElementById('coinSelect').value;
+  const addr  = document.getElementById('addrInput').value.trim();
+  const depth = parseInt(document.getElementById('depthSelect').value);
+
+  if (!addr) { alert('アドレスを入力してください。'); return; }
+  if (coin === 'ETH' && !ethApiKey) {
+    const k = document.getElementById('ethKeyInput').value.trim();
+    if (!k) { alert('ETHの追跡にはEtherscan APIキーが必要です。'); return; }
+    ethApiKey = k;
+    localStorage.setItem('cw_ethkey', k);
+  }
+
+  // Reset
+  traceAbort = false;
+  traceResult = null;
+  hideResults();
+
+  document.getElementById('traceBtn').disabled = true;
+  document.getElementById('progressCard').style.display = 'block';
+  document.getElementById('progressLog').textContent = '';
+  setProgress(0, 'BFS探索を開始...');
+
+  try {
+    const result = await runTrace(coin, addr, depth);
+    if (traceAbort) {
+      setProgress(0, '中止されました');
+      logProgress('追跡を中止しました');
+      return;
+    }
+    traceResult = result;
+    renderResults(result);
+  } catch (e) {
+    setProgress(0, `エラー: ${e.message}`);
+    logProgress(`ERROR: ${e.message}`);
+  } finally {
+    document.getElementById('traceBtn').disabled = false;
+  }
+}
+
+function abortTrace() {
+  traceAbort = true;
+  document.getElementById('progressLabel').textContent = '中止中...';
+}
+
+function hideResults() {
+  ['summaryCard','graphCard','tableCard'].forEach(id => {
+    document.getElementById(id).style.display = 'none';
+  });
+  document.getElementById('nodePanel').style.display = 'none';
+}
+
+function setProgress(pct, label) {
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = label;
+}
+
+function logProgress(msg) {
+  const el = document.getElementById('progressLog');
+  el.textContent += msg + '\n';
+  el.scrollTop = el.scrollHeight;
+}
+
+// ============================================================
+// RENDER RESULTS
+// ============================================================
+function renderResults(result) {
+  renderSummary(result);
+  renderGraph(result);
+  renderTable(result);
+
+  ['summaryCard','graphCard','tableCard'].forEach(id => {
+    document.getElementById(id).style.display = 'block';
+  });
+}
+
+function renderSummary(result) {
+  const { nodes, hops, coin, startAddr } = result;
+  const hopCount = hops.length;
+  const uniqueAddrs = new Set(hops.map(h => h.toAddr)).size;
+  const totalFlow = hops
+    .filter(h => h.hop === 1)
+    .reduce((s, h) => s + h.amount, 0);
+
+  const exchanges = nodes.filter(n => n.type === 'exchange');
+  const mixers    = nodes.filter(n => n.type === 'mixer');
+  const dormant   = nodes.filter(n => n.type === 'dormant');
+  const maxdepth  = nodes.filter(n => n.type === 'maxdepth');
+
+  // Risk assessment
+  let risk = 'low', riskLabel = '低リスク', riskIcon = '🟢';
+  if (mixers.length > 0) {
+    risk = 'high'; riskLabel = '高リスク（ミキサー検出）'; riskIcon = '🔴';
+  } else if (exchanges.length > 0) {
+    risk = 'medium'; riskLabel = '中リスク（取引所に入金）'; riskIcon = '🟡';
+  } else if (dormant.length > 0) {
+    risk = 'dormant'; riskLabel = '資金滞留中'; riskIcon = '🔵';
+  } else if (maxdepth.length > 0) {
+    risk = 'medium'; riskLabel = '追跡上限到達（要深度追加）'; riskIcon = '🟡';
+  }
+
+  document.getElementById('summaryGrid').innerHTML = `
+    <div class="summary-item">
+      <div class="summary-item-label">追跡ホップ数</div>
+      <div class="summary-item-value">${hops.length === 0 ? 0 : Math.max(...hops.map(h => h.hop))}</div>
+      <div class="summary-item-sub">${uniqueAddrs} 宛先アドレス</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-item-label">初回流出額</div>
+      <div class="summary-item-value">${formatAmount(totalFlow, coin)}</div>
+      <div class="summary-item-sub">${coin}</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-item-label">取引所検出</div>
+      <div class="summary-item-value" style="color:${exchanges.length > 0 ? '#22c55e' : '#718096'}">
+        ${exchanges.length > 0 ? exchanges.map(e => e.entity?.name).filter(Boolean).join(' / ') || exchanges.length + '件' : 'なし'}
+      </div>
+      <div class="summary-item-sub">${exchanges.length}アドレス</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-item-label">ミキサー/プライバシー</div>
+      <div class="summary-item-value" style="color:${mixers.length > 0 ? '#ef4444' : '#718096'}">
+        ${mixers.length > 0 ? '⚠ 検出' : 'なし'}
+      </div>
+      <div class="summary-item-sub">${mixers.length}アドレス</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-item-label">最終滞留アドレス</div>
+      <div class="summary-item-value" style="color:${dormant.length > 0 ? '#3b82f6' : '#718096'}">
+        ${dormant.length > 0 ? dormant.length + '件' : 'なし'}
+      </div>
+      <div class="summary-item-sub">未送金残高あり</div>
+    </div>
+  `;
+
+  document.getElementById('riskBadge').innerHTML =
+    `<div class="risk-badge risk-${risk}">${riskIcon} ${riskLabel}</div>`;
+
+  // Final destination
+  const finalNodes = nodes.filter(n => ['dormant','exchange','mixer','defi','maxdepth'].includes(n.type));
+  let fdHtml = '';
+  if (finalNodes.length === 0) {
+    fdHtml = `<div class="fd-label">追跡対象に送金履歴が見当たりません。</div>
+      <div class="fd-addr">${startAddr}</div>
+      <div style="color:#718096;font-size:12px;margin-top:4px;">資金はこのアドレスにまだ残っている可能性があります。</div>`;
+  } else {
+    fdHtml = `<div class="fd-label" style="margin-bottom:10px;">最終行先アドレス（${finalNodes.length}件）:</div>`;
+    fdHtml += finalNodes.slice(0, 5).map(n => {
+      const typeLabel = {
+        exchange: '取引所', mixer: 'ミキサー（高リスク）', defi: 'DeFi',
+        dormant: '滞留中', maxdepth: '追跡上限'
+      }[n.type] || '不明';
+      const color = { exchange: '#22c55e', mixer: '#ef4444', defi: '#8b5cf6',
+        dormant: '#3b82f6', maxdepth: '#6b7280' }[n.type];
+      return `
+        <div style="margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #2d3148;">
+          <div class="fd-addr">${n.addr}
+            <button class="copy-btn" onclick="copyText('${n.addr}')">コピー</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:4px;flex-wrap:wrap;">
+            <span class="fd-entity" style="color:${color}">${typeLabel}</span>
+            ${n.entity ? `<span style="background:#1e2130;color:${color};padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600;">${n.entity.name}</span>` : ''}
+            ${n.balance != null ? `<span style="font-size:11px;color:#718096;">残高: ${formatAmount(n.balance, coin)} ${coin}</span>` : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+    if (finalNodes.length > 5) {
+      fdHtml += `<div style="font-size:12px;color:#4a5568;">+ ${finalNodes.length - 5} 件省略（テーブル参照）</div>`;
+    }
+    // Law enforcement note
+    if (exchanges.length > 0) {
+      fdHtml += `
+        <div style="margin-top:12px;padding:10px 12px;background:#1a2234;border:1px solid #2c4a6e;border-radius:6px;font-size:12px;color:#63b3ed;">
+          ℹ️ 取引所に入金された資金は、<strong>警察・弁護士を通じた法的手続き</strong>で取引所に照会・凍結要請が可能な場合があります。
+          取引所名・TX Hashを記録の上、被害届を提出してください。
+        </div>
+      `;
+    }
+    if (mixers.length > 0) {
+      fdHtml += `
+        <div style="margin-top:8px;padding:10px 12px;background:#2d1b1b;border:1px solid #742a2a;border-radius:6px;font-size:12px;color:#fc8181;">
+          ⚠️ ミキサー（資金混合サービス）が検出されました。追跡が困難な状態です。法執行機関への報告を強く推奨します。
+        </div>
+      `;
+    }
+  }
+  document.getElementById('finalDest').innerHTML = fdHtml;
+}
+
+function renderGraph(result) {
+  const { nodes, edges } = result;
+
+  const visNodes = nodes.map(n => {
+    const colors = NODE_COLORS[n.type] || NODE_COLORS.intermediate;
+    const label = buildNodeLabel(n);
+    return {
+      id: n.addr,
+      label,
+      title: buildNodeTooltip(n),
+      color: colors,
+      shape: n.type === 'origin' ? 'diamond' : n.type === 'exchange' ? 'hexagon' : 'dot',
+      size: n.type === 'origin' ? 30 : n.type === 'exchange' ? 22 : 16,
+      font: { color: '#e2e8f0', size: 11, face: 'monospace' },
+      borderWidth: 2,
+    };
+  });
+
+  const container = document.getElementById('networkGraph');
+  const data = {
+    nodes: new vis.DataSet(visNodes),
+    edges: new vis.DataSet(edges),
+  };
+  const options = {
+    layout: {
+      hierarchical: {
+        enabled: true,
+        direction: 'LR',
+        sortMethod: 'directed',
+        levelSeparation: 220,
+        nodeSpacing: 90,
+        treeSpacing: 150,
+      }
+    },
+    physics: { enabled: false },
+    interaction: {
+      tooltipDelay: 200,
+      hover: true,
+      dragNodes: true,
+      zoomView: true,
+    },
+    edges: {
+      font: { color: '#a0aec0', size: 10, background: '#1a1d27', align: 'top' },
+      smooth: false,
+    },
+  };
+
+  if (network) network.destroy();
+  network = new vis.Network(container, data, options);
+
+  network.on('click', params => {
+    if (params.nodes.length > 0) {
+      const addr = params.nodes[0];
+      const node = result.nodes.find(n => n.id === addr);
+      if (node) showNodePanel(node);
+    } else {
+      document.getElementById('nodePanel').style.display = 'none';
+    }
+  });
+}
+
+function buildNodeLabel(n) {
+  if (n.entity) return n.entity.name + '\n' + shortAddr(n.addr, n.coin);
+  if (n.type === 'origin') return '起点\n' + shortAddr(n.addr, n.coin);
+  return shortAddr(n.addr, n.coin);
+}
+
+function buildNodeTooltip(n) {
+  const lines = [
+    `<b>${n.addr}</b>`,
+    `種別: ${n.type}`,
+    n.entity ? `エンティティ: ${n.entity.name} (${n.entity.type})` : '',
+    `ホップ: ${n.depth}`,
+    n.balance != null ? `残高: ${formatAmount(n.balance, n.coin)} ${n.coin}` : '',
+  ].filter(Boolean);
+  return lines.join('<br>');
+}
+
+function showNodePanel(node) {
+  const panel = document.getElementById('nodePanel');
+  document.getElementById('nodePanelAddr').textContent = node.addr;
+
+  const rows = [
+    ['種別', {origin:'起点',exchange:'取引所',mixer:'ミキサー',defi:'DeFi',dormant:'滞留中',intermediate:'中継',maxdepth:'追跡上限'}[node.type]||'-'],
+    ['エンティティ', node.entity ? `${node.entity.name} (${node.entity.type})` : '不明'],
+    ['ホップ数', node.depth],
+    ['残高', node.balance != null ? `${formatAmount(node.balance, node.coin)} ${node.coin}` : '取得中...'],
+  ];
+
+  document.getElementById('nodePanelRows').innerHTML = rows.map(([k, v]) =>
+    `<div class="node-panel-row"><span class="node-panel-key">${k}</span><span class="node-panel-val">${v}</span></div>`
+  ).join('');
+
+  panel.style.display = 'block';
+}
+
+function renderTable(result) {
+  const { hops } = result;
+  document.getElementById('tableCount').textContent = `${hops.length} トランザクション`;
+
+  if (hops.length === 0) {
+    document.getElementById('hopsBody').innerHTML =
+      '<tr><td colspan="7"><div class="empty-state">送金履歴が見つかりませんでした。</div></td></tr>';
+    return;
+  }
+
+  const explorerBase = result.coin === 'BTC'
+    ? 'https://blockstream.info/tx/'
+    : 'https://etherscan.io/tx/';
+
+  document.getElementById('hopsBody').innerHTML = hops.map(h => {
+    const timeStr = h.timestamp ? new Date(h.timestamp).toLocaleString('ja-JP') : '不明';
+    const entityTag = h.entity
+      ? `<span class="entity-tag ${h.entity.type === 'mixer' ? 'suspect' : ''}">${h.entity.name}</span>`
+      : '';
+    const typeLabel = h.entity
+      ? { exchange: '取引所入金', mixer: '⚠ ミキサー', defi: 'DeFi', }[h.entity.type] || '転送'
+      : '転送';
+    const txShort = h.txHash.slice(0, 10) + '...' + h.txHash.slice(-6);
+
+    return `<tr>
+      <td><span class="hop-badge">${h.hop}</span></td>
+      <td class="addr-cell">${shortAddr(h.fromAddr, h.coin)}
+        <button class="copy-btn" onclick="copyText('${h.fromAddr}')">📋</button>
+      </td>
+      <td class="addr-cell">${shortAddr(h.toAddr, h.coin)}${entityTag}
+        <button class="copy-btn" onclick="copyText('${h.toAddr}')">📋</button>
+      </td>
+      <td class="amount-cell">${formatAmount(h.amount, h.coin)} ${h.coin}${h.txCount > 1 ? `<span style="font-size:10px;color:#718096;"> (${h.txCount}件合計)</span>` : ''}</td>
+      <td style="color:#718096;font-size:12px;">${timeStr}</td>
+      <td style="font-size:12px;color:${h.entity?.type === 'mixer' ? '#fc8181' : '#a0aec0'}">${typeLabel}</td>
+      <td><a class="tx-link" href="${explorerBase}${h.txHash}" target="_blank" rel="noopener">${txShort} ↗</a></td>
+    </tr>`;
+  }).join('');
+}
+
+// ============================================================
+// EXPORT
+// ============================================================
+function exportCSV() {
+  if (!traceResult) return;
+  const { hops, coin, startAddr } = traceResult;
+  const header = 'ホップ,送信元,送信先,金額,通貨,日時,エンティティ,TX Hash';
+  const rows = hops.map(h => [
+    h.hop,
+    h.fromAddr,
+    h.toAddr,
+    formatAmount(h.amount, coin),
+    coin,
+    h.timestamp ? new Date(h.timestamp).toISOString() : '',
+    h.entity ? h.entity.name : '',
+    h.txHash
+  ].join(','));
+
+  const csv = [header, ...rows].join('\n');
+  const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `trace_${coin}_${startAddr.slice(0, 8)}_${Date.now()}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ============================================================
+// HELPERS
+// ============================================================
+function shortAddr(addr, coin) {
+  if (!addr) return '';
+  if (addr.length <= 16) return addr;
+  return addr.slice(0, 8) + '...' + addr.slice(-6);
+}
+
+function formatAmount(val, coin) {
+  if (val == null || isNaN(val)) return '--';
+  if (coin === 'BTC') return val.toFixed(6);
+  return val.toFixed(4);
+}
+
+function copyText(text) {
+  navigator.clipboard.writeText(text).catch(() => {
+    const el = document.createElement('textarea');
+    el.value = text;
+    document.body.appendChild(el);
+    el.select();
+    document.execCommand('copy');
+    document.body.removeChild(el);
+  });
+}
+</script>
+</body>
+</html>

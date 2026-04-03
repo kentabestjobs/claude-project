@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iPS細胞×投資 オンラインセミナー｜個人投資家のためのバイオテック入門</title>
+  <meta name="description" content="iPS細胞って何がすごいの？から、どうやって利益を生むビジネスになるの？まで。専門用語なしで分かりやすく解説する個人投資家向け無料オンラインセミナー。4月5日（日）開催。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal:      #00BFA5;
+      --teal-dark: #00897B;
+      --teal-pale: #E0F7F4;
+      --navy:      #0D1B2A;
+      --navy-mid:  #16293D;
+      --white:     #FFFFFF;
+      --gray-50:   #F8FAFB;
+      --gray-100:  #EEF2F5;
+      --gray-200:  #D8E2EA;
+      --gray-400:  #8FA4B5;
+      --gray-600:  #4A6275;
+      --gray-800:  #1E2D3A;
+      --accent:    #FF6B35;
+      --gold:      #F5A623;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--white);
+      color: var(--gray-800);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* ===== HEADER ===== */
+    .site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(13,27,42,0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0,191,165,0.2);
+    }
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      height: 58px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .header-logo {
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: rgba(255,255,255,0.8);
+      letter-spacing: 0.1em;
+      white-space: nowrap;
+    }
+    .header-logo span { color: var(--teal); }
+    .header-cta {
+      background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+      color: var(--white);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 9px 20px;
+      border-radius: 4px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: opacity 0.2s;
+    }
+    .header-cta:hover { opacity: 0.85; }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      background: var(--navy);
+      overflow: hidden;
+      padding: 120px 20px 80px;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 60% 40%, rgba(0,191,165,0.1) 0%, transparent 60%),
+        linear-gradient(160deg, #0D1B2A 0%, #0F2336 100%);
+    }
+    .hero-inner {
+      position: relative;
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,191,165,0.15);
+      border: 1px solid rgba(0,191,165,0.35);
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+    }
+    .hero-title {
+      font-size: clamp(28px, 5.5vw, 52px);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      margin-bottom: 20px;
+    }
+    .hero-title .ips  { color: var(--teal); }
+    .hero-title .invest {
+      background: linear-gradient(135deg, var(--gold), #FFD166);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: clamp(15px, 2.2vw, 18px);
+      color: rgba(255,255,255,0.65);
+      max-width: 560px;
+      margin: 0 auto 32px;
+      font-weight: 300;
+      line-height: 1.8;
+    }
+    .hero-sub strong { color: rgba(255,255,255,0.9); font-weight: 700; }
+
+    .hero-qs {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 560px;
+      margin: 0 auto 36px;
+      text-align: left;
+    }
+    .hero-q {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 13px 18px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.8);
+    }
+    .hero-q-icon { font-size: 18px; flex-shrink: 0; }
+
+    .hero-cta-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+      color: var(--white);
+      font-weight: 900;
+      font-size: 17px;
+      padding: 17px 40px;
+      border-radius: 6px;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      box-shadow: 0 8px 28px rgba(0,191,165,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(0,191,165,0.45); }
+    .btn-primary::after { content: '→'; }
+    .hero-note { font-size: 12px; color: rgba(255,255,255,0.4); }
+
+    /* ===== DATE BANNER ===== */
+    .date-banner {
+      background: var(--navy-mid);
+      border-top: 1px solid rgba(0,191,165,0.15);
+      border-bottom: 1px solid rgba(0,191,165,0.15);
+      padding: 22px 20px;
+    }
+    .date-banner-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px 32px;
+    }
+    .date-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .date-icon { font-size: 20px; }
+    .date-text {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .date-text span {
+      font-family: 'Lato', sans-serif;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--teal);
+      margin-right: 6px;
+    }
+    .date-sep {
+      color: rgba(255,255,255,0.2);
+      font-size: 20px;
+    }
+    .free-badge {
+      background: var(--teal);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 900;
+      padding: 5px 16px;
+      border-radius: 100px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ===== SECTION COMMON ===== */
+    section { padding: 80px 20px; }
+    .sec-inner { max-width: 760px; margin: 0 auto; }
+    .sec-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--teal-dark);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .sec-title {
+      font-size: clamp(24px, 3.5vw, 36px);
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.35;
+      margin-bottom: 14px;
+    }
+    .sec-lead {
+      font-size: 16px;
+      color: var(--gray-600);
+      line-height: 1.85;
+      font-weight: 300;
+    }
+
+    /* ===== LEARN ===== */
+    .learn { background: var(--white); }
+    .learn-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-top: 44px;
+    }
+    .learn-card {
+      display: flex;
+      gap: 20px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 14px;
+      padding: 28px 24px;
+      align-items: flex-start;
+    }
+    .learn-num-badge {
+      flex-shrink: 0;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--navy);
+      border: 2px solid var(--teal);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .learn-num-badge .p-label {
+      font-size: 8px;
+      font-weight: 700;
+      color: var(--teal);
+      letter-spacing: 0.1em;
+      line-height: 1;
+    }
+    .learn-num-badge .p-num {
+      font-family: 'Lato', sans-serif;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1;
+    }
+    .learn-body { flex: 1; min-width: 0; }
+    .learn-theme {
+      display: inline-block;
+      background: var(--teal-pale);
+      color: var(--teal-dark);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 3px 10px;
+      border-radius: 100px;
+      margin-bottom: 8px;
+    }
+    .learn-body h3 {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .learn-body p {
+      font-size: 14px;
+      color: var(--gray-600);
+      line-height: 1.85;
+      margin-bottom: 14px;
+    }
+    .learn-pts {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .learn-pts li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--gray-800);
+    }
+    .learn-pts li::before {
+      content: '✓';
+      color: var(--teal-dark);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ===== WHY NOW ===== */
+    .why-now { background: var(--navy); }
+    .why-now .sec-title { color: var(--white); }
+    .why-now .sec-lead { color: rgba(255,255,255,0.55); }
+    .why-now .sec-label { color: var(--teal); }
+    .timeline-list {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin-top: 44px;
+      border: 1px solid rgba(0,191,165,0.2);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .tl-step {
+      padding: 24px 20px;
+      border-right: 1px solid rgba(0,191,165,0.2);
+      position: relative;
+    }
+    .tl-step:last-child { border-right: none; }
+    .tl-year {
+      font-family: 'Lato', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--teal);
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+    }
+    .tl-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.45;
+      margin-bottom: 8px;
+    }
+    .tl-desc {
+      font-size: 12px;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.7;
+    }
+    .tl-badge {
+      display: inline-block;
+      margin-top: 10px;
+      background: rgba(0,191,165,0.18);
+      border: 1px solid rgba(0,191,165,0.35);
+      color: var(--teal);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 4px;
+    }
+    .tl-badge.now { background: rgba(0,191,165,0.35); }
+
+    .why-note {
+      margin-top: 28px;
+      background: rgba(0,191,165,0.08);
+      border: 1px solid rgba(0,191,165,0.22);
+      border-radius: 12px;
+      padding: 22px 24px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .why-note-icon { font-size: 24px; flex-shrink: 0; }
+    .why-note strong { display: block; font-size: 15px; color: var(--white); margin-bottom: 6px; }
+    .why-note p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.8; }
+
+    /* ===== SEMINAR DETAIL ===== */
+    .detail { background: var(--gray-50); }
+    .detail-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-top: 36px;
+    }
+    .detail-row {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      border-bottom: 1px solid var(--gray-100);
+    }
+    .detail-row:last-child { border-bottom: none; }
+    .detail-key {
+      background: var(--gray-50);
+      padding: 18px 20px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--teal-dark);
+      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      border-right: 1px solid var(--gray-100);
+    }
+    .detail-val {
+      padding: 18px 20px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .detail-val small {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--gray-400);
+    }
+    .detail-val .highlight {
+      font-family: 'Lato', sans-serif;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--teal);
+    }
+    .free-tag {
+      display: inline-block;
+      background: var(--teal);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 900;
+      padding: 3px 12px;
+      border-radius: 4px;
+    }
+
+    /* ===== REGISTER ===== */
+    .register {
+      background: linear-gradient(160deg, var(--navy) 0%, var(--navy-mid) 100%);
+      text-align: center;
+    }
+    .register .sec-title { color: var(--white); }
+    .register .sec-lead { color: rgba(255,255,255,0.55); margin: 0 auto 36px; }
+    .register .sec-label { color: var(--teal); }
+    .reg-box {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(0,191,165,0.22);
+      border-radius: 16px;
+      padding: 36px 32px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .form-row { margin-bottom: 14px; text-align: left; }
+    .form-row label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 6px;
+      letter-spacing: 0.05em;
+    }
+    .form-row label .req { color: var(--accent); margin-left: 4px; }
+    .form-row input,
+    .form-row select {
+      width: 100%;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 15px;
+      color: var(--white);
+      font-family: 'Noto Sans JP', sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+      -webkit-appearance: none;
+    }
+    .form-row input:focus,
+    .form-row select:focus { border-color: var(--teal); }
+    .form-row input::placeholder { color: rgba(255,255,255,0.25); }
+    .form-row select option { background: #1a2a3a; color: var(--white); }
+    .form-submit {
+      width: 100%;
+      background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+      color: var(--white);
+      font-weight: 900;
+      font-size: 17px;
+      padding: 16px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      margin-top: 6px;
+      box-shadow: 0 8px 28px rgba(0,191,165,0.32);
+      transition: transform 0.2s, box-shadow 0.2s;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+    .form-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(0,191,165,0.42); }
+    .form-note {
+      font-size: 11px;
+      color: rgba(255,255,255,0.35);
+      margin-top: 14px;
+      line-height: 1.7;
+    }
+
+    /* ===== FAQ ===== */
+    .faq { background: var(--white); }
+    .faq-list {
+      margin-top: 36px;
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .faq-item { border-bottom: 1px solid var(--gray-200); }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-q {
+      width: 100%;
+      background: var(--white);
+      border: none;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      text-align: left;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--navy);
+      transition: background 0.15s;
+    }
+    .faq-q:hover { background: var(--gray-50); }
+    .faq-q-icon {
+      flex-shrink: 0;
+      width: 26px; height: 26px;
+      border-radius: 6px;
+      background: var(--teal);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .faq-arrow {
+      margin-left: auto;
+      color: var(--gray-400);
+      font-size: 16px;
+      flex-shrink: 0;
+      transition: transform 0.25s;
+    }
+    .faq-item.open .faq-arrow { transform: rotate(180deg); }
+    .faq-a {
+      display: none;
+      padding: 0 24px 20px 64px;
+      font-size: 14px;
+      color: var(--gray-600);
+      line-height: 1.85;
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--navy);
+      padding: 36px 20px;
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Lato', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+    }
+    .footer-logo span { color: var(--teal); }
+    .footer-copy {
+      font-size: 11px;
+      color: rgba(255,255,255,0.22);
+      line-height: 1.8;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 640px) {
+      section { padding: 60px 16px; }
+
+      .date-banner-inner { flex-direction: column; gap: 10px; }
+      .date-sep { display: none; }
+
+      .learn-card { flex-direction: column; gap: 14px; }
+      .learn-num-badge { width: 44px; height: 44px; }
+      .learn-num-badge .p-num { font-size: 17px; }
+
+      .timeline-list {
+        grid-template-columns: 1fr;
+        border-radius: 12px;
+      }
+      .tl-step {
+        border-right: none;
+        border-bottom: 1px solid rgba(0,191,165,0.2);
+      }
+      .tl-step:last-child { border-bottom: none; }
+
+      .why-note { flex-direction: column; }
+
+      .detail-row { grid-template-columns: 110px 1fr; }
+      .detail-key { font-size: 11px; padding: 14px 12px; }
+      .detail-val { font-size: 14px; padding: 14px 14px; }
+      .detail-val .highlight { font-size: 18px; }
+
+      .reg-box { padding: 24px 18px; }
+      .form-submit { font-size: 15px; }
+
+      .faq-a { padding-left: 24px; }
+
+      .btn-primary { font-size: 15px; padding: 15px 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-logo">マネーヒーローズ会員限定案内</div>
+    <a href="#register" class="header-cta">無料で参加する</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">個人投資家向け 無料オンラインセミナー</div>
+    <h1 class="hero-title">
+      <span class="ips">iPS細胞</span>が<br>
+      <span class="invest">投資チャンス</span>に変わる仕組み
+    </h1>
+    <p class="hero-sub">
+      「何がすごいの？」から「どう儲かるの？」まで<br>
+      <strong>専門用語ゼロ</strong>で、個人投資家のためにわかりやすく解説します。
+    </p>
+
+    <div class="hero-qs">
+      <div class="hero-q">
+        iPS細胞って結局なんなの？なんでノーベル賞なの？
+      </div>
+      <div class="hero-q">
+        バイオテック企業ってどうやって利益を出すの？
+      </div>
+      <div class="hero-q">
+        私たち個人投資家が恩恵を受けるには？
+      </div>
+    </div>
+
+    <div class="hero-cta-wrap">
+      <a href="#register" class="btn-primary">無料で申し込む</a>
+      <span class="hero-note">4月5日（日）開催 ／ 完全無料</span>
+    </div>
+  </div>
+</section>
+
+<div class="date-banner">
+  <div class="date-banner-inner">
+    <div class="date-item">
+      <div class="date-text">
+        <span>第1回</span>4月5日（日）午前10:00〜
+      </div>
+    </div>
+    <div class="date-sep">｜</div>
+    <div class="date-item">
+      <div class="date-text">
+        <span>第2回</span>4月5日（日）夜20:00〜
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="learn">
+  <div class="sec-inner">
+    <span class="sec-label">セミナー内容</span>
+    <h2 class="sec-title">3つのテーマで<br>「わからない」を全部解決</h2>
+    <p class="sec-lead">iPS細胞の基礎から、ビジネスの仕組み、個人投資家としての活かし方まで。90分で丸ごと理解できます。</p>
+
+    <div class="learn-list">
+
+      <div class="learn-card">
+        <div class="learn-num-badge">
+          <span class="p-label">PART</span>
+          <span class="p-num">01</span>
+        </div>
+        <div class="learn-body">
+          <span class="learn-theme">iPS細胞の基本</span>
+          <h3>iPS細胞って<br>そもそも何なの？何が凄いの？</h3>
+          <p>難しい言葉を一切使わず、iPS細胞の仕組みをゼロから解説。なぜノーベル賞なのか、今まで不可能だった何が可能になったのかをわかりやすく説明します。</p>
+          <ul class="learn-pts">
+            <li>iPS細胞と普通の細胞・ES細胞との違い</li>
+            <li>「山中因子」がなぜ革命的だったのか？</li>
+            <li>再生医療・創薬・難病研究の3つの応用領域</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="learn-card">
+        <div class="learn-num-badge">
+          <span class="p-label">PART</span>
+          <span class="p-num">02</span>
+        </div>
+        <div class="learn-body">
+          <span class="learn-theme">ビジネスと収益化</span>
+          <h3>iPS細胞はどうやって<br>利益を生むビジネスに変わるの？</h3>
+          <p>単なる「研究」や「夢の医療」ではなく、いよいよ莫大な利益を生み出す『巨大な実業』として本格始動した裏側を公開。なぜ価格競争が起きず、確実な利益が積み上がる最強の市場なのかを解説します。</p>
+          <ul class="learn-pts">
+            <li>「遠い未来の医療」から「莫大なキャッシュを生む事業」への転換点</li>
+            <li>社会実装化によって生まれる「圧倒的な需要」と消費構造</li>
+            <li>実社会で動く、生々しい「お金の流れ」の全貌</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="learn-card">
+        <div class="learn-num-badge">
+          <span class="p-label">PART</span>
+          <span class="p-num">03</span>
+        </div>
+        <div class="learn-body">
+          <span class="learn-theme">投資家としての戦略</span>
+          <h3>私たち投資家はどう<br>恩恵を受け取るの？</h3>
+          <p>証券会社でバイオ株やETFを買うような一般的な話ではありません。通常は一部の大企業にしか回ってこない巨大事業の成長の果実を、個人投資家が真っ当に受け取る（一枚噛む）ための「具体的な参画ルート」をお伝えします。</p>
+          <ul class="learn-pts">
+            <li>一般のニュースには絶対に出回らない「一次情報」の正体</li>
+            <li>実体のある巨大ビジネスに個人が「参画」する具体的な仕組み</li>
+            <li>今後、架空の案件に騙されないための「絶対的な見極め基準」</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="why-now">
+  <div class="sec-inner">
+    <span class="sec-label">なぜ「今」なのか</span>
+    <h2 class="sec-title">iPS細胞は「夢の話」から<br>「現実のビジネス」へ</h2>
+    <p class="sec-lead">2006年の発見から約20年。研究フェーズを経て、いよいよ「社会実装フェーズ」に突入しています。</p>
+
+    <div class="timeline-list">
+      <div class="tl-step">
+        <div class="tl-year">2006年</div>
+        <div class="tl-title">iPS細胞を樹立</div>
+        <div class="tl-desc">山中教授がマウスの皮膚細胞から多能性幹細胞の作製に成功</div>
+        <span class="tl-badge">基礎研究</span>
+      </div>
+      <div class="tl-step">
+        <div class="tl-year">2012年</div>
+        <div class="tl-title">ノーベル賞受賞</div>
+        <div class="tl-desc">世界が注目し、研究投資が急加速</div>
+        <span class="tl-badge">国際認知</span>
+      </div>
+      <div class="tl-step">
+        <div class="tl-year">2014年〜</div>
+        <div class="tl-title">臨床試験が開始</div>
+        <div class="tl-desc">加齢黄斑変性・パーキンソン病・心不全など相次いで開始</div>
+        <span class="tl-badge">臨床フェーズ</span>
+      </div>
+      <div class="tl-step">
+        <div class="tl-year">2020年代〜</div>
+        <div class="tl-title">製品化が現実に</div>
+        <div class="tl-desc">複数製品が承認申請・承認取得の段階へ</div>
+        <span class="tl-badge now">社会実装</span>
+      </div>
+    </div>
+
+    <div class="why-note">
+      <div>
+        <strong>市場が動くのは「実用化後」ではなく「その前」</strong>
+        <p>製品承認や提携発表など大きなイベントが起きる前後に市場が反応を示すのが通説です。社会実装フェーズに入った今こそ、仕組みを理解して備えておくべきタイミングです。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="detail">
+  <div class="sec-inner">
+    <span class="sec-label">開催概要</span>
+    <h2 class="sec-title">セミナー詳細</h2>
+
+    <div class="detail-card">
+      <div class="detail-row">
+        <div class="detail-key">開催日時</div>
+        <div class="detail-val">
+          4月5日（日）<span class="highlight">10:00〜</span> / <span class="highlight">20:00〜</span>
+          <small>各回 約60分</small>
+        </div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-key">開催形式</div>
+        <div class="detail-val">オンライン <small>（ウェビナー）スマホ・タブレット可</small></div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-key">参加費</div>
+        <div class="detail-val">
+          <span class="highlight">¥0</span>
+          <span class="free-tag">完全無料</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="register" id="register">
+  <div class="sec-inner">
+    <span class="sec-label">申し込み</span>
+    <h2 class="sec-title">無料で参加登録する</h2>
+    <p class="sec-lead">先着順です。お早めにご登録ください。</p>
+
+    <div class="reg-box">
+      <form action="https://utage-system.com/r/WO9FHMj0zMMF/store" method="POST">
+        
+        <div class="form-row">
+          <label>お名前 <span class="req">必須</span></label>
+          <input type="text" name="name" placeholder="山田太郎" required>
+        </div>
+        
+        <div class="form-row">
+          <label>電話番号 <span class="req">必須</span></label>
+          <input type="tel" name="phone" placeholder="09012345678" required>
+        </div>
+        
+        <div class="form-row">
+          <label>オンラインセミナー参加日 <span class="req">必須</span></label>
+          <select name="free1" required>
+            <option value="" disabled selected>選択してください</option>
+            <option value="4/5(日) 10:00〜">4/5(日) 10:00〜</option>
+            <option value="4/5(日) 20:00〜">4/5(日) 20:00〜</option>
+          </select>
+        </div>
+        
+        <button class="form-submit" type="submit">無料で参加を申し込む →</button>
+      </form>
+      <p class="form-note">
+        ご登録いただいた連絡先に参加案内をお送りします。<br>
+        個人情報は厳重に管理し、セミナー連絡以外には使用しません。
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="sec-inner">
+    <span class="sec-label">よくある質問</span>
+    <h2 class="sec-title">FAQ</h2>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" type="button">
+          <span class="faq-q-icon">Q</span>
+          理系・医療の知識がなくても理解できますか？
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">はい、まったく問題ありません。専門用語が出てきた場合はその都度わかりやすく言い換えてお伝えします。投資家として知っておくべき情報に絞って解説しますので、安心してご参加ください。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">
+          <span class="faq-q-icon">Q</span>
+          当日参加できない場合はどうなりますか？
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">非常クローズドな内容となるため、アーカイブ動画等の準備がありません。次回の開催をお待ちください。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">
+          <span class="faq-q-icon">Q</span>
+          セミナー後に何かを購入・契約させられますか？
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">いいえ。本セミナーは教育目的のコンテンツです。特定の金融商品・投資サービスへの勧誘・販売は一切行いません。投資判断はすべてご自身でお願いします。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">
+          <span class="faq-q-icon">Q</span>
+          スマートフォンでも参加できますか？
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">はい、専用の試聴ページ（URL）をお送りしますので、PC・スマートフォンのどちらからでもご参加いただけます。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">iPS<span>×</span>INVEST SEMINAR</div>
+  <p class="footer-copy">
+    本セミナーは教育・情報提供を目的としており、特定の金融商品への投資を推奨するものではありません。<br>
+    投資にはリスクが伴います。投資判断はご自身の責任で行ってください。<br>
+    © 2026 MoneyHeroes All rights reserved.
+  </p>
+</footer>
+
+<script>
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) window.scrollTo({ top: target.offsetTop - 62, behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>

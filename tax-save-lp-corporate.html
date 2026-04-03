@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中小企業経営強化税制を活用した即時償却サポート｜元国税庁調査官監修</title>
+  <meta name="description" content="利益が出た期に有効な「中小企業経営強化税制」を活用し、1000万円からの事業導入で初年度の全額経費化（即時償却）をサポート。元国税庁調査官監修のもと、税務リスクを抑え、中長期的な経営の余力を生み出す選択肢をご提案します。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --gold: #205493;       /* メインの青に置き換え */
+      --gold-light: #2B73C4;
+      --gold-pale: #F0F6FF;
+      --navy: #FFFFFF;       /* 背景を白に */
+      --navy-mid: #F8FAFC;   /* 少しグレーがかった白 */
+      --navy-light: #E2E8F0;
+      --white: #111111;      /* 白だった文字を濃いグレーに */
+      --bg-btn-text: #FFFFFF; /* ボタン用文字色 */
+      --gray-100: #F7F7F7;
+      --gray-200: #E8E8E8;
+      --gray-400: #999999;
+      --gray-600: #555555;
+      --gray-800: #222222;
+      --accent: #E67E22;     /* アクセントのオレンジ */
+      --danger: #C0392B;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Noto Sans JP', sans-serif; background: #FFFFFF; color: #111111; line-height: 1.7; overflow-x: hidden; }
+    
+    .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--gray-200); padding: 0 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .header-inner { max-width: 1100px; margin: 0 auto; height: 64px; display: flex; align-items: center; justify-content: space-between; }
+    .header-logo { font-family: 'Lato', sans-serif; font-weight: 700; font-size: 14px; color: var(--gold); letter-spacing: 0.1em; }
+    .header-logo span { color: var(--accent); }
+    .header-cta { background: var(--accent); color: var(--bg-btn-text); font-weight: 700; font-size: 13px; padding: 10px 22px; border-radius: 4px; text-decoration: none; transition: opacity 0.2s; box-shadow: 0 4px 12px rgba(230,126,34,0.3); }
+    
+    .hero { background: var(--navy-mid); min-height: 100vh; display: flex; align-items: center; position: relative; padding-top: 64px; }
+    .hero-inner { position: relative; max-width: 1100px; margin: 0 auto; padding: 80px 24px; width: 100%; z-index: 2; }
+    .hero-badge { display: inline-flex; background: rgba(32,84,147,0.1); border: 1px solid rgba(32,84,147,0.2); color: var(--gold); font-size: 12px; font-weight: 700; padding: 7px 16px; border-radius: 4px; margin-bottom: 28px; }
+    .hero-title { font-size: clamp(28px, 4.5vw, 52px); font-weight: 900; color: var(--white); line-height: 1.3; margin-bottom: 8px; }
+    .hero-title .highlight { color: var(--gold); }
+    .hero-sub { font-size: clamp(20px, 3vw, 36px); font-weight: 700; color: var(--gray-600); margin-bottom: 32px; }
+    .hero-desc { font-size: 16px; color: var(--gray-600); max-width: 580px; margin-bottom: 48px; line-height: 1.8; }
+    .hero-stats { display: flex; gap: 40px; margin-bottom: 48px; flex-wrap: wrap; text-align: left; }
+    .hero-stat { border-left: 2px solid var(--gold); padding-left: 16px; }
+    .hero-stat-num { font-size: 36px; font-weight: 900; color: var(--gold); line-height: 1; }
+    .hero-stat-num span { font-size: 16px; color: var(--gray-600); }
+    .hero-stat-label { font-size: 12px; font-weight: 700; color: var(--gray-600); }
+    .btn-primary { display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: var(--bg-btn-text); font-weight: 700; font-size: 16px; padding: 18px 36px; border-radius: 6px; text-decoration: none; box-shadow: 0 4px 16px rgba(230,126,34,0.3); }
+    
+    .section { padding: 96px 24px; background: #FFFFFF; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label { font-size: 11px; font-weight: 700; color: var(--gold-light); margin-bottom: 12px; letter-spacing: 0.1em; }
+    .section-title { font-size: clamp(24px, 3.5vw, 40px); font-weight: 900; color: var(--white); margin-bottom: 16px; }
+    .section-desc { font-size: 16px; color: var(--gray-600); line-height: 1.8; }
+    
+    .problem { background: var(--navy-mid); }
+    .problem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .problem-item { background: #FFFFFF; padding: 32px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); display: flex; gap: 16px; border: 1px solid var(--gray-200); }
+    .problem-icon { font-size: 24px; min-width: 40px; }
+    .problem-text strong { display: block; font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 6px; }
+    .problem-text p { font-size: 14px; color: var(--gray-600); }
+    .problem-arrow { text-align: center; margin-top: 48px; font-weight: 900; color: var(--white); }
+    
+    .solution-highlight { background: var(--gold); border-radius: 12px; padding: 56px 48px; color: #FFFFFF; text-align: center; box-shadow: 0 12px 32px rgba(32,84,147,0.2); }
+    .solution-highlight-label { color: rgba(255,255,255,0.8); }
+    .solution-highlight-title { color: #FFFFFF; font-size: 32px; font-weight: 900; margin-bottom: 24px; }
+    .solution-highlight-desc { color: rgba(255,255,255,0.9); }
+    
+    .solution-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-top: 48px; }
+    .solution-card { background: #FFFFFF; border: 1px solid var(--gray-200); border-radius: 8px; padding: 32px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+    .solution-card h3 { color: var(--gold); font-size: 18px; margin-bottom: 12px; }
+    .solution-card-num { color: var(--gray-200); font-size: 40px; font-weight: 900; margin-bottom: 16px; }
+    
+    .merit { background: var(--navy-mid); }
+    .merit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .merit-item { background: #FFFFFF; padding: 40px 32px; text-align: center; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    .merit-item-icon { font-size: 32px; margin-bottom: 20px; color: var(--gold); }
+    .merit-num { font-size: 36px; color: var(--accent); font-weight: 900; }
+    .merit-item h3 { font-size: 18px; color: var(--white); margin: 12px 0; }
+    
+    .process-steps { max-width: 800px; margin: 0 auto; }
+    .process-step { display: grid; grid-template-columns: 80px 1fr; gap: 32px; margin-bottom: 24px; }
+    .process-step-num { width: 80px; height: 80px; background: var(--gold); color: #FFFFFF; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 900; font-size: 24px; }
+    .process-step-num span { color: #FFFFFF; }
+    .process-step-body h3 { font-size: 20px; color: var(--white); margin-bottom: 8px; }
+    .process-step-body .step-note { display: inline-block; background: var(--gold-pale); color: var(--gold); padding: 4px 12px; border-radius: 4px; font-size: 12px; font-weight: 700; margin-top: 8px; }
+    
+    .trust { background: #FFFFFF; }
+    .trust-profile { background: var(--navy-mid); border-radius: 12px; display: grid; grid-template-columns: 240px 1fr; border: 1px solid var(--gray-200); }
+    .trust-avatar { font-size: 64px; text-align: center; margin: 24px; }
+    .trust-profile-body { padding: 40px; }
+    .trust-profile-body h3 { font-size: 20px; color: var(--white); border-bottom: 2px solid var(--gold); display: inline-block; margin-bottom: 16px; }
+    
+    .faq-item { border: 1px solid var(--gray-200); border-radius: 8px; margin-bottom: 16px; background: #FFFFFF; }
+    .faq-q { padding: 24px; font-weight: 700; color: var(--white); display: flex; align-items: center; cursor: pointer; }
+    .faq-q-mark { color: var(--gold); font-size: 24px; margin-right: 16px; font-weight: 900; }
+    
+    .cta-section { background: var(--gold); color: #FFFFFF; text-align: center; border-top: 4px solid var(--accent); }
+    .cta-title { color: #FFFFFF; font-size: 36px; font-weight: 900; margin-bottom: 24px; }
+    .cta-desc { color: rgba(255,255,255,0.9); }
+    .cta-form { background: #FFFFFF; border-radius: 12px; padding: 40px; max-width: 600px; margin: 0 auto; text-align: left; }
+    .form-group label { color: var(--white); font-weight: 700; font-size: 13px; }
+    .form-group input, .form-group select { width: 100%; border: 1px solid var(--gray-400); padding: 12px; border-radius: 4px; background: #FFFFFF; color: var(--white); }
+    .form-submit { background: var(--accent); color: #FFFFFF; font-size: 18px; font-weight: 900; padding: 20px; border-radius: 6px; border: none; width: 100%; display: block; margin-top: 24px; box-shadow: 0 4px 16px rgba(230,126,34,0.3); }
+    
+    .site-footer { background: #1B365D; color: rgba(255,255,255,0.6); padding: 48px 24px; text-align: center; }
+    .footer-logo { color: #FFFFFF; font-weight: 900; margin-bottom: 16px; }
+    @media (max-width: 768px) {
+      .trust-profile { grid-template-columns: 1fr; }
+      .process-step { grid-template-columns: 60px 1fr; }
+    }
+</style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-logo">HS<span>PROMOTION</span> — 税制活用サポート</div>
+      <a href="#contact" class="header-cta">無料相談を予約する →</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-inner">
+      <div class="hero-badge">元国税庁調査官監修 — 税務リスクゼロへ</div>
+      <h1 class="hero-title">
+        利益が出たら、<br>
+        <span class="highlight">税金を払う前に</span><br>
+        経営力を強化する。
+      </h1>
+      <p class="hero-sub">中小企業経営強化税制 × 即時償却サポート</p>
+      <p class="hero-desc">
+        1,000万円からの設備導入で、<strong style="color:var(--accent)">初年度に全額経費化</strong>が可能。
+        税務調査の経験を持つ専門家が、適法・確実な節税プランを設計します。
+      </p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">100<span>%</span></div>
+          <div class="hero-stat-label">初年度経費化率</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">0<span>円</span></div>
+          <div class="hero-stat-label">相談・診断料金</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">30<span>日</span></div>
+          <div class="hero-stat-label">最短導入期間</div>
+        </div>
+      </div>
+      <div class="hero-cta-wrap">
+        <a href="#contact" class="btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M8 12h8M12 8l4 4-4 4"/>
+          </svg>
+          無料で適用可否を診断する
+        </a>
+        <span class="hero-note">※ 費用は一切かかりません</span>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>SCROLL</span>
+      <div class="hero-scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="section problem">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="section-label">PROBLEM</div>
+        <h2 class="section-title">こんなお悩みはありませんか？</h2>
+        <p class="section-desc">多くの中小企業経営者が「利益が出た期」に共通して抱える課題です。</p>
+      </div>
+      <div class="problem-grid">
+        <div class="problem-item">
+          <div class="problem-icon">😩</div>
+          <div class="problem-text">
+            <strong>税負担が重くてキャッシュが残らない</strong>
+            <p>利益が出るほど法人税・所得税が増え、手元に資金が残らない状態が続いている。</p>
+          </div>
+        </div>
+        <div class="problem-item">
+          <div class="problem-icon">😰</div>
+          <div class="problem-text">
+            <strong>節税したいけど税務リスクが怖い</strong>
+            <p>グレーな節税策は税務調査で否認されるリスク。安全・確実な方法を知りたい。</p>
+          </div>
+        </div>
+        <div class="problem-item">
+          <div class="problem-icon">🤔</div>
+          <div class="problem-text">
+            <strong>税制の仕組みが複雑でよくわからない</strong>
+            <p>「即時償却」「特別控除」など制度が多く、自社に何が使えるのか判断できない。</p>
+          </div>
+        </div>
+        <div class="problem-item">
+          <div class="problem-icon">⏰</div>
+          <div class="problem-text">
+            <strong>決算直前で時間がない</strong>
+            <p>期末が近づいてから相談しても対応が間に合わないと言われてしまう。</p>
+          </div>
+        </div>
+      </div>
+      <div class="problem-arrow">
+        これらを全て解決するのが
+        <strong>「中小企業経営強化税制 × 即時償却」です</strong>
+        <div class="arrow-down"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTION -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="section-label">SOLUTION</div>
+        <h2 class="section-title">なぜ即時償却で節税できるのか</h2>
+      </div>
+      <div class="solution-highlight">
+        <div class="solution-highlight-label">MECHANISM</div>
+        <h3 class="solution-highlight-title">
+          設備投資した金額を<em>初年度に全額経費化</em>することで、<br>
+          課税所得を大幅に圧縮できます。
+        </h3>
+        <p class="solution-highlight-desc">
+          通常、機械や設備の購入費用は「減価償却」として数年〜十数年かけて経費化されます。
+          しかし「中小企業経営強化税制」を活用すれば、対象設備の取得価額を
+          <strong style="color:var(--accent)">導入初年度に100%経費として計上</strong>でき、
+          その期の法人税を大幅に削減できます。
+        </p>
+      </div>
+      <div class="solution-cards">
+        <div class="solution-card">
+          <div class="tag">MERIT 1</div>
+          <div class="solution-card-num">01</div>
+          <h3>初年度に全額経費化</h3>
+          <p>1,000万円の設備を導入した場合、通常は数年かけて経費化するところ、初年度に全額計上できます。法人税率30%なら約300万円の節税効果。</p>
+        </div>
+        <div class="solution-card">
+          <div class="tag">MERIT 2</div>
+          <div class="solution-card-num">02</div>
+          <h3>税務リスクなし・完全合法</h3>
+          <p>国が認めた正式な税制優遇措置です。元国税庁調査官の監修のもと、適法・適切な手続きで申請するため、税務調査への対応も万全です。</p>
+        </div>
+        <div class="solution-card">
+          <div class="tag">MERIT 3</div>
+          <div class="solution-card-num">03</div>
+          <h3>経営力の強化と節税を同時実現</h3>
+          <p>節税のためだけでなく、実際に事業に必要な設備・システムへの投資が対象。会社の生産性向上と税負担軽減を同時に達成できます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MERIT -->
+  <section class="section merit">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="section-label">WHY US</div>
+        <h2 class="section-title">私たちが選ばれる3つの理由</h2>
+        <p class="section-desc">元国税庁調査官が直接監修。税務の現場を知り尽くした専門家チームがサポートします。</p>
+      </div>
+      <div class="merit-grid">
+        <div class="merit-item">
+          <div class="merit-item-icon">🏛</div>
+          <div class="merit-num">元<span class="merit-num-sub">国税庁</span></div>
+          <h3>調査官が直接監修</h3>
+          <p>税務調査の実務を経験した元国税庁調査官が監修。どこが見られるかを知っているからこそ、リスクゼロのプランを設計できます。</p>
+        </div>
+        <div class="merit-item">
+          <div class="merit-item-icon">📋</div>
+          <div class="merit-num">0<span class="merit-num-sub">円</span></div>
+          <h3>完全無料の適用可否診断</h3>
+          <p>まず御社が制度を活用できるかどうかを無料で診断。「使えない」とわかった場合も費用は一切発生しません。</p>
+        </div>
+        <div class="merit-item">
+          <div class="merit-item-icon">⚡</div>
+          <div class="merit-num">最短<span class="merit-num-sub">30日</span></div>
+          <h3>スピード対応・決算直前もOK</h3>
+          <p>決算期が近くても対応可能。経験豊富なチームが最短スケジュールで手続きを完結させます。期末ギリギリのご相談もお気軽に。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="section-label">FLOW</div>
+        <h2 class="section-title">ご相談から導入までの流れ</h2>
+        <p class="section-desc">最短4ステップで、税制活用による節税を実現します。</p>
+      </div>
+      <div class="process-steps">
+        <div class="process-step">
+          <div class="process-step-num"><span>STEP</span><span>01</span></div>
+          <div class="process-step-body">
+            <h3>無料相談・ヒアリング</h3>
+            <p>まずはオンラインまたはお電話で現状をお聞かせください。業種・規模・今期の利益状況をヒアリングし、制度の適用可否を初期判断します。</p>
+            <span class="step-note">所要時間：約30分 ／ 完全無料</span>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="process-step-num"><span>STEP</span><span>02</span></div>
+          <div class="process-step-body">
+            <h3>適用可否・節税効果の診断</h3>
+            <p>ヒアリング内容をもとに、元国税庁調査官が節税シミュレーションを作成。どの設備をいくら導入すれば何円の節税になるかを明示します。</p>
+            <span class="step-note">最短3営業日以内に診断結果をご報告</span>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="process-step-num"><span>STEP</span><span>03</span></div>
+          <div class="process-step-body">
+            <h3>プラン提案・設備選定のサポート</h3>
+            <p>御社の事業内容に合った対象設備を提案。既存の投資計画がある場合は、その設備が制度の対象になるかも確認できます。</p>
+            <span class="step-note">税務・経営両面でのアドバイス付き</span>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="process-step-num"><span>STEP</span><span>04</span></div>
+          <div class="process-step-body">
+            <h3>申請サポート・導入完了</h3>
+            <p>経営力向上計画の認定申請から設備導入、確定申告の税制適用まで一貫サポート。複雑な手続きは全て専門スタッフが代行します。</p>
+            <span class="step-note">最短30日で節税効果が確定</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section class="section trust">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="section-label">SUPERVISOR</div>
+        <h2 class="section-title">監修者のご紹介</h2>
+      </div>
+      <div class="trust-profile">
+        <div class="trust-profile-img">
+          <div class="trust-avatar">👨‍💼</div>
+          <div class="trust-profile-name">監修専門家</div>
+          <div class="trust-profile-role">元 国税庁 調査官<br>税務コンサルタント</div>
+        </div>
+        <div class="trust-profile-body">
+          <h3>「税務調査の現場を知るからこそ、安全な節税ができる」</h3>
+          <p>
+            国税庁での調査官経験を通じて、税務否認のリスクや調査官の着眼点を熟知しています。
+            多くの中小企業が「知らないから使えない」制度で損をしている現状を変えたいという思いから、
+            このサービスを監修しています。
+          </p>
+          <p>
+            中小企業経営強化税制は、国が中小企業の設備投資を後押しするために設けた制度です。
+            適切に活用することで、企業の競争力強化と税負担軽減を同時に実現できます。
+            まず無料相談で、御社に最適なプランをご提案します。
+          </p>
+          <div class="trust-badges">
+            <span class="trust-badge">元国税庁調査官</span>
+            <span class="trust-badge">中小企業診断士</span>
+            <span class="trust-badge">税務コンサルタント</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="section-label">FAQ</div>
+        <h2 class="section-title">よくある質問</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-mark">Q</span>
+            <span class="faq-q-text">どんな会社でも利用できますか？</span>
+            <span class="faq-q-icon">+</span>
+          </div>
+          <div class="faq-a">
+            中小企業基本法上の中小企業者・小規模事業者が対象です。業種や規模によって条件が異なりますが、まずは無料診断でご確認いただけます。青色申告を行っている法人・個人事業主が基本条件です。
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-mark">Q</span>
+            <span class="faq-q-text">1,000万円以下の設備投資でも使えますか？</span>
+            <span class="faq-q-icon">+</span>
+          </div>
+          <div class="faq-a">
+            はい、対象設備の取得価額が30万円以上であれば適用可能なケースもあります。ただし、節税効果の大きさは投資額に比例するため、効果的なプランとしては1,000万円以上を推奨しています。詳しくは無料相談でご確認ください。
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-mark">Q</span>
+            <span class="faq-q-text">どんな設備が対象になりますか？</span>
+            <span class="faq-q-icon">+</span>
+          </div>
+          <div class="faq-a">
+            生産性向上に資する機械・装置、工具、器具備品、建物附属設備、ソフトウェアなどが対象です。業種によって対象範囲が異なります。御社の投資計画をお聞かせいただければ、対象かどうかを専門家が判断します。
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-mark">Q</span>
+            <span class="faq-q-text">決算直前でも対応してもらえますか？</span>
+            <span class="faq-q-icon">+</span>
+          </div>
+          <div class="faq-a">
+            はい、可能な限り対応します。ただし、経営力向上計画の認定には一定の審査期間が必要なため、早めのご相談を推奨しています。決算まで3ヶ月以上あれば、ほとんどのケースで対応可能です。
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-mark">Q</span>
+            <span class="faq-q-text">費用はいくらかかりますか？</span>
+            <span class="faq-q-icon">+</span>
+          </div>
+          <div class="faq-a">
+            初回相談・適用可否診断は完全無料です。サポート費用は成功報酬型を基本としており、節税効果が生まれた場合のみ発生します。詳しい費用体系は相談時にご説明します。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section cta-section" id="contact">
+    <div class="section-inner">
+      <div class="cta-inner">
+        <div class="cta-label">FREE CONSULTATION</div>
+        <h2 class="cta-title">まず、無料で<br>適用可否を診断します</h2>
+        <p class="cta-desc">
+          30分のヒアリングで、御社に節税余地があるかを明確にします。<br>
+          診断後に必ず契約になるわけではありません。まずはお気軽にご相談ください。
+        </p>
+        <div class="cta-form">
+          <div class="cta-form-title">無料相談フォーム</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>会社名 *</label>
+              <input type="text" placeholder="株式会社〇〇">
+            </div>
+            <div class="form-group">
+              <label>お名前 *</label>
+              <input type="text" placeholder="山田 太郎">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>電話番号 *</label>
+              <input type="tel" placeholder="03-0000-0000">
+            </div>
+            <div class="form-group">
+              <label>メールアドレス *</label>
+              <input type="email" placeholder="info@example.com">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>今期の利益見込み</label>
+              <select>
+                <option value="">選択してください</option>
+                <option>1,000万円未満</option>
+                <option>1,000〜3,000万円</option>
+                <option>3,000〜5,000万円</option>
+                <option>5,000万円〜1億円</option>
+                <option>1億円以上</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>決算月</label>
+              <select>
+                <option value="">選択してください</option>
+                <option>1月</option><option>2月</option><option>3月</option>
+                <option>4月</option><option>5月</option><option>6月</option>
+                <option>7月</option><option>8月</option><option>9月</option>
+                <option>10月</option><option>11月</option><option>12月</option>
+              </select>
+            </div>
+          </div>
+          <button class="form-submit" type="button">
+            無料で適用可否を診断する →
+          </button>
+        </div>
+        <div class="cta-notes">
+          <span class="cta-note">相談料・診断料は無料</span>
+          <span class="cta-note">強引な勧誘は一切しません</span>
+          <span class="cta-note">守秘義務を厳守します</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-logo">HS<span>PROMOTION</span></div>
+    <div class="footer-links">
+      <a href="#">プライバシーポリシー</a>
+      <a href="#">特定商取引法に基づく表記</a>
+      <a href="#">免責事項</a>
+      <a href="#">お問い合わせ</a>
+    </div>
+    <p class="footer-copy">© 2024 HSPromotion. All rights reserved.</p>
+  </footer>
+
+  <!-- STICKY CTA (mobile) -->
+  <div class="sticky-cta">
+    <a href="#contact">無料で節税診断を受ける →</a>
+  </div>
+
+  <script>
+    function toggleFaq(el) {
+      const item = el.closest('.faq-item');
+      item.classList.toggle('open');
+    }
+
+    // Scroll animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.solution-card, .merit-item, .process-step, .faq-item').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(24px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>

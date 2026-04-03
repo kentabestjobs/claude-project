@@ -1,0 +1,10 @@
+# 個人設定（git除外）
+*.local.json
+settings.local.json
+
+# 一時ファイル
+*.tmp
+*.log
+
+# CLAUDE.md と skills/ は含める
+# settings.json は含める（チーム共有設定）

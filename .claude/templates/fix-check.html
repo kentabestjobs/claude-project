@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STEP 2.5 修正チェック - {{CNT}} {{TITLE}}</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #fff; color: #333; padding: 16px; max-width: 1200px; margin: 0 auto; }
+    h1 { color: #ff6d00; font-size: 1.5em; margin-bottom: 6px; }
+    .meta { color: #666; font-size: 0.85em; margin-bottom: 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85em; }
+    thead th { background: #fff3e0; padding: 8px 6px; text-align: left; font-size: 0.8em; color: #e65100; border-bottom: 2px solid #ffcc80; position: sticky; top: 0; z-index: 10; }
+    tbody tr { border-bottom: 1px solid #eee; }
+    tbody tr:hover { background: #fff8f0; }
+    tbody tr.marked-ok { background: #e6f4ea; }
+    tbody tr.marked-ng { background: #fce8e6; }
+    td { padding: 8px 6px; vertical-align: middle; }
+    .td-id { font-weight: bold; color: #1a73e8; width: 40px; }
+    .td-img { width: 56px; }
+    .td-img img { width: 50px; height: 89px; object-fit: cover; border-radius: 4px; border: 1px solid #ddd; }
+    .td-img img.landscape { width: 89px; height: 50px; }
+    .td-before { background: #fce8e6; padding: 4px 8px; border-radius: 4px; color: #c62828; text-decoration: line-through; line-height: 1.4; }
+    .td-after { background: #e6f4ea; padding: 4px 8px; border-radius: 4px; color: #2e7d32; line-height: 1.4; }
+    .td-audio { width: 180px; }
+    .td-audio audio { height: 32px; width: 170px; }
+    .td-btns { width: 100px; white-space: nowrap; }
+    .ob { padding: 4px 10px; border: none; border-radius: 4px; font-size: 0.8em; font-weight: 600; cursor: pointer; margin-right: 2px; }
+    .ob-ok { background: #34a853; color: #fff; }
+    .ob-ng { background: #ea4335; color: #fff; }
+    .controls { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+    .play-all { background: #ff6d00; color: #fff; padding: 10px 20px; border: none; border-radius: 8px; font-size: 1em; font-weight: 600; cursor: pointer; }
+    .play-all:hover { background: #e65100; }
+    .play-all:disabled { background: #ccc; cursor: not-allowed; }
+    .stop-btn { background: #ea4335; color: #fff; padding: 10px 20px; border: none; border-radius: 8px; font-size: 1em; font-weight: 600; cursor: pointer; display: none; }
+    .stop-btn:hover { background: #c62828; }
+    .speed-btn { padding: 6px 12px; border: 2px solid #ff6d00; border-radius: 6px; background: #fff; color: #ff6d00; font-size: 0.85em; font-weight: 600; cursor: pointer; }
+    .speed-btn.active { background: #ff6d00; color: #fff; }
+    .play-status { font-size: 0.85em; color: #666; }
+    .summary { position: fixed; top: 12px; right: 12px; background: #fff; padding: 10px 16px; border-radius: 8px; border: 2px solid #ff6d00; box-shadow: 0 2px 8px rgba(0,0,0,0.1); z-index: 100; font-size: 0.85em; }
+    .summary span { font-weight: bold; }
+    .playing { background: #fff3e0 !important; }
+  </style>
+</head>
+<body>
+  <h1>修正チェック - {{TITLE}}</h1>
+  <p class="meta">修正箇所のみ表示 | {{META}}</p>
+
+  <div class="summary">
+    OK: <span id="c-ok">0</span> | NG: <span id="c-ng">0</span>
+  </div>
+
+  <div class="controls">
+    <button class="play-all" id="btnPlayAll" onclick="playAll()">全て連続再生</button>
+    <button class="stop-btn" id="btnStop" onclick="stopAll()">停止</button>
+    <button class="speed-btn active" onclick="setSpeed(1.0,this)">1x</button>
+    <button class="speed-btn" onclick="setSpeed(1.5,this)">1.5x</button>
+    <button class="speed-btn" onclick="setSpeed(2.0,this)">2x</button>
+    <span class="play-status" id="playStatus"></span>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>画像</th>
+        <th>修正前</th>
+        <th>修正後</th>
+        <th>音声</th>
+        <th>判定</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+
+  <!-- ============================================================
+       DATA: エージェントがここだけ書き換える
+       ============================================================ -->
+  <script>
+    const DATA = {
+      prefix: "{{PREFIX}}",
+      orientation: "{{ORIENTATION}}",
+      fixes: [
+        // { id: "01a", before: "修正前テキスト", after: "修正後テキスト" },
+      ]
+    };
+  </script>
+
+  <script>
+    const tbody = document.getElementById('tbody');
+    let currentSpeed = 1.0;
+    let playQueue = [];
+    let playIdx = -1;
+    let isPlaying = false;
+
+    DATA.fixes.forEach(f => {
+      const tr = document.createElement('tr');
+      tr.dataset.id = f.id;
+      const isLandscape = DATA.orientation === 'landscape';
+      const imgClass = isLandscape ? 'landscape' : '';
+
+      tr.innerHTML = `
+        <td class="td-id">${f.id}</td>
+        <td class="td-img"><img class="${imgClass}" src="./images/${DATA.prefix}-${f.id}.png" alt="${f.id}"></td>
+        <td class="td-before">${f.before}</td>
+        <td class="td-after">${f.after}</td>
+        <td class="td-audio"><audio controls src="./audio/${DATA.prefix}-${f.id}.mp3"></audio></td>
+        <td class="td-btns">
+          <button class="ob ob-ok" onclick="mark('${f.id}','ok')">OK</button>
+          <button class="ob ob-ng" onclick="mark('${f.id}','ng')">NG</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    function mark(id, type) {
+      const tr = document.querySelector(`tr[data-id="${id}"]`);
+      tr.classList.remove('marked-ok', 'marked-ng');
+      tr.classList.add(type === 'ok' ? 'marked-ok' : 'marked-ng');
+      updateCounts();
+    }
+
+    function updateCounts() {
+      document.getElementById('c-ok').textContent = document.querySelectorAll('.marked-ok').length;
+      document.getElementById('c-ng').textContent = document.querySelectorAll('.marked-ng').length;
+    }
+
+    function setSpeed(speed, btn) {
+      currentSpeed = speed;
+      document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('audio').forEach(a => { a.playbackRate = speed; });
+    }
+
+    function playAll() {
+      playQueue = Array.from(document.querySelectorAll('audio'));
+      if (playQueue.length === 0) return;
+      playIdx = -1;
+      isPlaying = true;
+      document.getElementById('btnPlayAll').disabled = true;
+      document.getElementById('btnStop').style.display = 'inline-block';
+      playNext();
+    }
+
+    function playNext() {
+      if (playIdx >= 0) {
+        const prevTr = playQueue[playIdx]?.closest('tr');
+        if (prevTr) prevTr.classList.remove('playing');
+      }
+      playIdx++;
+      if (playIdx >= playQueue.length || !isPlaying) {
+        finishPlay();
+        return;
+      }
+      const audio = playQueue[playIdx];
+      audio.playbackRate = currentSpeed;
+      const tr = audio.closest('tr');
+      if (tr) { tr.classList.add('playing'); tr.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      document.getElementById('playStatus').textContent = `再生中: ${playIdx + 1} / ${playQueue.length}`;
+      audio.onended = playNext;
+      audio.play();
+    }
+
+    function stopAll() {
+      isPlaying = false;
+      playQueue.forEach(a => { a.pause(); a.currentTime = 0; a.onended = null; });
+      document.querySelectorAll('tr.playing').forEach(tr => tr.classList.remove('playing'));
+      finishPlay();
+    }
+
+    function finishPlay() {
+      isPlaying = false;
+      document.getElementById('btnPlayAll').disabled = false;
+      document.getElementById('btnStop').style.display = 'none';
+      document.getElementById('playStatus').textContent = playIdx >= playQueue.length ? '再生完了' : '';
+    }
+  </script>
+</body>
+</html>

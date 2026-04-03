@@ -1,0 +1,36 @@
+{
+  "name": "skills-demo",
+  "version": "1.0.0",
+  "description": "Remotion Skills - AI動画完全制作システム",
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion render SkillsDemo",
+    "render": "remotion render SkillsDemo out/video.mp4",
+    "tts": "npx tsx scripts/generate-tts.ts",
+    "image": "npx tsx scripts/generate-image.ts",
+    "open": "cd out && npx serve -l 8890",
+    "validate:audio": "npx tsx scripts/validate-audio-frames.ts",
+    "video-list": "npx tsx scripts/generate-video-list.ts",
+    "check:orientation": "npx tsx scripts/check-image-orientation.ts",
+    "style-samples": "npx tsx scripts/generate-style-samples.ts",
+    "thumbnail": "npx tsx scripts/generate-thumbnail.ts"
+  },
+  "dependencies": {
+    "@fal-ai/client": "^1.8.4",
+    "@remotion/cli": "^4.0.407",
+    "@remotion/tailwind": "^4.0.407",
+    "axios": "^1.13.4",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "remotion": "^4.0.407"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.9",
+    "@types/react": "^19.2.9",
+    "autoprefixer": "^10.4.23",
+    "dotenv": "^17.2.3",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.18",
+    "typescript": "^5.9.3"
+  }
+}

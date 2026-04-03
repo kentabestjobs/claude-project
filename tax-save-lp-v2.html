@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中小企業経営強化税制を活用した即時償却サポート｜元国税庁調査官監修</title>
+  <meta name="description" content="利益が出た期に有効な「中小企業経営強化税制」を活用し、1000万円からの事業導入で初年度の全額経費化（即時償却）をサポート。元国税庁調査官監修のもと、税務リスクを抑え、中長期的な経営の余力を生み出す選択肢をご提案します。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #FFB300;
+      --gold-light: #FFC933;
+      --gold-pale: #FFF8E1;
+      --navy: #111111;
+      --navy-mid: #1C1C1C;
+      --navy-light: #252525;
+      --white: #FFFFFF;
+      --gray-100: #F7F7F7;
+      --gray-200: #E8E8E8;
+      --gray-400: #999999;
+      --gray-600: #555555;
+      --gray-800: #222222;
+      --accent: #E6A000;
+      --danger: #C0392B;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--white);
+      color: var(--gray-800);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ===================== HEADER ===================== */
+    .site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(13, 27, 42, 0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(184, 148, 42, 0.3);
+      padding: 0 24px;
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .header-logo {
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--white);
+      letter-spacing: 0.1em;
+    }
+    .header-logo span { color: var(--gold-light); }
+    .header-cta {
+      background: linear-gradient(135deg, var(--gold), var(--accent));
+      color: var(--white);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 22px;
+      border-radius: 4px;
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      transition: opacity 0.2s;
+    }
+    .header-cta:hover { opacity: 0.85; }
+
+    /* ===================== HERO ===================== */
+    .hero {
+      background: var(--navy);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 64px;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 50%, rgba(255,179,0,0.07) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 80% at 10% 80%, rgba(0,0,0,0.6) 0%, transparent 50%);
+    }
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,179,0,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,179,0,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-inner {
+      position: relative;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 80px 24px;
+      width: 100%;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,179,0,0.15);
+      border: 1px solid rgba(255,179,0,0.4);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      padding: 7px 16px;
+      border-radius: 2px;
+      margin-bottom: 28px;
+      text-transform: uppercase;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--gold-light);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.4); }
+    }
+    .hero-title {
+      font-size: clamp(28px, 4.5vw, 52px);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.3;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+    .hero-title .highlight {
+      color: var(--gold-light);
+      position: relative;
+    }
+    .hero-title .highlight::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+    .hero-sub {
+      font-size: clamp(20px, 3vw, 36px);
+      font-weight: 700;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 32px;
+      line-height: 1.4;
+    }
+    .hero-desc {
+      font-size: 16px;
+      color: rgba(255,255,255,0.6);
+      max-width: 580px;
+      margin-bottom: 48px;
+      line-height: 1.8;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+    .hero-stat {
+      border-left: 2px solid var(--gold);
+      padding-left: 16px;
+    }
+    .hero-stat-num {
+      font-family: 'Lato', sans-serif;
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1;
+    }
+    .hero-stat-num span { font-size: 16px; font-weight: 400; }
+    .hero-stat-label {
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+      margin-top: 4px;
+      letter-spacing: 0.05em;
+    }
+    .hero-cta-wrap {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--gold), var(--accent));
+      color: var(--white);
+      font-weight: 700;
+      font-size: 16px;
+      padding: 18px 36px;
+      border-radius: 4px;
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 24px rgba(255,179,0,0.35);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(255,179,0,0.5);
+    }
+    .btn-primary svg { width: 20px; height: 20px; }
+    .hero-note {
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.3);
+      font-size: 11px;
+      letter-spacing: 0.15em;
+    }
+    .hero-scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, rgba(255,179,0,0.5), transparent);
+      animation: scrollDown 1.8s infinite;
+    }
+    @keyframes scrollDown {
+      0% { transform: scaleY(0); transform-origin: top; }
+      50% { transform: scaleY(1); transform-origin: top; }
+      51% { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* ===================== SECTION BASE ===================== */
+    .section { padding: 96px 24px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-family: 'Lato', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(24px, 3.5vw, 40px);
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.3;
+      margin-bottom: 16px;
+    }
+    .section-desc {
+      font-size: 16px;
+      color: var(--gray-600);
+      max-width: 600px;
+      line-height: 1.8;
+    }
+    .section-head { margin-bottom: 64px; }
+
+    /* ===================== PROBLEM ===================== */
+    .problem { background: var(--gray-100); }
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2px;
+      background: var(--gray-200);
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .problem-item {
+      background: var(--white);
+      padding: 32px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .problem-icon {
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      background: #FEF2F2;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+    .problem-text strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .problem-text p {
+      font-size: 14px;
+      color: var(--gray-600);
+      line-height: 1.6;
+    }
+    .problem-arrow {
+      text-align: center;
+      padding: 48px 0 0;
+      font-size: 14px;
+      color: var(--gray-600);
+    }
+    .problem-arrow strong {
+      display: block;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--navy);
+      margin-top: 12px;
+    }
+    .arrow-down {
+      display: inline-block;
+      width: 2px;
+      height: 48px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      margin: 24px auto 0;
+    }
+
+    /* ===================== SOLUTION ===================== */
+    .solution-highlight {
+      background: var(--navy);
+      border-radius: 12px;
+      padding: 56px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .solution-highlight::before {
+      content: '';
+      position: absolute;
+      top: -50%; right: -10%;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(255,179,0,0.12) 0%, transparent 60%);
+      border-radius: 50%;
+    }
+    .solution-highlight-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--gold-light);
+      margin-bottom: 16px;
+    }
+    .solution-highlight-title {
+      font-size: clamp(22px, 3vw, 36px);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.4;
+      margin-bottom: 24px;
+    }
+    .solution-highlight-title em {
+      font-style: normal;
+      color: var(--gold-light);
+      border-bottom: 2px solid var(--gold);
+    }
+    .solution-highlight-desc {
+      font-size: 15px;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.9;
+      max-width: 680px;
+    }
+    .solution-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .solution-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      padding: 32px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .solution-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+    }
+    .solution-card-num {
+      font-family: 'Lato', sans-serif;
+      font-size: 48px;
+      font-weight: 900;
+      color: var(--gray-200);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+    .solution-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .solution-card p {
+      font-size: 14px;
+      color: var(--gray-600);
+      line-height: 1.7;
+    }
+    .solution-card .tag {
+      display: inline-block;
+      background: var(--gold-pale);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 2px;
+      margin-bottom: 12px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ===================== MERIT ===================== */
+    .merit { background: var(--navy); }
+    .merit .section-title { color: var(--white); }
+    .merit .section-desc { color: rgba(255,255,255,0.5); }
+    .merit .section-label { color: var(--gold-light); }
+    .merit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    @media (max-width: 768px) {
+      .merit-grid { grid-template-columns: 1fr; }
+    }
+    .merit-item {
+      background: var(--navy-mid);
+      padding: 40px 32px;
+    }
+    .merit-item:hover { background: var(--navy-light); }
+    .merit-item-icon {
+      width: 52px; height: 52px;
+      background: rgba(255,179,0,0.12);
+      border: 1px solid rgba(255,179,0,0.25);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+    .merit-item h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .merit-item p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.7;
+    }
+    .merit-item .merit-num {
+      font-family: 'Lato', sans-serif;
+      font-size: 40px;
+      font-weight: 900;
+      color: var(--gold-light);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .merit-item .merit-num-sub {
+      font-size: 15px;
+      color: rgba(255,255,255,0.4);
+      font-weight: 400;
+    }
+
+    /* ===================== PROCESS ===================== */
+    .process-steps {
+      position: relative;
+    }
+    .process-step {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 32px;
+      margin-bottom: 0;
+      position: relative;
+    }
+    .process-step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 39px;
+      top: 80px;
+      width: 2px;
+      height: calc(100% - 40px);
+      background: linear-gradient(to bottom, var(--gold), rgba(255,179,0,0.1));
+    }
+    .process-step-num {
+      width: 80px;
+      height: 80px;
+      background: var(--navy);
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .process-step-num span:first-child {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+    }
+    .process-step-num span:last-child {
+      font-family: 'Lato', sans-serif;
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1;
+    }
+    .process-step-body {
+      padding: 16px 0 56px;
+    }
+    .process-step-body h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .process-step-body p {
+      font-size: 15px;
+      color: var(--gray-600);
+      line-height: 1.8;
+    }
+    .process-step-body .step-note {
+      display: inline-block;
+      background: var(--gold-pale);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 4px;
+      margin-top: 12px;
+    }
+
+    /* ===================== TRUST ===================== */
+    .trust { background: var(--gray-100); }
+    .trust-profile {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 0;
+    }
+    @media (max-width: 768px) {
+      .trust-profile { grid-template-columns: 1fr; }
+    }
+    .trust-profile-img {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+      gap: 16px;
+    }
+    .trust-avatar {
+      width: 100px; height: 100px;
+      background: rgba(255,179,0,0.15);
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+    }
+    .trust-profile-name {
+      color: var(--white);
+      font-weight: 700;
+      font-size: 18px;
+      text-align: center;
+    }
+    .trust-profile-role {
+      color: var(--gold-light);
+      font-size: 12px;
+      text-align: center;
+      line-height: 1.6;
+    }
+    .trust-profile-body {
+      padding: 40px 48px;
+    }
+    .trust-profile-body h3 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+    .trust-profile-body p {
+      font-size: 15px;
+      color: var(--gray-600);
+      line-height: 1.9;
+      margin-bottom: 16px;
+    }
+    .trust-badges {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+    .trust-badge {
+      background: var(--navy);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ===================== FAQ ===================== */
+    .faq-list { max-width: 800px; }
+    .faq-item {
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .faq-q {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 24px 28px;
+      cursor: pointer;
+      background: var(--white);
+      transition: background 0.15s;
+    }
+    .faq-q:hover { background: var(--gray-100); }
+    .faq-q-mark {
+      font-family: 'Lato', sans-serif;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+      min-width: 24px;
+    }
+    .faq-q-text {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      flex: 1;
+      line-height: 1.5;
+    }
+    .faq-q-icon {
+      font-size: 20px;
+      color: var(--gray-400);
+      transition: transform 0.25s;
+    }
+    .faq-item.open .faq-q-icon { transform: rotate(45deg); }
+    .faq-a {
+      display: none;
+      padding: 0 28px 24px 68px;
+      font-size: 14px;
+      color: var(--gray-600);
+      line-height: 1.8;
+      background: var(--white);
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* ===================== CTA SECTION ===================== */
+    .cta-section {
+      background: var(--navy);
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 50% 100%, rgba(255,179,0,0.1) 0%, transparent 60%);
+    }
+    .cta-inner {
+      position: relative;
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .cta-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--gold-light);
+      margin-bottom: 16px;
+    }
+    .cta-title {
+      font-size: clamp(26px, 4vw, 44px);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.35;
+      margin-bottom: 16px;
+    }
+    .cta-desc {
+      font-size: 15px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.8;
+      margin-bottom: 48px;
+    }
+    .cta-form {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,179,0,0.2);
+      border-radius: 12px;
+      padding: 40px;
+      margin-bottom: 24px;
+    }
+    .cta-form-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 24px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 600px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label {
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 0.05em;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 6px;
+      color: var(--white);
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 14px;
+      padding: 12px 16px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(255,255,255,0.3); }
+    .form-group select option { background: var(--navy); }
+    .form-submit {
+      width: 100%;
+      background: linear-gradient(135deg, var(--gold), var(--accent));
+      color: var(--white);
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 18px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      letter-spacing: 0.05em;
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-top: 8px;
+    }
+    .form-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(255,179,0,0.4);
+    }
+    .cta-notes {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .cta-note {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+    }
+    .cta-note::before {
+      content: '✓';
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    /* ===================== FOOTER ===================== */
+    .site-footer {
+      background: #090F18;
+      padding: 48px 24px;
+      text-align: center;
+      border-top: 1px solid rgba(255,179,0,0.15);
+    }
+    .footer-logo {
+      font-family: 'Lato', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.1em;
+      margin-bottom: 16px;
+    }
+    .footer-logo span { color: var(--gold); }
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .footer-links a {
+      font-size: 12px;
+      color: rgba(255,255,255,0.3);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--gold-light); }
+    .footer-copy {
+      font-size: 11px;
+      color: rgba(255,255,255,0.2);
+    }
+
+    /* ===================== RESPONSIVE ===================== */
+    @media (max-width: 768px) {
+      .section { padding: 72px 20px; }
+      .hero-stats { gap: 24px; }
+      .trust-profile-body { padding: 32px 24px; }
+      .cta-form { padding: 28px 20px; }
+      .solution-highlight { padding: 36px 24px; }
+    }
+
+    /* ===================== STICKY CTA (mobile) ===================== */
+    .sticky-cta {
+      display: none;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--navy);
+      border-top: 1px solid rgba(255,179,0,0.3);
+      padding: 12px 20px;
+      z-index: 99;
+    }
+    @media (max-width: 768px) {
+      .sticky-cta { display: block; }
+    }
+    .sticky-cta a {
+      display: block;
+      background: linear-gradient(135deg, var(--gold), var(--accent));
+      color: var(--white);
+      text-align: center;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 14px;
+      border-radius: 6px;
+      text-decoration: none;
+      letter-spacing: 0.05em;
+    }
+
+    /* ===================== DIVIDER ===================== */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gray-200), transparent);
+      margin: 0 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-logo">HS<span>PROMOTION</span> — 税制活用サポート</div>
+      <a href="#contact" class="header-cta">無料相談を予約する →</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-inner">
+      <div class="hero-badge">元国税庁調査官監修 — 税務リスクゼロへ</div>
+      <h1 class="hero-title">
+        利益が出たら、<br>
+        <span class="highlight">税金を払う前に</span><br>
+        経営力を強化する。
+      </h1>
+      <p class="hero-sub">中小企業経営強化税制 × 即時償却サポート</p>
+      <p class="hero-desc">
+        1,000万円からの設備導入で、<strong style="color:#fff">初年度に全額経費化</strong>が可能。
+        税務調査の経験を持つ専門家が、適法・確実な節税プランを設計します。
+      </p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">100<span>%</span></div>
+          <div class="hero-stat-label">初年度経費化率</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">0<span>円</span></div>
+          <div class="hero-stat-label">相談・診断料金</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">30<span>日</span></div>
+          <div class="hero-stat-label">最短導入期間</div>
+        </div>
+      </div>
+      <div class="hero-cta-wrap">
+        <a href="#contact" class="btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M8 12h8M12 8l4 4-4 4"/>
+          </svg>
+          無料で適用可否を診断する
+        </a>
+        <span class="hero-note">※ 費用は一切かかりません</span>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>SCROLL</span>
+      <div class="hero-scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="section problem">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="section-label">PROBLEM</div>
+        <h2 class="section-title">こんなお悩みはありませんか？</h2>
+        <p class="section-desc">多くの中小企業経営者が「利益が出た期」に共通して抱える課題です。</p>
+      </div>
+      <div class="problem-grid">
+        <div class="problem-item">
+          <div class="problem-icon">😩</div>
+          <div class="problem-text">
+            <strong>税負担が重くてキャッシュが残らない</strong>
+            <p>利益が出るほど法人税・所得税が増え、手元に資金が残らない状態が続いている。</p>
+          </div>
+        </div>
+        <div class="problem-item">
+          <div class="problem-icon">😰</div>
+          <div class="problem-text">
+            <strong>節税したいけど税務リスクが怖い</strong>
+            <p>グレーな節税策は税務調査で否認されるリスク。安全・確実な方法を知りたい。</p>
+          </div>
+        </div>
+        <div class="problem-item">
+          <div class="problem-icon">🤔</div>
+          <div class="problem-text">
+            <strong>税制の仕組みが複雑でよくわからない</strong>
+            <p>「即時償却」「特別控除」など制度が多く、自社に何が使えるのか判断できない。</p>
+          </div>
+        </div>
+        <div class="problem-item">
+          <div class="problem-icon">⏰</div>
+          <div class="problem-text">
+            <strong>決算直前で時間がない</strong>
+            <p>期末が近づいてから相談しても対応が間に合わないと言われてしまう。</p>
+          </div>
+        </div>
+      </div>
+      <div class="problem-arrow">
+        これらを全て解決するのが
+        <strong>「中小企業経営強化税制 × 即時償却」です</strong>
+        <div class="arrow-down"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTION -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="section-label">SOLUTION</div>
+        <h2 class="section-title">なぜ即時償却で節税できるのか</h2>
+      </div>
+      <div class="solution-highlight">
+        <div class="solution-highlight-label">MECHANISM</div>
+        <h3 class="solution-highlight-title">
+          設備投資した金額を<em>初年度に全額経費化</em>することで、<br>
+          課税所得を大幅に圧縮できます。
+        </h3>
+        <p class="solution-highlight-desc">
+          通常、機械や設備の購入費用は「減価償却」として数年〜十数年かけて経費化されます。
+          しかし「中小企業経営強化税制」を活用すれば、対象設備の取得価額を
+          <strong style="color:#D4AF4A">導入初年度に100%経費として計上</strong>でき、
+          その期の法人税を大幅に削減できます。
+        </p>
+      </div>
+      <div class="solution-cards">
+        <div class="solution-card">
+          <div class="tag">MERIT 1</div>
+          <div class="solution-card-num">01</div>
+          <h3>初年度に全額経費化</h3>
+          <p>1,000万円の設備を導入した場合、通常は数年かけて経費化するところ、初年度に全額計上できます。法人税率30%なら約300万円の節税効果。</p>
+        </div>
+        <div class="solution-card">
+          <div class="tag">MERIT 2</div>
+          <div class="solution-card-num">02</div>
+          <h3>税務リスクなし・完全合法</h3>
+          <p>国が認めた正式な税制優遇措置です。元国税庁調査官の監修のもと、適法・適切な手続きで申請するため、税務調査への対応も万全です。</p>
+        </div>
+        <div class="solution-card">
+          <div class="tag">MERIT 3</div>
+          <div class="solution-card-num">03</div>
+          <h3>経営力の強化と節税を同時実現</h3>
+          <p>節税のためだけでなく、実際に事業に必要な設備・システムへの投資が対象。会社の生産性向上と税負担軽減を同時に達成できます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MERIT -->
+  <section class="section merit">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="section-label">WHY US</div>
+        <h2 class="section-title">私たちが選ばれる3つの理由</h2>
+        <p class="section-desc">元国税庁調査官が直接監修。税務の現場を知り尽くした専門家チームがサポートします。</p>
+      </div>
+      <div class="merit-grid">
+        <div class="merit-item">
+          <div class="merit-item-icon">🏛</div>
+          <div class="merit-num">元<span class="merit-num-sub">国税庁</span></div>
+          <h3>調査官が直接監修</h3>
+          <p>税務調査の実務を経験した元国税庁調査官が監修。どこが見られるかを知っているからこそ、リスクゼロのプランを設計できます。</p>
+        </div>
+        <div class="merit-item">
+          <div class="merit-item-icon">📋</div>
+          <div class="merit-num">0<span class="merit-num-sub">円</span></div>
+          <h3>完全無料の適用可否診断</h3>
+          <p>まず御社が制度を活用できるかどうかを無料で診断。「使えない」とわかった場合も費用は一切発生しません。</p>
+        </div>
+        <div class="merit-item">
+          <div class="merit-item-icon">⚡</div>
+          <div class="merit-num">最短<span class="merit-num-sub">30日</span></div>
+          <h3>スピード対応・決算直前もOK</h3>
+          <p>決算期が近くても対応可能。経験豊富なチームが最短スケジュールで手続きを完結させます。期末ギリギリのご相談もお気軽に。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="section-label">FLOW</div>
+        <h2 class="section-title">ご相談から導入までの流れ</h2>
+        <p class="section-desc">最短4ステップで、税制活用による節税を実現します。</p>
+      </div>
+      <div class="process-steps">
+        <div class="process-step">
+          <div class="process-step-num"><span>STEP</span><span>01</span></div>
+          <div class="process-step-body">
+            <h3>無料相談・ヒアリング</h3>
+            <p>まずはオンラインまたはお電話で現状をお聞かせください。業種・規模・今期の利益状況をヒアリングし、制度の適用可否を初期判断します。</p>
+            <span class="step-note">所要時間：約30分 ／ 完全無料</span>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="process-step-num"><span>STEP</span><span>02</span></div>
+          <div class="process-step-body">
+            <h3>適用可否・節税効果の診断</h3>
+            <p>ヒアリング内容をもとに、元国税庁調査官が節税シミュレーションを作成。どの設備をいくら導入すれば何円の節税になるかを明示します。</p>
+            <span class="step-note">最短3営業日以内に診断結果をご報告</span>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="process-step-num"><span>STEP</span><span>03</span></div>
+          <div class="process-step-body">
+            <h3>プラン提案・設備選定のサポート</h3>
+            <p>御社の事業内容に合った対象設備を提案。既存の投資計画がある場合は、その設備が制度の対象になるかも確認できます。</p>
+            <span class="step-note">税務・経営両面でのアドバイス付き</span>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="process-step-num"><span>STEP</span><span>04</span></div>
+          <div class="process-step-body">
+            <h3>申請サポート・導入完了</h3>
+            <p>経営力向上計画の認定申請から設備導入、確定申告の税制適用まで一貫サポート。複雑な手続きは全て専門スタッフが代行します。</p>
+            <span class="step-note">最短30日で節税効果が確定</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section class="section trust">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="section-label">SUPERVISOR</div>
+        <h2 class="section-title">監修者のご紹介</h2>
+      </div>
+      <div class="trust-profile">
+        <div class="trust-profile-img">
+          <div class="trust-avatar">👨‍💼</div>
+          <div class="trust-profile-name">監修専門家</div>
+          <div class="trust-profile-role">元 国税庁 調査官<br>税務コンサルタント</div>
+        </div>
+        <div class="trust-profile-body">
+          <h3>「税務調査の現場を知るからこそ、安全な節税ができる」</h3>
+          <p>
+            国税庁での調査官経験を通じて、税務否認のリスクや調査官の着眼点を熟知しています。
+            多くの中小企業が「知らないから使えない」制度で損をしている現状を変えたいという思いから、
+            このサービスを監修しています。
+          </p>
+          <p>
+            中小企業経営強化税制は、国が中小企業の設備投資を後押しするために設けた制度です。
+            適切に活用することで、企業の競争力強化と税負担軽減を同時に実現できます。
+            まず無料相談で、御社に最適なプランをご提案します。
+          </p>
+          <div class="trust-badges">
+            <span class="trust-badge">元国税庁調査官</span>
+            <span class="trust-badge">中小企業診断士</span>
+            <span class="trust-badge">税務コンサルタント</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="section-label">FAQ</div>
+        <h2 class="section-title">よくある質問</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-mark">Q</span>
+            <span class="faq-q-text">どんな会社でも利用できますか？</span>
+            <span class="faq-q-icon">+</span>
+          </div>
+          <div class="faq-a">
+            中小企業基本法上の中小企業者・小規模事業者が対象です。業種や規模によって条件が異なりますが、まずは無料診断でご確認いただけます。青色申告を行っている法人・個人事業主が基本条件です。
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-mark">Q</span>
+            <span class="faq-q-text">1,000万円以下の設備投資でも使えますか？</span>
+            <span class="faq-q-icon">+</span>
+          </div>
+          <div class="faq-a">
+            はい、対象設備の取得価額が30万円以上であれば適用可能なケースもあります。ただし、節税効果の大きさは投資額に比例するため、効果的なプランとしては1,000万円以上を推奨しています。詳しくは無料相談でご確認ください。
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-mark">Q</span>
+            <span class="faq-q-text">どんな設備が対象になりますか？</span>
+            <span class="faq-q-icon">+</span>
+          </div>
+          <div class="faq-a">
+            生産性向上に資する機械・装置、工具、器具備品、建物附属設備、ソフトウェアなどが対象です。業種によって対象範囲が異なります。御社の投資計画をお聞かせいただければ、対象かどうかを専門家が判断します。
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-mark">Q</span>
+            <span class="faq-q-text">決算直前でも対応してもらえますか？</span>
+            <span class="faq-q-icon">+</span>
+          </div>
+          <div class="faq-a">
+            はい、可能な限り対応します。ただし、経営力向上計画の認定には一定の審査期間が必要なため、早めのご相談を推奨しています。決算まで3ヶ月以上あれば、ほとんどのケースで対応可能です。
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-mark">Q</span>
+            <span class="faq-q-text">費用はいくらかかりますか？</span>
+            <span class="faq-q-icon">+</span>
+          </div>
+          <div class="faq-a">
+            初回相談・適用可否診断は完全無料です。サポート費用は成功報酬型を基本としており、節税効果が生まれた場合のみ発生します。詳しい費用体系は相談時にご説明します。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section cta-section" id="contact">
+    <div class="section-inner">
+      <div class="cta-inner">
+        <div class="cta-label">FREE CONSULTATION</div>
+        <h2 class="cta-title">まず、無料で<br>適用可否を診断します</h2>
+        <p class="cta-desc">
+          30分のヒアリングで、御社に節税余地があるかを明確にします。<br>
+          診断後に必ず契約になるわけではありません。まずはお気軽にご相談ください。
+        </p>
+        <div class="cta-form">
+          <div class="cta-form-title">無料相談フォーム</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>会社名 *</label>
+              <input type="text" placeholder="株式会社〇〇">
+            </div>
+            <div class="form-group">
+              <label>お名前 *</label>
+              <input type="text" placeholder="山田 太郎">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>電話番号 *</label>
+              <input type="tel" placeholder="03-0000-0000">
+            </div>
+            <div class="form-group">
+              <label>メールアドレス *</label>
+              <input type="email" placeholder="info@example.com">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>今期の利益見込み</label>
+              <select>
+                <option value="">選択してください</option>
+                <option>1,000万円未満</option>
+                <option>1,000〜3,000万円</option>
+                <option>3,000〜5,000万円</option>
+                <option>5,000万円〜1億円</option>
+                <option>1億円以上</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>決算月</label>
+              <select>
+                <option value="">選択してください</option>
+                <option>1月</option><option>2月</option><option>3月</option>
+                <option>4月</option><option>5月</option><option>6月</option>
+                <option>7月</option><option>8月</option><option>9月</option>
+                <option>10月</option><option>11月</option><option>12月</option>
+              </select>
+            </div>
+          </div>
+          <button class="form-submit" type="button">
+            無料で適用可否を診断する →
+          </button>
+        </div>
+        <div class="cta-notes">
+          <span class="cta-note">相談料・診断料は無料</span>
+          <span class="cta-note">強引な勧誘は一切しません</span>
+          <span class="cta-note">守秘義務を厳守します</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-logo">HS<span>PROMOTION</span></div>
+    <div class="footer-links">
+      <a href="#">プライバシーポリシー</a>
+      <a href="#">特定商取引法に基づく表記</a>
+      <a href="#">免責事項</a>
+      <a href="#">お問い合わせ</a>
+    </div>
+    <p class="footer-copy">© 2024 HSPromotion. All rights reserved.</p>
+  </footer>
+
+  <!-- STICKY CTA (mobile) -->
+  <div class="sticky-cta">
+    <a href="#contact">無料で節税診断を受ける →</a>
+  </div>
+
+  <script>
+    function toggleFaq(el) {
+      const item = el.closest('.faq-item');
+      item.classList.toggle('open');
+    }
+
+    // Scroll animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.solution-card, .merit-item, .process-step, .faq-item').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(24px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>

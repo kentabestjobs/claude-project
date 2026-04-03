@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>スタイルカタログ 30種</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, 'Hiragino Sans', sans-serif; background: #0a0a12; color: #fff; }
+
+.header {
+  text-align: center; padding: 40px 20px 20px;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  border-bottom: 2px solid #333;
+}
+.header h1 { font-size: 32px; margin-bottom: 8px; }
+.header p { color: #888; font-size: 14px; }
+
+.selected-bar {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(10,10,18,0.95); backdrop-filter: blur(10px);
+  border-bottom: 1px solid #333;
+  padding: 12px 20px;
+  display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap;
+}
+.selected-info {
+  padding: 8px 16px; border-radius: 8px; font-size: 14px; font-weight: 600;
+  background: #f39c1233; border: 2px solid #f39c12; color: #f39c12;
+  display: flex; align-items: center; gap: 8px;
+}
+.selected-style-name { background: #333; padding: 2px 8px; border-radius: 4px; font-size: 13px; color: #fff; }
+
+.filter-bar {
+  display: flex; gap: 8px; padding: 16px 20px; justify-content: center; flex-wrap: wrap;
+  border-bottom: 1px solid #222;
+}
+.filter-btn {
+  padding: 6px 14px; border-radius: 20px; border: 1px solid #444; background: transparent;
+  color: #aaa; font-size: 13px; cursor: pointer; transition: all 0.2s;
+}
+.filter-btn:hover { border-color: #888; color: #fff; }
+.filter-btn.active { background: #fff; color: #000; border-color: #fff; }
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px; padding: 20px;
+  max-width: 1400px; margin: 0 auto;
+}
+.card {
+  background: #16213e; border-radius: 12px; overflow: hidden;
+  transition: all 0.2s; cursor: pointer; position: relative;
+  border: 3px solid transparent;
+}
+.card:hover { transform: scale(1.03); box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+.card.selected { border-color: #f39c12; box-shadow: 0 0 20px rgba(243,156,18,0.3); }
+.card img {
+  width: 100%; aspect-ratio: 9/16; object-fit: cover; display: block;
+}
+.card-info { padding: 10px 12px; }
+.card-number {
+  position: absolute; top: 8px; left: 8px;
+  background: rgba(0,0,0,0.7); color: #fff; font-size: 18px; font-weight: 800;
+  padding: 4px 10px; border-radius: 6px;
+}
+.card-selected-badge {
+  position: absolute; top: 8px; right: 8px;
+  padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700;
+  background: #f39c12; color: #000; display: none;
+}
+.card.selected .card-selected-badge { display: block; }
+.card-category { font-size: 11px; color: #888; margin-bottom: 2px; }
+.card-title { font-size: 14px; font-weight: 600; }
+.card-name { font-size: 11px; color: #666; font-family: monospace; }
+.card-subtitle-pos {
+  position: absolute; top: 8px; right: 8px;
+  padding: 3px 8px; border-radius: 4px; font-size: 10px; font-weight: 700;
+  backdrop-filter: blur(4px);
+}
+.card-subtitle-pos.center { background: rgba(76,175,80,0.85); color: #fff; }
+.card-subtitle-pos.top { background: rgba(255,152,0,0.9); color: #fff; }
+.card.selected .card-subtitle-pos { display: block; }
+.card-selected-badge { top: auto; bottom: 56px; right: 8px; }
+
+.placeholder {
+  width: 100%; aspect-ratio: 9/16; background: #1a1a2e;
+  display: flex; align-items: center; justify-content: center;
+  color: #444; font-size: 14px;
+}
+
+.result-bar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: rgba(10,10,18,0.95); backdrop-filter: blur(10px);
+  border-top: 2px solid #333; padding: 16px 20px;
+  display: flex; justify-content: center; gap: 20px; align-items: center;
+  z-index: 200;
+}
+.result-num {
+  font-size: 20px; font-weight: 800;
+  padding: 2px 10px; border-radius: 6px;
+  background: #f39c12; color: #000;
+}
+.copy-result-btn {
+  padding: 10px 24px; border-radius: 8px; font-size: 14px; font-weight: 700;
+  background: #f39c12; color: #000; border: none; cursor: pointer;
+}
+.copy-result-btn:hover { background: #e67e22; }
+.reset-btn {
+  padding: 10px 24px; border-radius: 8px; font-size: 14px; font-weight: 700;
+  background: transparent; color: #888; border: 1px solid #444; cursor: pointer;
+}
+.reset-btn:hover { border-color: #888; color: #fff; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>スタイルカタログ 30種</h1>
+  <p>サムネイルをクリックしてスタイルを1つ選択</p>
+  <p style="margin-top:8px; color:#666;">サンプル画像: 9:16縦動画</p>
+  <p style="margin-top:6px; font-size:12px;">
+    <span style="background:rgba(76,175,80,0.85); color:#fff; padding:2px 8px; border-radius:4px; font-weight:700;">字幕＝中央</span>
+    デフォルト &nbsp;
+    <span style="background:rgba(255,152,0,0.9); color:#fff; padding:2px 8px; border-radius:4px; font-weight:700;">字幕↑上部</span>
+    人物が大きく映るスタイル
+  </p>
+</div>
+
+<div class="selected-bar">
+  <div class="selected-info">
+    選択中: <span class="selected-style-name" id="sel-display">未選択</span>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <button class="filter-btn active" data-cat="all" onclick="filterCat('all',this)">全て (30)</button>
+  <button class="filter-btn" data-cat="お気に入り" onclick="filterCat('お気に入り',this)">お気に入り (12)</button>
+  <button class="filter-btn" data-cat="アキバ系" onclick="filterCat('アキバ系',this)">アキバ系 (4)</button>
+  <button class="filter-btn" data-cat="ギャル系" onclick="filterCat('ギャル系',this)">ギャル系 (2)</button>
+  <button class="filter-btn" data-cat="日本アニメ" onclick="filterCat('日本アニメ',this)">日本アニメ (1)</button>
+  <button class="filter-btn" data-cat="深夜アニメ" onclick="filterCat('深夜アニメ',this)">深夜アニメ (2)</button>
+  <button class="filter-btn" data-cat="ポップカルチャー" onclick="filterCat('ポップカルチャー',this)">ポップカルチャー (2)</button>
+  <button class="filter-btn" data-cat="実写" onclick="filterCat('実写',this)">実写 (7)</button>
+</div>
+
+<div class="gallery" id="gallery"></div>
+
+<div class="result-bar">
+  <span>選択:</span>
+  <span class="result-num" id="res-num">?</span>
+  <button class="copy-result-btn" onclick="copyResult()">結果をコピー</button>
+  <button class="reset-btn" onclick="resetSelection()">リセット</button>
+</div>
+
+<div style="height:80px;"></div>
+
+<script>
+// subtitlePos: "center"=上下中央（デフォルト）, "top"=上部8%（人物が中央に映るスタイル）
+const STYLES = [
+  { id:1, name:"warm-pixel-art", nameJa:"ピクセルアート（暖色）", category:"お気に入り", subtitlePos:"center" },
+  { id:2, name:"cool-pixel-art", nameJa:"ピクセルアート（寒色）", category:"お気に入り", subtitlePos:"center" },
+  { id:3, name:"dark-pixel-art", nameJa:"ピクセルアート（ダーク）", category:"お気に入り", subtitlePos:"top" },
+  { id:4, name:"anime", nameJa:"アニメ風", category:"お気に入り", subtitlePos:"center" },
+  { id:5, name:"isometric", nameJa:"アイソメトリック", category:"お気に入り", subtitlePos:"center" },
+  { id:6, name:"kawaii", nameJa:"カワイイ", category:"お気に入り", subtitlePos:"center" },
+  { id:7, name:"childrens-book", nameJa:"絵本風", category:"お気に入り", subtitlePos:"center" },
+  { id:8, name:"anime-movie", nameJa:"劇場版アニメ", category:"お気に入り", subtitlePos:"center" },
+  { id:9, name:"game-cg", nameJa:"ゲームCG", category:"お気に入り", subtitlePos:"center" },
+  { id:10, name:"ukiyoe", nameJa:"浮世絵", category:"お気に入り", subtitlePos:"center" },
+  { id:11, name:"ink-wash", nameJa:"水墨画", category:"お気に入り", subtitlePos:"center" },
+  { id:12, name:"3d-lowpoly", nameJa:"ローポリ3D", category:"お気に入り", subtitlePos:"center" },
+  { id:13, name:"akiba-moe", nameJa:"アキバ系萌え", category:"アキバ系", subtitlePos:"center" },
+  { id:14, name:"akiba-idol", nameJa:"アキバ系アイドル", category:"アキバ系", subtitlePos:"center" },
+  { id:15, name:"akiba-cosplay", nameJa:"アキバ系コスプレ", category:"アキバ系", subtitlePos:"center" },
+  { id:16, name:"akiba-chibi", nameJa:"アキバ系ちびキャラ", category:"アキバ系", subtitlePos:"center" },
+  { id:17, name:"gyaru-pop", nameJa:"ギャルポップ", category:"ギャル系", subtitlePos:"center" },
+  { id:18, name:"gyaru-street", nameJa:"ギャルストリート", category:"ギャル系", subtitlePos:"center" },
+  { id:19, name:"japan-anime-classic", nameJa:"日本アニメ（クラシック）", category:"日本アニメ", subtitlePos:"center" },
+  { id:20, name:"shinya-fantasy", nameJa:"深夜アニメ（ファンタジー）", category:"深夜アニメ", subtitlePos:"center" },
+  { id:21, name:"shinya-slice", nameJa:"深夜アニメ（日常系）", category:"深夜アニメ", subtitlePos:"center" },
+  { id:22, name:"harajuku-pop", nameJa:"原宿ポップ", category:"ポップカルチャー", subtitlePos:"center" },
+  { id:23, name:"shibuya-culture", nameJa:"渋谷カルチャー", category:"ポップカルチャー", subtitlePos:"center" },
+  { id:24, name:"photo-cinematic", nameJa:"実写シネマティック", category:"実写", subtitlePos:"center" },
+  { id:25, name:"photo-portrait", nameJa:"実写ポートレート", category:"実写", subtitlePos:"center" },
+  { id:26, name:"photo-street", nameJa:"実写ストリートスナップ", category:"実写", subtitlePos:"center" },
+  { id:27, name:"photo-dramatic", nameJa:"実写ドラマチック", category:"実写", subtitlePos:"center" },
+  { id:28, name:"photo-soft", nameJa:"実写ソフトフォーカス", category:"実写", subtitlePos:"top" },
+  { id:29, name:"photo-neon", nameJa:"実写ネオン夜景", category:"実写", subtitlePos:"top" },
+  { id:30, name:"photo-documentary", nameJa:"実写ドキュメンタリー", category:"実写", subtitlePos:"center" },
+];
+
+let selectedId = null;
+
+function renderGallery(filter) {
+  const gallery = document.getElementById('gallery');
+  const filtered = filter === 'all' ? STYLES : STYLES.filter(s => s.category === filter);
+  gallery.innerHTML = filtered.map(s => {
+    const num = String(s.id).padStart(2,'0');
+    const selClass = selectedId === s.id ? 'selected' : '';
+    const posLabel = s.subtitlePos === 'top' ? '字幕↑上部' : '字幕＝中央';
+    const posClass = s.subtitlePos === 'top' ? 'top' : 'center';
+    return `<div class="card ${selClass}" data-id="${s.id}" data-cat="${s.category}" onclick="selectStyle(${s.id})">
+      <div class="card-number">#${num}</div>
+      <div class="card-subtitle-pos ${posClass}">${posLabel}</div>
+      <div class="card-selected-badge">選択中</div>
+      <img src="./style-samples/style-${num}.jpg" alt="${s.nameJa}" onerror="this.outerHTML='<div class=\\'placeholder\\'>画像なし</div>'">
+      <div class="card-info">
+        <div class="card-category">${s.category}</div>
+        <div class="card-title">${s.nameJa}</div>
+        <div class="card-name">${s.name}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function selectStyle(id) {
+  selectedId = selectedId === id ? null : id;
+  updateUI();
+}
+
+function resetSelection() {
+  selectedId = null;
+  updateUI();
+}
+
+function updateUI() {
+  const el = document.getElementById('sel-display');
+  const res = document.getElementById('res-num');
+  if (selectedId) {
+    const s = STYLES.find(x => x.id === selectedId);
+    const posText = s.subtitlePos === 'top' ? '字幕↑上部' : '字幕＝中央';
+    el.textContent = `#${String(selectedId).padStart(2,'0')} ${s.nameJa}（${posText}）`;
+    res.textContent = `#${String(selectedId).padStart(2,'0')}`;
+  } else {
+    el.textContent = '未選択';
+    res.textContent = '?';
+  }
+  document.querySelectorAll('.card').forEach(card => {
+    const cid = parseInt(card.dataset.id);
+    card.classList.toggle('selected', cid === selectedId);
+  });
+}
+
+function filterCat(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderGallery(cat);
+  updateUI();
+}
+
+function copyResult() {
+  if (!selectedId) {
+    alert('スタイルを選択してください');
+    return;
+  }
+  const s = STYLES.find(x => x.id === selectedId);
+  const posText = s.subtitlePos === 'top' ? '字幕: 上部' : '字幕: 中央';
+  const text = `スタイル: #${String(selectedId).padStart(2,'0')} ${s.nameJa} (${s.name}) / ${posText}`;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.querySelector('.copy-result-btn');
+    btn.textContent = 'コピーしました';
+    setTimeout(() => btn.textContent = '結果をコピー', 2000);
+  });
+}
+
+renderGallery('all');
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+facebook-business==17.0.5
+google-cloud-bigquery==3.17.2
+pandas==2.2.1
+python-dotenv==1.0.1
+anthropic==0.21.3
+schedule==1.2.1
