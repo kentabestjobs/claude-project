@@ -1,0 +1,2305 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>管理ダッシュボード | Back Number</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+<link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
+<script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
+<link rel="stylesheet" href="../custom.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #F4F6F9;
+  --surface: #FFFFFF;
+  --surface2: #F8FAFC;
+  --surface3: #EFF2F6;
+  --border: #E2E8F0;
+  --border2: #CBD5E1;
+  --text: #1A202C;
+  --text-mid: #64748B;
+  --text-dim: #94A3B8;
+  --gold: #A07828;
+  --gold-dim: rgba(160,120,40,0.08);
+  --gold-border: rgba(160,120,40,0.25);
+  --green: #16A34A;
+  --green-dim: rgba(22,163,74,0.1);
+  --red: #DC2626;
+  --red-dim: rgba(220,38,38,0.1);
+  --blue: #2563EB;
+  --sans: 'Noto Sans JP', sans-serif;
+  --display: 'Cormorant Garamond', 'Noto Sans JP', sans-serif;
+}
+
+html { height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── LAYOUT ── */
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.main-area {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── SIDEBAR ── */
+.sidebar-logo {
+  padding: 1.5rem 1.2rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.logo-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+  font-weight: 400;
+}
+.logo-name {
+  font-family: var(--display);
+  font-size: 1.3rem;
+  font-weight: 300;
+  color: var(--text);
+  letter-spacing: 0.05em;
+}
+.logo-name em { color: var(--gold); font-style: italic; }
+
+.sidebar-nav {
+  flex: 1;
+  padding: 0.8rem 0;
+}
+.nav-section {
+  padding: 0.3rem 0.8rem 0.2rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  font-weight: 400;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 1.2rem;
+  font-size: 0.82rem;
+  color: var(--text-mid);
+  cursor: pointer;
+  transition: all 0.15s;
+  border-left: 2px solid transparent;
+  font-weight: 400;
+  background: none;
+  border-right: none;
+  border-top: none;
+  border-bottom: none;
+  width: 100%;
+  text-align: left;
+  letter-spacing: 0.02em;
+}
+.nav-item:hover { color: var(--text); background: rgba(255,255,255,0.03); }
+.nav-item.active { color: var(--gold); border-left-color: var(--gold); background: var(--gold-dim); }
+
+.sidebar-footer {
+  padding: 1rem 1.2rem;
+  border-top: 1px solid var(--border);
+}
+.view-site-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  text-decoration: none;
+  transition: color 0.15s;
+  font-weight: 300;
+}
+.view-site-link:hover { color: var(--gold); }
+
+/* ── TOP BAR ── */
+.topbar {
+  height: 56px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+.topbar-title {
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--text);
+}
+.topbar-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+.btn {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.45rem 1rem;
+  border-radius: 3px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  letter-spacing: 0.03em;
+  transition: all 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.btn-primary {
+  background: var(--gold);
+  color: #0D0D0D;
+  border-color: var(--gold);
+}
+.btn-primary:hover { background: #D4B85C; }
+.btn-ghost {
+  background: transparent;
+  color: var(--text-mid);
+  border-color: var(--border2);
+}
+.btn-ghost:hover { color: var(--text); border-color: var(--text-dim); }
+.btn-danger {
+  background: var(--red-dim);
+  color: #E06060;
+  border-color: rgba(176,64,64,0.3);
+}
+.btn-danger:hover { background: rgba(176,64,64,0.25); }
+.btn-sm {
+  font-size: 0.72rem;
+  padding: 0.3rem 0.7rem;
+}
+
+/* ── CONTENT AREA ── */
+.content {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+/* ── STATS CARDS ── */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+@media (max-width: 1000px) { .stats-row { grid-template-columns: repeat(2, 1fr); } }
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1.2rem 1.4rem;
+}
+.stat-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+  font-weight: 400;
+}
+.stat-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+.stat-sub {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  font-weight: 300;
+}
+
+/* ── SECTION HEADER ── */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.2rem;
+}
+.section-title {
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  color: var(--text-mid);
+  text-transform: uppercase;
+  font-weight: 400;
+}
+.search-field {
+  position: relative;
+}
+.search-field input {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.4rem 2rem 0.4rem 0.7rem;
+  border-radius: 3px;
+  outline: none;
+  width: 200px;
+  transition: border-color 0.15s;
+  font-weight: 300;
+}
+.search-field input:focus { border-color: var(--gold); }
+.search-field::after {
+  content: '🔍';
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.75rem;
+  pointer-events: none;
+}
+
+/* ── ARTICLE TABLE ── */
+.articles-table {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.table-head {
+  display: grid;
+  grid-template-columns: 1fr 120px 100px 80px 100px 130px;
+  padding: 0.6rem 1.2rem;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  font-weight: 500;
+  gap: 1rem;
+}
+.table-row {
+  display: grid;
+  grid-template-columns: 1fr 120px 100px 80px 100px 130px;
+  padding: 0.9rem 1.2rem;
+  border-bottom: 1px solid var(--border);
+  align-items: center;
+  gap: 1rem;
+  transition: background 0.12s;
+}
+.table-row:last-child { border-bottom: none; }
+.table-row:hover { background: rgba(255,255,255,0.02); }
+
+.row-title {
+  min-width: 0;
+}
+.row-title-text {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  margin-bottom: 0.15rem;
+}
+.row-title-excerpt {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 300;
+}
+.row-category {
+  font-size: 0.7rem;
+  color: var(--gold);
+  background: var(--gold-dim);
+  padding: 0.15rem 0.5rem;
+  border-radius: 2px;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+.row-date {
+  font-size: 0.72rem;
+  color: var(--text-mid);
+  font-weight: 300;
+  white-space: nowrap;
+}
+.row-views {
+  font-size: 0.78rem;
+  color: var(--text-mid);
+  font-weight: 300;
+}
+.row-status {
+  display: flex;
+  align-items: center;
+}
+.status-badge {
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  padding: 0.18rem 0.55rem;
+  border-radius: 2px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+.status-published { background: var(--green-dim); color: #5DC080; }
+.status-draft { background: rgba(90,86,80,0.3); color: var(--text-dim); }
+.row-actions {
+  display: flex;
+  gap: 0.35rem;
+  justify-content: flex-end;
+}
+
+.empty-row {
+  padding: 4rem 2rem;
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  font-weight: 300;
+}
+
+/* ── MODAL ── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  z-index: 1000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem 1rem;
+  overflow-y: auto;
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  width: 100%;
+  max-width: 780px;
+  max-height: calc(100vh - 4rem);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateY(20px);
+  transition: transform 0.25s ease;
+  flex-shrink: 0;
+}
+.modal-overlay.open .modal {
+  transform: translateY(0);
+}
+.modal-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.modal-title {
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+.modal-close {
+  background: none;
+  border: none;
+  color: var(--text-mid);
+  cursor: pointer;
+  font-size: 1.2rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 3px;
+  transition: color 0.15s;
+}
+.modal-close:hover { color: var(--text); }
+.modal-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+.modal-footer {
+  flex-shrink: 0;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ── FORM ── */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.form-group.full { grid-column: 1 / -1; }
+.form-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.form-required { color: var(--gold); margin-left: 0.15rem; }
+.form-input, .form-select, .form-textarea {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.55rem 0.8rem;
+  border-radius: 3px;
+  outline: none;
+  transition: border-color 0.15s;
+  font-weight: 300;
+  line-height: 1.6;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--gold);
+}
+.form-input::placeholder, .form-textarea::placeholder {
+  color: var(--text-dim);
+}
+.form-select option { background: var(--surface2); }
+.form-textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+.body-editor {
+  min-height: 320px;
+}
+
+/* ── QUILL EDITOR (dark theme override) ── */
+.editor-hint {
+  font-size: 0.68rem;
+  color: var(--text-dim);
+  margin-top: 0.3rem;
+  font-weight: 300;
+}
+.quill-wrap {
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.modal-editor-toolbar {
+  flex-shrink: 0;
+  background: var(--surface3);
+  border-bottom: 1px solid var(--border);
+}
+.modal-editor-toolbar .ql-toolbar.ql-snow {
+  border: none;
+  padding: 0.4rem 0.6rem;
+}
+.quill-wrap .ql-toolbar.ql-snow {
+  background: var(--surface3);
+  border: none;
+  border-bottom: 1px solid var(--border);
+  padding: 0.4rem 0.6rem;
+}
+.quill-wrap .ql-container.ql-snow {
+  background: var(--surface2);
+  border: none;
+  min-height: 320px;
+}
+.quill-wrap .ql-editor {
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  line-height: 1.8;
+  font-weight: 300;
+  min-height: 320px;
+}
+.quill-wrap .ql-editor.ql-blank::before {
+  color: var(--text-dim);
+  font-style: normal;
+  font-weight: 300;
+}
+.quill-wrap .ql-snow .ql-stroke { stroke: var(--text-mid); }
+.quill-wrap .ql-snow .ql-fill { fill: var(--text-mid); }
+.quill-wrap .ql-snow .ql-picker { color: var(--text-mid); }
+.quill-wrap .ql-snow .ql-picker-options {
+  background: var(--surface3);
+  border-color: var(--border2);
+}
+.quill-wrap .ql-snow button:hover .ql-stroke,
+.quill-wrap .ql-snow .ql-picker-label:hover .ql-stroke,
+.quill-wrap .ql-snow button.ql-active .ql-stroke {
+  stroke: var(--gold);
+}
+.quill-wrap .ql-snow button:hover .ql-fill,
+.quill-wrap .ql-snow button.ql-active .ql-fill {
+  fill: var(--gold);
+}
+.quill-wrap .ql-snow .ql-picker-label:hover,
+.quill-wrap .ql-snow .ql-picker.ql-expanded .ql-picker-label {
+  color: var(--gold);
+}
+.quill-wrap .ql-snow .ql-picker-item:hover {
+  color: var(--gold);
+}
+.quill-wrap .ql-toolbar button:focus { outline: none; }
+.quill-wrap .ql-snow.ql-toolbar button:hover,
+.quill-wrap .ql-snow .ql-toolbar button:hover {
+  background: var(--border);
+  border-radius: 2px;
+}
+.quill-wrap .ql-editor h2 { font-size: 1.25em; margin: 0.6em 0 0.3em; font-weight: 500; }
+.quill-wrap .ql-editor h3 { font-size: 1.1em; margin: 0.5em 0 0.2em; font-weight: 500; }
+.quill-wrap .ql-editor p { margin: 0 0 1.2em; }
+/* エディタ内は空段落を非表示にしない（Enter で生成される空段落が消える不具合を防止）
+   空段落の除去は貼り付け時のJSハンドラーで処理する */
+.quill-wrap .ql-editor blockquote {
+  border-left: 3px solid var(--gold);
+  padding-left: 0.8em;
+  color: var(--text-mid);
+  margin: 0.5em 0;
+}
+.quill-wrap .ql-editor ul, .quill-wrap .ql-editor ol { padding-left: 1.4em; margin: 0.3em 0; }
+
+
+/* ── TOAST ── */
+.toast-container {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.toast {
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 4px;
+  padding: 0.7rem 1.2rem;
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--text);
+  animation: slideIn 0.25s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.toast.success { border-left: 3px solid var(--green); }
+.toast.error { border-left: 3px solid var(--red); }
+@keyframes slideIn {
+  from { transform: translateX(40px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* ── DELETE CONFIRM ── */
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+.confirm-overlay.open { opacity: 1; pointer-events: auto; }
+.confirm-box {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  padding: 2rem;
+  max-width: 380px;
+  width: 100%;
+  text-align: center;
+}
+.confirm-title {
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+.confirm-sub {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  margin-bottom: 1.5rem;
+  font-weight: 300;
+  line-height: 1.6;
+}
+.confirm-actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+/* ── LOADING STATE ── */
+.spinner {
+  display: inline-block;
+  width: 16px; height: 16px;
+  border: 2px solid rgba(201,168,76,0.2);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── LOGIN OVERLAY ── */
+.login-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.login-box {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  padding: 2.5rem 2rem;
+  width: 100%;
+  max-width: 360px;
+  text-align: center;
+}
+.login-logo {
+  font-family: var(--display);
+  font-size: 1.6rem;
+  font-weight: 300;
+  color: var(--text);
+  margin-bottom: 0.3rem;
+  letter-spacing: 0.05em;
+}
+.login-logo em { color: var(--gold); font-style: italic; }
+.login-sub {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+.login-field {
+  width: 100%;
+  font-family: var(--sans);
+  font-size: 0.88rem;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.65rem 0.9rem;
+  border-radius: 4px;
+  outline: none;
+  margin-bottom: 0.7rem;
+  display: block;
+  transition: border-color 0.15s;
+}
+.login-field:focus { border-color: var(--gold); }
+.login-btn {
+  width: 100%;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  background: var(--gold);
+  color: #0D0D0D;
+  border: none;
+  border-radius: 4px;
+  padding: 0.7rem;
+  cursor: pointer;
+  margin-top: 0.3rem;
+  transition: background 0.15s;
+  letter-spacing: 0.05em;
+}
+.login-btn:hover { background: #D4B85C; }
+.login-error {
+  font-size: 0.78rem;
+  color: #E06060;
+  margin-top: 0.8rem;
+  min-height: 1.2rem;
+}
+
+/* ── QUILL TOOLBAR CUSTOM BUTTONS ── */
+.ql-btn1::after { content: "枠線"; font-size: 11px; font-weight: 500; }
+.ql-btn2::after { content: "黒枠"; font-size: 11px; font-weight: 500; }
+.ql-btn3::after { content: "金枠"; font-size: 11px; font-weight: 500; }
+.ql-toolbar button.ql-btn1, .ql-toolbar button.ql-btn2, .ql-toolbar button.ql-btn3 { width: auto; padding: 0 5px; }
+.ql-pcbreak::after { content: "PC改"; font-size: 11px; font-weight: 500; color: #4a90d9; }
+.ql-spbreak::after { content: "SP改"; font-size: 11px; font-weight: 500; color: #27ae60; }
+.ql-toolbar button.ql-pcbreak, .ql-toolbar button.ql-spbreak { width: auto; padding: 0 5px; }
+/* エディタ内 PC/SP 改行の視覚ラベル */
+.quill-wrap .ql-editor br.pc-break { outline: 1px dashed #4a90d9; }
+.quill-wrap .ql-editor br.sp-break { outline: 1px dashed #27ae60; }
+.quill-wrap .ql-editor p:has(br.pc-break)::after {
+  content: " ↵PC"; font-size: 9px; color: #4a90d9; opacity: 0.7;
+  pointer-events: none; user-select: none;
+}
+.quill-wrap .ql-editor p:has(br.sp-break)::after {
+  content: " ↵SP"; font-size: 9px; color: #27ae60; opacity: 0.7;
+  pointer-events: none; user-select: none;
+}
+
+/* ── QUILL LINK TOOLTIP (dark) ── */
+.quill-wrap .ql-snow .ql-tooltip {
+  background: var(--surface3);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  border-radius: 4px;
+}
+.quill-wrap .ql-snow .ql-tooltip input[type=text] {
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  outline: none;
+  border-radius: 3px;
+}
+.quill-wrap .ql-snow .ql-tooltip a.ql-action,
+.quill-wrap .ql-snow .ql-tooltip a.ql-remove { color: var(--gold); }
+.quill-wrap .ql-snow .ql-tooltip a.ql-preview { color: var(--text-mid); }
+
+/* ── FLOATING TOOLBAR ── */
+#floatingToolbar {
+  position: fixed;
+  z-index: 9999;
+  display: none;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  padding: 4px 6px;
+  gap: 2px;
+  align-items: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+  pointer-events: auto;
+}
+#floatingToolbar.visible { display: flex; }
+.ft-btn {
+  background: none;
+  border: none;
+  color: var(--text-mid);
+  padding: 4px 7px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: var(--sans);
+  font-weight: 700;
+  transition: background 0.1s, color 0.1s;
+  white-space: nowrap;
+  min-width: 26px;
+  text-align: center;
+  line-height: 1.4;
+}
+.ft-btn:hover { background: var(--surface3); color: var(--gold); }
+.ft-btn.ft-active { background: var(--gold-dim); color: var(--gold); }
+.ft-sep { width: 1px; background: var(--border2); height: 18px; margin: 0 3px; flex-shrink: 0; }
+.ft-color-dot {
+  width: 15px; height: 15px; border-radius: 3px;
+  border: 1px solid rgba(255,255,255,0.12);
+  cursor: pointer; flex-shrink: 0;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.ft-color-dot:hover { transform: scale(1.25); box-shadow: 0 0 0 2px rgba(201,168,76,0.4); }
+.ft-mark-dot {
+  width: 15px; height: 15px; border-radius: 3px;
+  border: 1px solid rgba(255,255,255,0.12);
+  cursor: pointer; flex-shrink: 0;
+  transition: transform 0.1s;
+  position: relative;
+}
+.ft-mark-dot::after { content: ''; position: absolute; inset: 2px; border-radius: 2px; background: rgba(0,0,0,0.3); }
+.ft-mark-dot:hover { transform: scale(1.25); }
+
+/* ── HALF MARKER (mark blot) ── */
+/* ブラウザデフォルトのmark背景を無効化。インラインstyleのgradientを優先させる */
+.ql-editor mark[data-hm] { color: inherit; }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-overlay" id="loginOverlay" style="display:none">
+  <div class="login-box">
+    <div class="login-logo">Back<em>Number</em></div>
+    <div class="login-sub">管理画面</div>
+    <input class="login-field" type="text" id="loginUser" placeholder="ユーザーID" autocomplete="username">
+    <input class="login-field" type="password" id="loginPass" placeholder="パスワード" autocomplete="current-password"
+      onkeydown="if(event.key==='Enter') doLogin()">
+    <button class="login-btn" onclick="doLogin()">ログイン</button>
+    <div class="login-error" id="loginError"></div>
+  </div>
+</div>
+
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-label">管理パネル</div>
+      <div class="logo-name">Back<em>Number</em></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">コンテンツ</div>
+      <button class="nav-item active" onclick="showPage('articles')">📄 記事一覧</button>
+      <button class="nav-item" onclick="openNewModal()">✏️ 新規作成</button>
+      <div class="nav-section" style="margin-top:1.5rem">デザイン</div>
+      <button class="nav-item" onclick="showPage('css')">🎨 カスタムCSS</button>
+      <div class="nav-section" style="margin-top:1.5rem">連載</div>
+      <button class="nav-item" onclick="showPage('series')">連載管理</button>
+      <div class="nav-section" style="margin-top:1.5rem">設定</div>
+      <button class="nav-item" onclick="showPage('authors')">👥 執筆者管理</button>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="../index.html" target="_blank" class="view-site-link">🔗 サイトを表示 ↗</a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main-area">
+    <div class="topbar">
+      <h1 class="topbar-title" id="topbarTitle">記事一覧</h1>
+      <div class="topbar-actions">
+        <button class="btn btn-primary" onclick="openNewModal()">＋ 新規記事</button>
+      </div>
+    </div>
+
+    <div class="content page-view" id="page-articles">
+      <!-- STATS -->
+      <div class="stats-row" id="statsRow">
+        <div class="stat-card">
+          <div class="stat-label">総記事数</div>
+          <div class="stat-value" id="statTotal">—</div>
+          <div class="stat-sub">全ステータス含む</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">公開済み</div>
+          <div class="stat-value" id="statPublished">—</div>
+          <div class="stat-sub">バックナンバーに表示</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">下書き</div>
+          <div class="stat-value" id="statDraft">—</div>
+          <div class="stat-sub">非公開</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">総閲覧数</div>
+          <div class="stat-value" id="statViews">—</div>
+          <div class="stat-sub">全記事合計</div>
+        </div>
+      </div>
+
+      <!-- ARTICLE LIST -->
+      <div class="section-header">
+        <span class="section-title">記事管理</span>
+        <div style="display:flex;gap:0.6rem;align-items:center;">
+          <select class="form-select" id="statusFilter" onchange="filterAdminArticles()" style="width:auto;padding:0.35rem 0.7rem;font-size:0.82rem;">
+            <option value="">全て</option>
+            <option value="published">公開中</option>
+            <option value="draft">下書き</option>
+          </select>
+          <div class="search-field">
+            <input type="text" id="adminSearch" placeholder="記事を検索..." oninput="filterAdminArticles()">
+          </div>
+        </div>
+      </div>
+
+      <div class="articles-table">
+        <div class="table-head">
+          <span>タイトル</span>
+          <span>カテゴリ</span>
+          <span>公開日</span>
+          <span>閲覧数</span>
+          <span>ステータス</span>
+          <span style="text-align:right">操作</span>
+        </div>
+        <div id="adminArticleList">
+          <div class="empty-row">読み込み中...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SERIES PAGE -->
+    <div class="content page-view" id="page-series" style="display:none;">
+      <div class="section-header">
+        <span class="section-title">連載管理</span>
+        <button class="btn btn-primary btn-sm" onclick="openSeriesModal()">＋ 新規連載</button>
+      </div>
+      <div class="articles-table">
+        <div class="table-head" style="grid-template-columns: 1fr 60px 80px 80px 120px;">
+          <span>連載タイトル</span>
+          <span>全回数</span>
+          <span>公開済み</span>
+          <span>テーマ色</span>
+          <span style="text-align:right">操作</span>
+        </div>
+        <div id="adminSeriesList">
+          <div class="empty-row">読み込み中...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUSTOM CSS PAGE -->
+    <div class="content page-view" id="page-css" style="display:none;">
+      <div class="section-header">
+        <span class="section-title">カスタムCSSエディタ</span>
+      </div>
+      <p style="font-size:0.8rem; color:var(--text-dim); margin-bottom:1rem;">
+        ここに記述したCSSはサイト全体に適用されます。各ページのデザインや、記事内で使う独自ボタンの色などを自由に調整してください。
+      </p>
+      <textarea id="cssEditor" style="width:100%; height:500px; font-family:monospace; font-size:0.85rem; padding:1rem; border:1px solid var(--border); border-radius:4px; background:#FAFAFA; color:#333; resize:vertical;"></textarea>
+      <div style="margin-top:1rem; text-align:right;">
+        <button class="btn btn-primary" onclick="saveCustomCSS()">CSSを保存</button>
+      </div>
+    </div>
+
+    <!-- AUTHORS PAGE -->
+    <div class="content page-view" id="page-authors" style="display:none;">
+      <div class="section-header">
+        <span class="section-title">執筆者管理</span>
+        <div class="topbar-actions">
+          <button class="btn btn-primary btn-sm" onclick="openAuthorModal()">＋ 新規執筆者</button>
+        </div>
+      </div>
+      <div class="articles-table">
+        <div class="table-head" style="grid-template-columns: 80px 1fr 100px;">
+          <span>画像</span>
+          <span>名前</span>
+          <span style="text-align:right">操作</span>
+        </div>
+        <div id="adminAuthorList">
+          <div class="empty-row">読み込み中...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ARTICLE EDIT/CREATE MODAL -->
+<div class="modal-overlay" id="articleModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title" id="modalTitle">新規記事</span>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modalEditorToolbar" class="modal-editor-toolbar"></div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group full">
+          <label class="form-label">タイトル<span class="form-required">*</span></label>
+          <input type="text" class="form-input" id="fTitle" placeholder="記事タイトルを入力">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">カテゴリ</label>
+          <input type="text" class="form-input" id="fCategory" placeholder="例: マーケティング" list="categoryList">
+          <datalist id="categoryList"></datalist>
+        </div>
+        <div class="form-group">
+          <label class="form-label">ステータス</label>
+          <select class="form-select" id="fStatus">
+            <option value="published">公開</option>
+            <option value="draft">下書き</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">公開日</label>
+          <input type="datetime-local" class="form-input" id="fPublishedAt">
+        </div>
+        <div class="form-group">
+          <label class="form-label">カバー画像 URL</label>
+          <div style="display:flex; gap:0.5rem;">
+            <input type="text" class="form-input" id="fCoverImage" placeholder="https://..." style="flex:1;">
+            <button class="btn btn-ghost" onclick="document.getElementById('coverImageFile').click()" style="padding: 0 0.65rem; white-space:nowrap;" type="button">アップロード</button>
+            <input type="file" id="coverImageFile" style="display:none" accept="image/jpeg, image/png, image/gif, image/webp" onchange="uploadCoverImage(event)">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">URLパス (Slug)</label>
+          <input type="text" class="form-input" id="fSlug" placeholder="例: campaign-2026">
+        </div>
+        <div class="form-group">
+          <label class="form-label">執筆者</label>
+          <select class="form-select" id="fAuthor">
+            <option value="">設定なし</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">連載シリーズ</label>
+          <select class="form-select" id="fSeriesId">
+            <option value="">連載なし（単独記事）</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">回次（第◯回）</label>
+          <input type="number" class="form-input" id="fSeriesOrder" placeholder="例: 1" min="1" max="99">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">概要<span class="form-required">*</span></label>
+        <textarea class="form-textarea" id="fExcerpt" placeholder="記事の概要を100〜150字程度で入力。" rows="3"></textarea>
+      </div>
+
+      <div class="form-group">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:0.5rem;">
+          <label class="form-label" style="margin-bottom:0;">本文<span class="form-required">*</span></label>
+          <div class="mode-switch">
+            <button class="btn btn-primary btn-sm active" id="btnModeDesign" onclick="switchEditorMode('design')">デザイン</button>
+            <button class="btn btn-ghost btn-sm" id="btnModeHtml" onclick="switchEditorMode('html')">HTML</button>
+          </div>
+        </div>
+        <div class="quill-wrap" id="editorDesignContainer">
+          <div id="quillEditor"></div>
+        </div>
+        <textarea id="htmlSourceEditor" style="display:none; width:100%; height:480px; font-family:'Menlo','Monaco','Consolas',monospace; font-size:0.82rem; line-height:1.7; padding:1.2rem 1.4rem; border:1px solid #3a3a3a; border-radius:6px; background:#1e1e2e; color:#cdd6f4; resize:vertical; tab-size:2; outline:none; box-shadow:inset 0 1px 4px rgba(0,0,0,0.4);" placeholder="<p>HTMLソースコードを直接入力...</p>" spellcheck="false"></textarea>
+        <p class="editor-hint">Enter で段落、Shift+Enter で改行。ツールバーから見出し・太字・文字色・リストなどを設定できます。</p>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal()">キャンセル</button>
+      <div style="display:flex;gap:0.5rem">
+        <button class="btn btn-ghost" id="btnPreview" onclick="issuePreviewUrl()" style="display:none">🔗 プレビューURL発行</button>
+        <button class="btn btn-primary" onclick="saveArticle()">保存</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERIES MODAL -->
+<div class="modal-overlay" id="seriesModal">
+  <div class="modal" style="max-width:500px;">
+    <div class="modal-header">
+      <span class="modal-title" id="seriesModalTitle">新規連載</span>
+      <button class="modal-close" onclick="closeSeriesModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">連載タイトル<span class="form-required">*</span></label>
+        <input type="text" class="form-input" id="fSeriesTitle" placeholder="例: GW特別連載2026">
+      </div>
+      <div class="form-group">
+        <label class="form-label">概要・説明</label>
+        <textarea class="form-textarea" id="fSeriesDesc" rows="2" placeholder="連載の内容を簡単に説明"></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">全回数<span class="form-required">*</span></label>
+          <input type="number" class="form-input" id="fSeriesTotalCount" value="5" min="1" max="100">
+        </div>
+        <div class="form-group">
+          <label class="form-label">テーマカラー</label>
+          <div style="display:flex;gap:0.5rem;align-items:center;">
+            <input type="color" id="fSeriesColor" value="#0C6FD4" style="width:48px;height:36px;border:1px solid var(--border);border-radius:3px;cursor:pointer;background:transparent;padding:2px;">
+            <input type="text" class="form-input" id="fSeriesColorText" value="#0C6FD4" placeholder="#0C6FD4" style="flex:1;">
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">カバー画像 URL</label>
+        <input type="text" class="form-input" id="fSeriesCoverImage" placeholder="https://...">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeSeriesModal()">キャンセル</button>
+      <button class="btn btn-primary" onclick="saveSeries()">保存する</button>
+    </div>
+  </div>
+</div>
+
+<!-- DELETE CONFIRM -->
+<div class="confirm-overlay" id="confirmOverlay">
+  <div class="confirm-box">
+    <p class="confirm-title">記事を削除しますか？</p>
+    <p class="confirm-sub" id="confirmMsg">この操作は取り消せません。</p>
+    <div class="confirm-actions">
+      <button class="btn btn-ghost" onclick="closeConfirm()">キャンセル</button>
+      <button class="btn btn-danger" id="confirmDeleteBtn">削除する</button>
+    </div>
+  </div>
+</div>
+
+<!-- AUTHOR EDIT/CREATE MODAL -->
+<div class="modal-overlay" id="authorModal">
+  <div class="modal" style="max-width:400px; height:auto; padding-bottom: 0;">
+    <div class="modal-header">
+      <span class="modal-title" id="authorModalTitle">新規執筆者</span>
+      <button class="modal-close" onclick="closeAuthorModal()">✕</button>
+    </div>
+    <div class="modal-body" style="padding-bottom:1rem;">
+      <div class="form-group">
+        <label class="form-label">執筆者名<span class="form-required">*</span></label>
+        <input type="text" class="form-input" id="fAuthorName" placeholder="名前を入力">
+      </div>
+      <div class="form-group">
+        <label class="form-label">画像 URL</label>
+        <div style="display:flex; gap:0.5rem;">
+          <input type="text" class="form-input" id="fAuthorImage" placeholder="https://..." style="flex:1;">
+          <button class="btn btn-ghost" onclick="document.getElementById('authorImageFile').click()" style="padding: 0 0.65rem;" type="button">アップロード</button>
+          <input type="file" id="authorImageFile" style="display:none" accept="image/jpeg, image/png, image/gif, image/webp" onchange="uploadAuthorImage(event)">
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer" style="padding: 1.5rem 2rem 2rem; justify-content:flex-end;">
+      <button class="btn btn-ghost" onclick="closeAuthorModal()">キャンセル</button>
+      <button class="btn btn-primary" onclick="saveAuthor()">保存する</button>
+    </div>
+  </div>
+</div>
+
+<!-- FLOATING TOOLBAR -->
+<div id="floatingToolbar">
+  <button class="ft-btn" id="ftBold" title="太字 (Ctrl+B)"><b>B</b></button>
+  <button class="ft-btn" id="ftItalic" title="斜体 (Ctrl+I)"><i style="font-style:italic">I</i></button>
+  <button class="ft-btn" id="ftStrike" title="取り消し線"><s>S</s></button>
+  <button class="ft-btn" id="ftUnderline" title="下線 (Ctrl+U)" style="text-decoration:underline">U</button>
+  <div class="ft-sep"></div>
+  <div id="ftMarkRow" style="display:flex;gap:3px;align-items:center;" title="蛍光マーカー"></div>
+  <div class="ft-sep"></div>
+  <div id="ftColorRow" style="display:flex;gap:3px;align-items:center;" title="文字色"></div>
+  <button class="ft-btn" id="ftReset" title="書式をクリア" style="font-size:11px;min-width:20px;padding:2px 5px;color:#666;">✕</button>
+</div>
+
+<!-- TOAST -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+const API = '../../api/admin.php';
+const PUB_URL = location.origin + location.pathname.replace(/\/admin\/?.*$/, '') + '/article.html';
+let allAdminArticles = [];
+let allAdminSeries = [];
+let editingId = null;
+let deleteTargetId = null;
+let editingSeriesId = null;
+
+// ── 認証ヘルパー ──────────────────────────────────────────
+
+function getAuthHeader() {
+  const u = sessionStorage.getItem('bn_user');
+  const p = sessionStorage.getItem('bn_pass');
+  return (u && p) ? 'Basic ' + btoa(unescape(encodeURIComponent(u + ':' + p))) : null;
+}
+
+function showLogin(msg = '') {
+  document.getElementById('loginOverlay').style.display = 'flex';
+  document.getElementById('loginError').textContent = msg;
+  document.getElementById('loginUser').focus();
+}
+
+function hideLogin() {
+  document.getElementById('loginOverlay').style.display = 'none';
+}
+
+async function doLogin() {
+  const user = document.getElementById('loginUser').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  if (!user || !pass) { document.getElementById('loginError').textContent = 'IDとパスワードを入力してください'; return; }
+
+  const auth = 'Basic ' + btoa(unescape(encodeURIComponent(user + ':' + pass)));
+  try {
+    const res = await fetch(`${API}?action=list`, { headers: { 'Authorization': auth } });
+    if (res.status === 401) { document.getElementById('loginError').textContent = 'IDまたはパスワードが違います'; return; }
+    sessionStorage.setItem('bn_user', user);
+    sessionStorage.setItem('bn_pass', pass);
+    hideLogin();
+    const data = await res.json();
+    allAdminArticles = data;
+    renderStats();
+    renderAdminArticles(data);
+    updateCategoryList();
+    loadAuthors();
+  } catch (e) {
+    document.getElementById('loginError').textContent = '接続に失敗しました';
+  }
+}
+
+async function apiFetch(url, options = {}) {
+  const auth = getAuthHeader();
+  if (!auth) { showLogin(); return null; }
+  const res = await fetch(url, {
+    ...options,
+    headers: { ...(options.headers || {}), 'Authorization': auth }
+  });
+  if (res.status === 401) {
+    sessionStorage.removeItem('bn_user');
+    sessionStorage.removeItem('bn_pass');
+    showLogin('セッションが切れました。再ログインしてください');
+    return null;
+  }
+  return res;
+}
+
+// ── FETCH ──────────────────────────────────────────
+
+async function loadAdminArticles() {
+  const auth = getAuthHeader();
+  if (!auth) { showLogin(); return; }
+  try {
+    const [artRes, serRes] = await Promise.all([
+      apiFetch(`${API}?action=list`),
+      apiFetch(`${API}?action=list_series`),
+    ]);
+    if (!artRes) return;
+    allAdminArticles = await artRes.json();
+    if (serRes && serRes.ok) allAdminSeries = await serRes.json();
+    renderStats();
+    renderAdminArticles(allAdminArticles);
+    updateCategoryList();
+    updateSeriesSelect();
+    renderAdminSeries();
+  } catch (e) {
+    showToast('記事の読み込みに失敗しました', 'error');
+  }
+}
+
+function renderStats() {
+  document.getElementById('statTotal').textContent = allAdminArticles.length;
+  document.getElementById('statPublished').textContent = allAdminArticles.filter(a => a.status === 'published').length;
+  document.getElementById('statDraft').textContent = allAdminArticles.filter(a => a.status === 'draft').length;
+  const totalViews = allAdminArticles.reduce((s, a) => s + (a.views || 0), 0);
+  document.getElementById('statViews').textContent = totalViews.toLocaleString();
+}
+
+function renderAdminArticles(list) {
+  const el = document.getElementById('adminArticleList');
+  if (list.length === 0) {
+    el.innerHTML = '<div class="empty-row">記事がありません。「新規記事」から作成してください。</div>';
+    return;
+  }
+  el.innerHTML = list.map(a => `
+    <div class="table-row">
+      <div class="row-title">
+        <span class="row-title-text">${a.title}</span>
+        <span class="row-title-excerpt">${a.excerpt || ''}</span>
+      </div>
+      <div>
+        ${a.category ? `<span class="row-category">${a.category}</span>` : '<span style="color:var(--text-dim);font-size:0.72rem">—</span>'}
+      </div>
+      <div class="row-date">${formatDate(a.publishedAt)}</div>
+      <div class="row-views">👁 ${(a.views||0).toLocaleString()}</div>
+      <div class="row-status">
+        <span class="status-badge status-${a.status}">
+          ${a.status === 'published' ? '公開中' : '下書き'}
+        </span>
+      </div>
+      <div class="row-actions">
+        <button class="btn btn-ghost btn-sm" onclick="openEditModal('${a.id}')">編集</button>
+        <button class="btn btn-danger btn-sm" onclick="confirmDelete('${a.id}', '${a.title.replace(/'/g, "\\'")}')">削除</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterAdminArticles() {
+  const q      = document.getElementById('adminSearch').value.toLowerCase();
+  const status = document.getElementById('statusFilter').value;
+  let filtered = allAdminArticles;
+  if (status) filtered = filtered.filter(a => (a.status || 'draft') === status);
+  if (q)      filtered = filtered.filter(a =>
+    a.title.toLowerCase().includes(q) ||
+    (a.category || '').toLowerCase().includes(q) ||
+    (a.excerpt  || '').toLowerCase().includes(q)
+  );
+  renderAdminArticles(filtered);
+}
+
+function updateCategoryList() {
+  const cats = [...new Set(allAdminArticles.map(a => a.category).filter(Boolean))];
+  const dl = document.getElementById('categoryList');
+  dl.innerHTML = cats.map(c => `<option value="${c}">`).join('');
+}
+
+function updateSeriesSelect() {
+  const sel = document.getElementById('fSeriesId');
+  if (!sel) return;
+  const cur = sel.value;
+  sel.innerHTML = '<option value="">連載なし（単独記事）</option>' +
+    allAdminSeries.map(s => `<option value="${s.id}">${s.title}（全${s.totalCount}回）</option>`).join('');
+  sel.value = cur;
+}
+
+function renderAdminSeries() {
+  const el = document.getElementById('adminSeriesList');
+  if (!el) return;
+  if (allAdminSeries.length === 0) {
+    el.innerHTML = '<div class="empty-row">連載がありません。「新規連載」から作成してください。</div>';
+    return;
+  }
+  el.innerHTML = allAdminSeries.map(s => {
+    const published = allAdminArticles.filter(a => a.seriesId === s.id && a.status === 'published').length;
+    return `
+    <div class="table-row" style="grid-template-columns: 1fr 60px 80px 80px 120px;">
+      <div class="row-title">
+        <span class="row-title-text">${s.title}</span>
+        <span class="row-title-excerpt">${s.description || ''}</span>
+      </div>
+      <div style="font-size:0.85rem;color:var(--text-mid);">全${s.totalCount}回</div>
+      <div style="font-size:0.85rem;color:var(--text-mid);">${published}回</div>
+      <div><span style="display:inline-block;width:20px;height:20px;border-radius:4px;background:${s.color || '#0C6FD4'};border:1px solid var(--border2);"></span></div>
+      <div class="row-actions">
+        <button class="btn btn-ghost btn-sm" onclick="openSeriesModal('${s.id}')">編集</button>
+        <button class="btn btn-danger btn-sm" onclick="confirmDeleteSeries('${s.id}', '${s.title.replace(/'/g,"\\'")}')">削除</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── SERIES MODAL ──────────────────────────────────────────
+
+function openSeriesModal(id) {
+  editingSeriesId = id || null;
+  if (id) {
+    const s = allAdminSeries.find(x => x.id === id);
+    if (!s) return;
+    document.getElementById('seriesModalTitle').textContent = '連載を編集';
+    document.getElementById('fSeriesTitle').value = s.title;
+    document.getElementById('fSeriesDesc').value = s.description || '';
+    document.getElementById('fSeriesTotalCount').value = s.totalCount;
+    document.getElementById('fSeriesColor').value = s.color || '#0C6FD4';
+    document.getElementById('fSeriesColorText').value = s.color || '#0C6FD4';
+    document.getElementById('fSeriesCoverImage').value = s.coverImage || '';
+  } else {
+    document.getElementById('seriesModalTitle').textContent = '新規連載';
+    document.getElementById('fSeriesTitle').value = '';
+    document.getElementById('fSeriesDesc').value = '';
+    document.getElementById('fSeriesTotalCount').value = 5;
+    document.getElementById('fSeriesColor').value = '#0C6FD4';
+    document.getElementById('fSeriesColorText').value = '#0C6FD4';
+    document.getElementById('fSeriesCoverImage').value = '';
+  }
+  document.getElementById('seriesModal').classList.add('open');
+}
+
+function closeSeriesModal() {
+  document.getElementById('seriesModal').classList.remove('open');
+  editingSeriesId = null;
+}
+
+document.getElementById('seriesModal').addEventListener('click', e => {
+  if (e.target === e.currentTarget) closeSeriesModal();
+});
+
+async function saveSeries() {
+  const title = document.getElementById('fSeriesTitle').value.trim();
+  if (!title) { showToast('タイトルを入力してください', 'error'); return; }
+  const data = {
+    id: editingSeriesId || undefined,
+    title,
+    description: document.getElementById('fSeriesDesc').value.trim(),
+    totalCount: parseInt(document.getElementById('fSeriesTotalCount').value) || 5,
+    color: document.getElementById('fSeriesColorText').value.trim() || '#0C6FD4',
+    coverImage: document.getElementById('fSeriesCoverImage').value.trim(),
+  };
+  try {
+    const res = await apiFetch(`${API}?action=save_series`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    });
+    if (!res || !res.ok) throw new Error();
+    showToast(editingSeriesId ? '連載を更新しました ✓' : '連載を作成しました ✓', 'success');
+    closeSeriesModal();
+    const serRes = await apiFetch(`${API}?action=list_series`);
+    if (serRes && serRes.ok) {
+      allAdminSeries = await serRes.json();
+      renderAdminSeries();
+      updateSeriesSelect();
+    }
+  } catch(e) {
+    showToast('保存に失敗しました', 'error');
+  }
+}
+
+function confirmDeleteSeries(id, title) {
+  if (!confirm(`「${title}」を削除しますか？\n所属記事の連載設定もクリアされます。`)) return;
+  deleteSeries(id);
+}
+
+async function deleteSeries(id) {
+  try {
+    const res = await apiFetch(`${API}?action=delete_series&id=${id}`, { method: 'POST' });
+    if (!res || !res.ok) throw new Error();
+    showToast('連載を削除しました', 'success');
+    loadAdminArticles();
+  } catch(e) {
+    showToast('削除に失敗しました', 'error');
+  }
+}
+
+// ── MODAL ──────────────────────────────────────────
+
+function openNewModal() {
+  editingId = null;
+  document.getElementById('modalTitle').textContent = '新規記事';
+  document.getElementById('btnPreview').style.display = 'none';
+  clearForm();
+  openModal();
+  document.getElementById('fTitle').focus();
+}
+
+async function openEditModal(id) {
+  editingId = id;
+  document.getElementById('modalTitle').textContent = '記事を編集';
+
+  try {
+    const res = await apiFetch(`${API}?action=get&id=${id}`);
+    if (!res) return;
+    const article = await res.json();
+    fillForm(article);
+  } catch (e) {
+    showToast('記事の読み込みに失敗しました', 'error');
+    return;
+  }
+
+  document.getElementById('btnPreview').style.display = 'inline-flex';
+  openModal();
+}
+
+function openModal() {
+  const overlay = document.getElementById('articleModal');
+  overlay.classList.add('open');
+  overlay.querySelector('.modal-body').scrollTop = 0;  // modal-bodyを先頭にリセット
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('articleModal').classList.remove('open');
+  document.body.style.overflow = ''; // ← 背景スクロール復元
+  editingId = null;
+}
+
+document.getElementById('articleModal').addEventListener('click', e => {
+  if (e.target === e.currentTarget) closeModal();
+});
+
+function clearForm() {
+  document.getElementById('fTitle').value = '';
+  document.getElementById('fCategory').value = '';
+  document.getElementById('fStatus').value = 'draft';
+  document.getElementById('fPublishedAt').value = localDatetimeValue(new Date());
+  document.getElementById('fCoverImage').value = '';
+  document.getElementById('fExcerpt').value = '';
+  document.getElementById('fSlug').value = '';
+  document.getElementById('fAuthor').value = '';
+  document.getElementById('fSeriesId').value = '';
+  document.getElementById('fSeriesOrder').value = '';
+  switchEditorMode('design');
+  quill.root.innerHTML = '<p><br></p>';
+  quill.history.clear();
+}
+
+function fillForm(a) {
+  document.getElementById('fTitle').value = a.title || '';
+  document.getElementById('fCategory').value = a.category || '';
+  document.getElementById('fStatus').value = a.status || 'published';
+  document.getElementById('fPublishedAt').value = localDatetimeValue(new Date(a.publishedAt));
+  document.getElementById('fCoverImage').value = a.coverImage || '';
+  document.getElementById('fExcerpt').value = a.excerpt || '';
+  document.getElementById('fSlug').value = a.slug || '';
+  document.getElementById('fAuthor').value = a.authorId || '';
+  document.getElementById('fSeriesId').value = a.seriesId || '';
+  document.getElementById('fSeriesOrder').value = a.seriesOrder || '';
+  switchEditorMode('design');
+  quill.root.innerHTML = a.body || '<p><br></p>';
+  quill.history.clear();
+}
+
+function localDatetimeValue(d) {
+  const pad = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+// ── SAVE ──────────────────────────────────────────
+
+function getFormData() {
+  const title = document.getElementById('fTitle').value.trim();
+  if (!title) { showToast('タイトルを入力してください', 'error'); return null; }
+  const excerpt = document.getElementById('fExcerpt').value.trim();
+  const body = getArticleBody().trim();
+  if (!body || body === '<p><br></p>') { showToast('本文を入力してください', 'error'); return null; }
+
+  const seriesOrder = document.getElementById('fSeriesOrder').value;
+  return {
+    title,
+    category: document.getElementById('fCategory').value.trim(),
+    status: document.getElementById('fStatus').value,
+    publishedAt: new Date(document.getElementById('fPublishedAt').value).toISOString(),
+    coverImage: document.getElementById('fCoverImage').value.trim(),
+    excerpt,
+    body,
+    slug: document.getElementById('fSlug').value.trim(),
+    authorId: document.getElementById('fAuthor').value,
+    seriesId: document.getElementById('fSeriesId').value,
+    seriesOrder: seriesOrder !== '' ? parseInt(seriesOrder) : null,
+  };
+}
+
+async function issuePreviewUrl() {
+  if (!editingId) return;
+  try {
+    const res = await apiFetch(`${API}?action=issue_preview_token&id=${editingId}`);
+    const data = await res.json();
+    if (!data.url) { alert('URLの発行に失敗しました'); return; }
+    showPreviewUrlModal(data.url);
+  } catch(e) {
+    alert('URLの発行に失敗しました');
+  }
+}
+
+function showPreviewUrlModal(url) {
+  let el = document.getElementById('previewUrlModal');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'previewUrlModal';
+    el.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.5)';
+    el.innerHTML = `
+      <div style="background:#fff;border-radius:12px;padding:2rem;max-width:560px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3)">
+        <div style="font-weight:700;font-size:1rem;margin-bottom:0.5rem">🔗 プレビューURL</div>
+        <p style="font-size:0.82rem;color:#64748B;margin-bottom:1rem">このURLを社内で共有してください。ログイン不要で閲覧できます。</p>
+        <div style="display:flex;gap:0.5rem">
+          <input id="previewUrlInput" type="text" readonly style="flex:1;padding:0.6rem 0.8rem;border:1px solid #CBD5E1;border-radius:6px;font-size:0.82rem;background:#F8FAFC;color:#1A202C">
+          <button id="previewUrlCopyBtn" onclick="copyPreviewUrl()" style="padding:0.6rem 1rem;background:#2563EB;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:0.82rem;white-space:nowrap">コピー</button>
+        </div>
+        <div style="margin-top:0.75rem;display:flex;gap:0.5rem;justify-content:flex-end">
+          <button onclick="window.open(document.getElementById('previewUrlInput').value,'_blank')" style="padding:0.5rem 1rem;background:#F1F5F9;border:1px solid #CBD5E1;border-radius:6px;cursor:pointer;font-size:0.82rem">ブラウザで開く</button>
+          <button onclick="document.getElementById('previewUrlModal').remove()" style="padding:0.5rem 1rem;background:#F1F5F9;border:1px solid #CBD5E1;border-radius:6px;cursor:pointer;font-size:0.82rem">閉じる</button>
+        </div>
+      </div>`;
+    document.body.appendChild(el);
+    el.addEventListener('click', function(e){ if(e.target===el) el.remove(); });
+  }
+  document.getElementById('previewUrlInput').value = url;
+  document.getElementById('previewUrlCopyBtn').textContent = 'コピー';
+}
+
+function copyPreviewUrl() {
+  const input = document.getElementById('previewUrlInput');
+  navigator.clipboard.writeText(input.value).then(() => {
+    const btn = document.getElementById('previewUrlCopyBtn');
+    btn.textContent = 'コピーしました！';
+    btn.style.background = '#16A34A';
+    setTimeout(() => { btn.textContent = 'コピー'; btn.style.background = '#2563EB'; }, 2000);
+  });
+}
+
+async function saveArticle() {
+  const data = getFormData();
+  if (!data) return;
+  await save(data);
+}
+
+async function save(data) {
+  try {
+    const url = editingId
+      ? `${API}?action=update&id=${editingId}`
+      : `${API}?action=create`;
+    const res = await apiFetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    });
+    if (!res || !res.ok) throw new Error();
+    showToast(data.status === 'published' ? '記事を公開しました ✓' : '下書きを保存しました ✓', 'success');
+    closeModal();
+    loadAdminArticles();
+  } catch (e) {
+    showToast('保存に失敗しました', 'error');
+  }
+}
+
+// ── DELETE ──────────────────────────────────────────
+
+function confirmDelete(id, title) {
+  deleteTargetId = id;
+  document.getElementById('confirmMsg').textContent = `「${title}」を削除します。この操作は取り消せません。`;
+  document.getElementById('confirmOverlay').classList.add('open');
+  document.getElementById('confirmDeleteBtn').onclick = doDelete;
+}
+
+function closeConfirm() {
+  document.getElementById('confirmOverlay').classList.remove('open');
+  deleteTargetId = null;
+}
+
+async function doDelete() {
+  if (!deleteTargetId) return;
+  try {
+    const res = await apiFetch(`${API}?action=delete&id=${deleteTargetId}`, { method: 'POST' });
+    if (!res || !res.ok) throw new Error();
+    showToast('記事を削除しました', 'success');
+    closeConfirm();
+    loadAdminArticles();
+  } catch (e) {
+    showToast('削除に失敗しました', 'error');
+  }
+}
+
+
+
+// ── UTILS ──────────────────────────────────────────
+
+function formatDate(iso) {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  return `${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')}`;
+}
+
+
+function showToast(msg, type = 'success') {
+  const c = document.getElementById('toastContainer');
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.textContent = msg;
+  c.appendChild(el);
+  setTimeout(() => el.remove(), 3500);
+}
+
+// ── UPLOAD & EDITOR HELPER ──────────────────────────────────────────
+
+async function loadCustomCSS() {
+  try {
+    const res = await apiFetch('../../api/admin.php?action=get_css');
+    if (res.ok) {
+      const data = await res.json();
+      document.getElementById('cssEditor').value = data.css || '';
+    }
+  } catch (e) {}
+}
+
+async function saveCustomCSS() {
+  try {
+    const css = document.getElementById('cssEditor').value;
+    const res = await apiFetch('../../api/admin.php?action=save_css', {
+      method: 'POST',
+      body: JSON.stringify({ css })
+    });
+    if (res.ok) {
+      showToast('カスタムCSSを保存しました ✓', 'success');
+    } else {
+      throw new Error();
+    }
+  } catch (e) {
+    showToast('CSSの保存に失敗しました', 'error');
+  }
+}
+
+let currentEditorMode = 'design';
+
+function switchEditorMode(mode) {
+  if (currentEditorMode === mode) return;
+  const designBtn = document.getElementById('btnModeDesign');
+  const htmlBtn = document.getElementById('btnModeHtml');
+  
+  designBtn.classList.toggle('active', mode === 'design');
+  designBtn.classList.toggle('btn-primary', mode === 'design');
+  designBtn.classList.toggle('btn-ghost', mode !== 'design');
+  
+  htmlBtn.classList.toggle('active', mode === 'html');
+  htmlBtn.classList.toggle('btn-primary', mode === 'html');
+  htmlBtn.classList.toggle('btn-ghost', mode !== 'html');
+  
+  const designContainer = document.getElementById('editorDesignContainer');
+  const htmlEditor = document.getElementById('htmlSourceEditor');
+  const qlToolbar = document.querySelector('.ql-toolbar');
+  
+  const toolbarSlot = document.getElementById('modalEditorToolbar');
+  if (mode === 'html') {
+    htmlEditor.value = formatHTML(quill.root.innerHTML);
+    designContainer.style.display = 'none';
+    if (qlToolbar) qlToolbar.style.display = 'none';
+    if (toolbarSlot) toolbarSlot.style.display = 'none';
+    htmlEditor.style.display = 'block';
+    htmlEditor.focus();
+  } else {
+    quill.clipboard.dangerouslyPasteHTML(compactHTML(htmlEditor.value));
+    htmlEditor.style.display = 'none';
+    designContainer.style.display = 'block';
+    if (qlToolbar) qlToolbar.style.display = 'block';
+    if (toolbarSlot) toolbarSlot.style.display = 'block';
+  }
+  currentEditorMode = mode;
+}
+
+function formatHTML(html) {
+  const INLINE = new Set(['span','strong','em','a','b','i','u','s','code','sup','sub']);
+  const VOID   = new Set(['br','hr','img','input']);
+  const TAB    = '  ';
+
+  const root = document.createElement('div');
+  root.innerHTML = html;
+
+  function ser(node, depth) {
+    if (node.nodeType === 3) {
+      const t = node.textContent;
+      return t ? TAB.repeat(depth) + t + '\n' : '';
+    }
+    if (node.nodeType !== 1) return '';
+
+    const tag   = node.tagName.toLowerCase();
+    const attrs = Array.from(node.attributes).map(a => ` ${a.name}="${a.value}"`).join('');
+
+    if (VOID.has(tag)) return TAB.repeat(depth) + `<${tag}${attrs}>\n`;
+
+    const children = Array.from(node.childNodes);
+    const allInline = children.every(c =>
+      c.nodeType === 3 ||
+      (c.nodeType === 1 && INLINE.has(c.tagName.toLowerCase()))
+    );
+
+    if (allInline || children.length === 0) {
+      return TAB.repeat(depth) + `<${tag}${attrs}>${node.innerHTML}</${tag}>\n`;
+    }
+
+    let out = TAB.repeat(depth) + `<${tag}${attrs}>\n`;
+    children.forEach(c => { out += ser(c, depth + 1); });
+    out += TAB.repeat(depth) + `</${tag}>\n`;
+    return out;
+  }
+
+  let result = '';
+  root.childNodes.forEach(c => { result += ser(c, 0); });
+  return result.trim();
+}
+
+function compactHTML(html) {
+  return html.split('\n').map(l => l.trim()).join('').replace(/>\s+</g, '><');
+}
+
+function getArticleBody() {
+  if (currentEditorMode === 'html') {
+    return compactHTML(document.getElementById('htmlSourceEditor').value);
+  } else {
+    return quill.root.innerHTML;
+  }
+}
+
+async function uploadImageFile(file) {
+  const formData = new FormData();
+  formData.append('image', file);
+  
+  try {
+    showToast('アップロード中...', 'success');
+    const res = await apiFetch('../../api/upload.php', {
+      method: 'POST',
+      body: formData
+    });
+    if (!res || !res.ok) throw new Error();
+    const data = await res.json();
+    return data.url;
+  } catch (e) {
+    showToast('画像のアップロードに失敗しました', 'error');
+    return null;
+  }
+}
+
+async function uploadCoverImage(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const url = await uploadImageFile(file);
+  if (url) {
+    document.getElementById('fCoverImage').value = url;
+    showToast('カバー画像を設定しました ✓', 'success');
+  }
+  e.target.value = '';
+}
+
+function imageHandler() {
+  const input = document.createElement('input');
+  input.setAttribute('type', 'file');
+  input.setAttribute('accept', 'image/jpeg, image/png, image/gif, image/webp');
+  input.click();
+
+  input.onchange = async () => {
+    const file = input.files[0];
+    if (!file) return;
+    const url = await uploadImageFile(file);
+    if (url) {
+      if (currentEditorMode === 'html') {
+        const editor = document.getElementById('htmlSourceEditor');
+        const imgTag = `<img src="${url}" alt="">`;
+        const start = editor.selectionStart;
+        editor.value = editor.value.slice(0, start) + imgTag + editor.value.slice(editor.selectionEnd);
+        showToast('画像タグを挿入しました ✓', 'success');
+      } else {
+        const range = quill.getSelection(true) || { index: quill.getLength() };
+        quill.insertEmbed(range.index, 'image', url);
+        quill.setSelection(range.index + 1, Quill.sources.SILENT);
+        showToast('画像を挿入しました ✓', 'success');
+      }
+    }
+  };
+}
+
+// ── INIT ──────────────────────────────────────────
+
+// Break blots（Embed基底でoptimize()による自動削除を回避）
+const Embed = Quill.import('blots/embed');
+
+// create() でクラスを明示付与 → <br class="soft-break|pc-break|sp-break"> として保存・再読み込み時も保持される
+class SoftBreak extends Embed {
+  static create() { const n = document.createElement('br'); n.classList.add('soft-break'); return n; }
+  static value() { return true; }
+}
+SoftBreak.blotName = 'softbreak';
+SoftBreak.tagName = 'BR';
+SoftBreak.className = 'soft-break';
+Quill.register(SoftBreak);
+
+class PcBreak extends Embed {
+  static create() { const n = document.createElement('br'); n.classList.add('pc-break'); return n; }
+  static value() { return true; }
+}
+PcBreak.blotName = 'pcbreak';
+PcBreak.tagName = 'BR';
+PcBreak.className = 'pc-break';
+Quill.register(PcBreak);
+
+class SpBreak extends Embed {
+  static create() { const n = document.createElement('br'); n.classList.add('sp-break'); return n; }
+  static value() { return true; }
+}
+SpBreak.blotName = 'spbreak';
+SpBreak.tagName = 'BR';
+SpBreak.className = 'sp-break';
+Quill.register(SpBreak);
+
+// CtaButton を登録
+class CtaButtonBlot extends Embed {
+  static create(value) {
+    let node = super.create();
+    node.setAttribute('href', value.url || '#');
+    node.className = `custom-btn btn-pattern-${value.pattern}`;
+    node.innerText = value.text;
+    node.setAttribute('target', '_blank');
+    node.setAttribute('contenteditable', 'false');
+    return node;
+  }
+  static value(node) {
+    return {
+      url: node.getAttribute('href'),
+      pattern: node.className.match(/btn-pattern-(\d)/)?.[1] || 1,
+      text: node.innerText
+    };
+  }
+}
+CtaButtonBlot.blotName = 'ctaButton';
+CtaButtonBlot.tagName = 'a';
+CtaButtonBlot.className = 'custom-btn';
+Quill.register(CtaButtonBlot);
+
+function insertBreak(type) {
+  if (currentEditorMode === 'html') {
+    const editor = document.getElementById('htmlSourceEditor');
+    const start = editor.selectionStart;
+    const cls = type === 'pcbreak' ? 'pc-break' : 'sp-break';
+    const tag = `<br class="${cls}">`;
+    editor.value = editor.value.slice(0, start) + tag + editor.value.slice(editor.selectionEnd);
+    showToast((type === 'pcbreak' ? 'PC専用' : 'SP専用') + '改行を挿入しました ✓', 'success');
+  } else {
+    const range = quill.getSelection(true) || { index: quill.getLength() };
+    quill.insertEmbed(range.index, type, true, 'user');
+    quill.setSelection(range.index + 1, Quill.sources.SILENT);
+    showToast((type === 'pcbreak' ? 'PC専用' : 'SP専用') + '改行を挿入しました ✓', 'success');
+  }
+}
+
+function insertCtaButton(pattern) {
+  const text = prompt('ボタンのテキストを入力してください', 'こちらをクリック');
+  if (!text) return;
+  const url = prompt('ボタンのリンク先URLを入力してください', 'https://...');
+  if (!url) return;
+
+  if (currentEditorMode === 'html') {
+    const editor = document.getElementById('htmlSourceEditor');
+    const start = editor.selectionStart;
+    const tag = `<a href="${url}" class="custom-btn btn-pattern-${pattern}" target="_blank">${text}</a>`;
+    editor.value = editor.value.slice(0, start) + tag + editor.value.slice(editor.selectionEnd);
+    showToast('ボタンタグを挿入しました ✓', 'success');
+  } else {
+    const range = quill.getSelection(true) || { index: quill.getLength() };
+    quill.insertEmbed(range.index, 'ctaButton', { pattern, text, url });
+    quill.insertText(range.index + 1, ' ', Quill.sources.USER);
+    quill.setSelection(range.index + 2, Quill.sources.SILENT);
+    showToast('ボタンを挿入しました ✓', 'success');
+  }
+}
+
+// ── HALF MARK BLOT ──────────────────────────────────────────
+// テキスト下半分だけに色が乗るマーカー用カスタムblot
+(function() {
+  const Inline = Quill.import('blots/inline');
+  class HalfMarkBlot extends Inline {
+    static create(color) {
+      const node = super.create();
+      node.setAttribute('data-hm', color);
+      // 下55%からグラデーション（上45%は透明）
+      node.style.background = `linear-gradient(transparent 45%, ${color}CC 45%)`;
+      node.style.color = 'inherit';
+      return node;
+    }
+    static formats(node) {
+      return node.getAttribute('data-hm') || null;
+    }
+  }
+  HalfMarkBlot.blotName = 'halfmark';
+  HalfMarkBlot.tagName = 'mark';
+  Quill.register(HalfMarkBlot);
+})();
+
+// Quill エディタ初期化
+const quill = new Quill('#quillEditor', {
+  theme: 'snow',
+  placeholder: '本文を入力...',
+  modules: {
+    toolbar: {
+      container: [
+        [{ header: [2, 3, false] }],
+        ['bold', 'italic', 'underline', 'strike'],
+        [
+          { color: [
+            '#E8E4DC','#FFFFFF','#CCCCCC','#999999','#666666','#333333',
+            '#C9A84C','#F5A623','#FFD700',
+            '#E06060','#D63031','#FF4757','#FF6B6B',
+            '#5DC080','#00B894','#4CAF50',
+            '#5B9BD5','#0984E3','#74B9FF',
+            '#BD10E0','#6C5CE7','#A29BFE',
+            '#FDA7DF','#FFB3BA',
+            ''
+          ]},
+          { background: ['#FFFF66','#90EE90','#FFB3BA','#B3D9FF','#FFD0A0','#E8D5FF',''] }
+        ],
+        [{ list: 'ordered' }, { list: 'bullet' }],
+        ['blockquote', 'link', 'image'],
+        ['btn1', 'btn2', 'btn3'],
+        ['pcbreak', 'spbreak'],
+        ['clean']
+      ],
+      handlers: {
+        image: imageHandler,
+        btn1: () => insertCtaButton(1),
+        btn2: () => insertCtaButton(2),
+        btn3: () => insertCtaButton(3),
+        pcbreak: () => insertBreak('pcbreak'),
+        spbreak: () => insertBreak('spbreak')
+      }
+    },
+    keyboard: {
+      bindings: {
+        shiftEnter: {
+          key: 13,
+          shiftKey: true,
+          handler: function(range, context) {
+            this.quill.insertEmbed(range.index, 'softbreak', true, 'user');
+            this.quill.setSelection(range.index + 1, Quill.sources.SILENT);
+            return false;
+          }
+        }
+      }
+    }
+  }
+});
+
+// Quillツールバーをモーダルヘッダー直下の固定スロットへ移動（スクロール対象外にする）
+const qlToolbarEl = document.querySelector('#editorDesignContainer .ql-toolbar');
+if (qlToolbarEl) {
+  document.getElementById('modalEditorToolbar').appendChild(qlToolbarEl);
+}
+
+// Googleドキュメント貼り付け時の空段落を除去
+quill.root.addEventListener('paste', function() {
+  setTimeout(function() {
+    quill.root.querySelectorAll('p').forEach(function(p) {
+      const text = p.textContent.replace(/ /g, '').trim();
+      if (text === '') p.remove();
+    });
+    quill.update(Quill.sources.SILENT);
+  }, 50);
+});
+
+// ── FLOATING TOOLBAR ──────────────────────────────────────────
+(function() {
+  const toolbar = document.getElementById('floatingToolbar');
+
+  // 文字色ドット
+  const ftColors = ['#C9A84C','#E06060','#5DC080','#5B9BD5','#BD10E0','#F5A623','#FF6B6B','#74B9FF'];
+  const ftColorRow = document.getElementById('ftColorRow');
+  ftColors.forEach(color => {
+    const dot = document.createElement('div');
+    dot.className = 'ft-color-dot';
+    dot.style.background = color;
+    dot.title = '文字色: ' + color;
+    dot.addEventListener('mousedown', e => { e.preventDefault(); quill.format('color', color); updateFtState(); });
+    ftColorRow.appendChild(dot);
+  });
+
+  // マーカードット（下半分グラデーションマーカー）
+  const ftMarks = [
+    { color: '#FFFF66', label: '黄' }, { color: '#90EE90', label: '緑' },
+    { color: '#FFB3BA', label: '赤' }, { color: '#B3D9FF', label: '青' },
+    { color: '#FFD0A0', label: '橙' }
+  ];
+  const ftMarkRow = document.getElementById('ftMarkRow');
+  ftMarks.forEach(m => {
+    const dot = document.createElement('div');
+    dot.className = 'ft-mark-dot';
+    // ドット自体も下半分グラデーションで見た目をプレビュー
+    dot.style.background = `linear-gradient(transparent 45%, ${m.color} 45%)`;
+    dot.style.border = '1px solid rgba(0,0,0,0.15)';
+    dot.title = 'マーカー: ' + m.label;
+    dot.addEventListener('mousedown', e => {
+      e.preventDefault();
+      const fmt = quill.getFormat();
+      quill.format('halfmark', fmt.halfmark === m.color ? false : m.color);
+      updateFtState();
+    });
+    ftMarkRow.appendChild(dot);
+  });
+
+  // ボタンアクション（mousedownでpreventDefaultして選択を維持）
+  [
+    ['ftBold', 'bold'],
+    ['ftItalic', 'italic'],
+    ['ftStrike', 'strike'],
+    ['ftUnderline', 'underline']
+  ].forEach(([id, fmt]) => {
+    document.getElementById(id).addEventListener('mousedown', e => {
+      e.preventDefault();
+      quill.format(fmt, !quill.getFormat()[fmt]);
+      updateFtState();
+    });
+  });
+
+  document.getElementById('ftReset').addEventListener('mousedown', e => {
+    e.preventDefault();
+    quill.format('bold', false);
+    quill.format('italic', false);
+    quill.format('strike', false);
+    quill.format('underline', false);
+    quill.format('color', '');
+    quill.format('background', '');
+    quill.format('halfmark', false);
+    updateFtState();
+  });
+
+  function updateFtState() {
+    const fmt = quill.getFormat();
+    document.getElementById('ftBold').classList.toggle('ft-active', !!fmt.bold);
+    document.getElementById('ftItalic').classList.toggle('ft-active', !!fmt.italic);
+    document.getElementById('ftStrike').classList.toggle('ft-active', !!fmt.strike);
+    document.getElementById('ftUnderline').classList.toggle('ft-active', !!fmt.underline);
+    // マーカードットにアクティブ枠
+    ftMarkRow.querySelectorAll('.ft-mark-dot').forEach((dot, i) => {
+      dot.style.outline = fmt.halfmark === ftMarks[i].color ? '2px solid #C9A84C' : 'none';
+    });
+  }
+
+  // 選択変更で表示/非表示
+  quill.on('selection-change', function(range) {
+    if (range && range.length > 0) {
+      const bounds = quill.getBounds(range.index, range.length);
+      const editorRect = quill.container.getBoundingClientRect();
+      toolbar.classList.add('visible');
+      const tw = toolbar.offsetWidth || 300;
+      let x = editorRect.left + bounds.left + bounds.width / 2 - tw / 2;
+      let y = editorRect.top + window.scrollY + bounds.top - 52;
+      // ページ内座標をfixedに変換
+      y = editorRect.top + bounds.top - 52;
+      x = Math.max(8, Math.min(x, window.innerWidth - tw - 8));
+      if (y < 8) y = editorRect.top + bounds.bottom + 8;
+      toolbar.style.left = x + 'px';
+      toolbar.style.top = Math.max(8, y) + 'px';
+      updateFtState();
+    } else {
+      toolbar.classList.remove('visible');
+    }
+  });
+})();
+
+// ── AUTHORS JS ──────────────────────────────────────────
+
+let allAuthors = [];
+
+async function loadAuthors() {
+  const auth = getAuthHeader();
+  if (!auth) return;
+  try {
+    const res = await apiFetch(`${API}?action=list_authors`);
+    if (res && res.ok) {
+      allAuthors = await res.json();
+      renderAuthorList(allAuthors);
+      updateAuthorSelect(allAuthors);
+    }
+  } catch (e) {}
+}
+
+function renderAuthorList(list) {
+  const el = document.getElementById('adminAuthorList');
+  if (!el) return;
+  if(list.length === 0) {
+    el.innerHTML = '<div class="empty-row">執筆者が登録されていません。</div>';
+    return;
+  }
+  el.innerHTML = list.map(a => `
+    <div class="table-row" style="grid-template-columns: 80px 1fr 100px;">
+      <div>${a.image ? `<img src="${a.image}" style="width:40px;height:40px;object-fit:cover;border-radius:50%">` : '-'}</div>
+      <div style="font-weight:500;">${a.name}</div>
+      <div style="text-align:right">
+        <button class="action-btn" onclick='editAuthor(${JSON.stringify(a).replace(/'/g, "&apos;")})'>✏️</button>
+        <button class="action-btn" onclick="deleteAuthor('${a.id}')" style="color:var(--red-dim);">🗑</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function updateAuthorSelect(list) {
+  const select = document.getElementById('fAuthor');
+  if(!select) return;
+  const currentVal = select.value;
+  let html = '<option value="">設定なし</option>';
+  list.forEach(a => {
+    html += `<option value="${a.id}">${a.name}</option>`;
+  });
+  select.innerHTML = html;
+  select.value = currentVal;
+}
+
+let editingAuthorId = null;
+
+function openAuthorModal() {
+  editingAuthorId = null;
+  document.getElementById('fAuthorName').value = '';
+  document.getElementById('fAuthorImage').value = '';
+  document.getElementById('authorModalTitle').textContent = '新規執筆者';
+  document.getElementById('authorModal').classList.add('open');
+}
+
+function editAuthor(a) {
+  editingAuthorId = a.id;
+  document.getElementById('fAuthorName').value = a.name;
+  document.getElementById('fAuthorImage').value = a.image;
+  document.getElementById('authorModalTitle').textContent = '執筆者編集';
+  document.getElementById('authorModal').classList.add('open');
+}
+
+function closeAuthorModal() {
+  document.getElementById('authorModal').classList.remove('open');
+  editingAuthorId = null;
+}
+
+async function saveAuthor() {
+  const name = document.getElementById('fAuthorName').value.trim();
+  const image = document.getElementById('fAuthorImage').value.trim();
+  if(!name) { showToast('名前を入力してください', 'error'); return; }
+  
+  const data = { id: editingAuthorId, name, image };
+  try {
+    const res = await apiFetch(`${API}?action=save_author`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    if(res && res.ok) {
+      showToast('執筆者を保存しました', 'success');
+      closeAuthorModal();
+      loadAuthors();
+    }
+  } catch(e) {
+    showToast('保存に失敗しました', 'error');
+  }
+}
+
+async function deleteAuthor(id) {
+  if(!confirm('本当に削除しますか？')) return;
+  try {
+    const res = await apiFetch(`${API}?action=delete_author&id=${id}`, { method: 'POST' });
+    if(res && res.ok) {
+      showToast('執筆者を削除しました', 'success');
+      loadAuthors();
+    }
+  } catch(e) {
+    showToast('削除に失敗しました', 'error');
+  }
+}
+
+// カラーピッカー同期
+document.getElementById('fSeriesColor').addEventListener('input', e => {
+  document.getElementById('fSeriesColorText').value = e.target.value;
+});
+document.getElementById('fSeriesColorText').addEventListener('input', e => {
+  if (/^#[0-9a-fA-F]{6}$/.test(e.target.value)) {
+    document.getElementById('fSeriesColor').value = e.target.value;
+  }
+});
+
+// showPage に series 対応を追加
+const _origShowPage = showPage;
+function showPage(name) {
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  if (event && event.target.classList.contains('nav-item')) event.target.classList.add('active');
+  document.querySelectorAll('.page-view').forEach(p => p.style.display = 'none');
+  const page = document.getElementById('page-' + name);
+  if (page) page.style.display = 'block';
+  const titles = { articles: '記事一覧', css: 'カスタムCSS', authors: '執筆者管理', series: '連載管理' };
+  document.getElementById('topbarTitle').textContent = titles[name] || '記事一覧';
+  if (name === 'css') loadCustomCSS();
+}
+
+// 保存済みの認証情報があればそのまま読み込み、なければログイン画面
+if (getAuthHeader()) {
+  loadAdminArticles();
+  loadAuthors();
+} else {
+  showLogin();
+}
+
+// 初期公開日を現在時刻にセット
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('fPublishedAt').value = localDatetimeValue(new Date());
+});
+</script>
+</body>
+</html>

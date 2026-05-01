@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>記事 | マネーヒーローズ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./custom.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blue: #0C6FD4;
+  --blue-dark: #0955A8;
+  --blue-light: #EBF3FC;
+  --white: #fff;
+  --text: #111;
+  --text-mid: #555;
+  --text-light: #999;
+  --border: #e5e5e5;
+  --sans: 'Noto Sans JP', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: #fff;
+  color: var(--text);
+  font-family: var(--sans);
+  line-height: 1.9;
+  font-size: 16px;
+}
+
+/* ── PROGRESS BAR ── */
+.read-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  background: var(--blue);
+  z-index: 999;
+  transition: width 0.1s;
+  width: 0%;
+}
+
+/* ── HEADER ── */
+.site-header {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+.site-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+}
+.site-logo img { height: 30px; width: auto; }
+.back-link {
+  font-size: 0.85rem;
+  color: var(--text-mid);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: color 0.2s;
+  font-weight: 500;
+}
+.back-link:hover { color: var(--text); }
+
+/* ── ARTICLE HEADER ── */
+.article-header {
+  background: #fff;
+  padding: 3rem 2rem 2.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.article-header-inner {
+  max-width: 720px;
+  margin: 0 auto;
+}
+.article-meta-top {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1.2rem;
+  flex-wrap: wrap;
+}
+.article-category {
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--blue);
+  font-weight: 700;
+  background: var(--blue-light);
+  padding: 0.2rem 0.7rem;
+  border-radius: 4px;
+}
+.article-date {
+  font-size: 0.82rem;
+  color: var(--text-light);
+}
+.article-title {
+  font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.5;
+  margin-bottom: 1rem;
+  white-space: pre-wrap;
+}
+.article-excerpt {
+  font-size: 0.95rem;
+  color: var(--text-mid);
+  line-height: 1.8;
+  max-width: 540px;
+}
+.article-author {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 1.8rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--border);
+}
+.article-author img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.article-author-name {
+  font-size: 0.88rem;
+  color: var(--text);
+  font-weight: 500;
+}
+.article-author-title {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  margin-top: 0.1rem;
+}
+
+/* ── ARTICLE BODY ── */
+.article-container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 3rem 2rem 5rem;
+}
+.cover-image {
+  width: 100%;
+  border-radius: 6px;
+  margin-bottom: 2.5rem;
+  display: block;
+}
+.article-body {
+  font-size: 1rem;
+  line-height: 1.9;
+  color: var(--text);
+}
+.article-body h1, .article-body h2, .article-body h3, .article-body h4 {
+  font-weight: 700;
+  line-height: 1.5;
+  margin-top: 2.5rem;
+  margin-bottom: 0.8rem;
+  color: var(--text);
+}
+.article-body h2 {
+  font-size: 1.2rem;
+  padding: 0.6rem 1rem;
+  background: var(--blue-light);
+  border-left: 4px solid var(--blue);
+  border-radius: 0 4px 4px 0;
+  margin-top: 2.8rem;
+}
+.article-body h3 {
+  font-size: 1.05rem;
+  color: var(--blue-dark);
+}
+.article-body p { margin-bottom: 1.4rem; }
+.article-body p:has(> br:not(.soft-break):not(.pc-break):not(.sp-break):only-child) { display: none; }
+@media (max-width: 600px) { .article-body br.pc-break { display: none; } }
+@media (min-width: 601px) { .article-body br.sp-break { display: none; } }
+.article-body ul, .article-body ol {
+  margin: 1rem 0 1.5rem 1.5rem;
+}
+.article-body li {
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+}
+.article-body strong { font-weight: 700; color: var(--text); }
+.article-body em { font-style: italic; color: var(--text-mid); }
+.article-body a { color: var(--blue); text-decoration: underline; }
+.article-body blockquote {
+  border-left: 4px solid var(--blue);
+  padding: 0.8rem 1.2rem;
+  margin: 1.5rem 0;
+  background: var(--blue-light);
+  border-radius: 0 6px 6px 0;
+  color: var(--text-mid);
+}
+.article-body img {
+  max-width: 100%;
+  border-radius: 6px;
+  margin: 1.5rem 0;
+}
+.article-body hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 3rem 0;
+}
+/* ブラウザデフォルトのmark背景を無効化（半マーカーのインラインstyleを優先） */
+.article-body mark[data-hm] { color: inherit; }
+
+/* ── SERIES NAV ── */
+.series-nav {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 2rem 0;
+}
+.series-nav-box {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+.series-nav-header {
+  padding: 0.85rem 1.4rem;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.series-nav-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  opacity: 0.75;
+  text-transform: uppercase;
+}
+.series-nav-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+.series-nav-progress {
+  font-size: 0.75rem;
+  opacity: 0.65;
+  white-space: nowrap;
+}
+.series-nav-list {
+  display: flex;
+  flex-direction: column;
+}
+.series-nav-ep {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1.4rem;
+  border-top: 1px solid var(--border);
+  text-decoration: none;
+  color: inherit;
+  transition: background 0.15s;
+}
+.series-nav-ep:hover { background: #f8f8f8; }
+.series-nav-ep.current {
+  background: var(--blue-light);
+  pointer-events: none;
+}
+.series-nav-ep.not-published {
+  opacity: 0.4;
+  pointer-events: none;
+  cursor: default;
+}
+.ep-num-badge {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--blue-light);
+  color: var(--blue);
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.series-nav-ep.current .ep-num-badge {
+  background: var(--blue);
+  color: #fff;
+}
+.ep-info { flex: 1; min-width: 0; }
+.ep-label { font-size: 0.68rem; color: var(--text-light); margin-bottom: 0.1rem; }
+.ep-name {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.series-nav-ep.current .ep-name { color: var(--blue-dark); font-weight: 700; }
+
+/* ── SERIES PAGER ── */
+.series-pager {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+.pager-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.2rem;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--text-mid);
+  font-size: 0.82rem;
+  font-weight: 500;
+  transition: all 0.15s;
+}
+.pager-btn:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-light); }
+.pager-btn.next { justify-content: flex-end; text-align: right; }
+.pager-btn-label { font-size: 0.68rem; color: var(--text-light); display: block; margin-bottom: 0.1rem; }
+.pager-btn-title {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 180px;
+}
+
+/* ── SERIES RECAP ── */
+.series-recap {
+  background: #f8f8f8;
+  border-left: 3px solid var(--blue);
+  padding: 1.2rem 1.5rem;
+  margin-bottom: 2rem;
+}
+.series-recap-series { font-size: 0.75rem; font-weight: 700; color: var(--blue); margin-bottom: 0.45rem; }
+.series-recap-label { font-size: 0.92rem; font-weight: 700; color: var(--text); margin-bottom: 0.75rem; }
+.series-recap-list { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
+.series-recap-list li a {
+  font-size: 0.85rem; color: var(--blue); text-decoration: none;
+  display: flex; gap: 0.35rem; align-items: baseline; line-height: 1.6;
+}
+.series-recap-list li a::before { content: '›'; flex-shrink: 0; }
+.series-recap-list li a:hover { text-decoration: underline; }
+
+/* ── BOTTOM NAV ── */
+.bottom-nav {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 2rem 4rem;
+}
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  color: var(--text-mid);
+  text-decoration: none;
+  border: 1px solid var(--border);
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  transition: all 0.15s;
+  font-weight: 500;
+  background: #fff;
+}
+.back-btn:hover {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+/* ── FOOTER ── */
+.site-footer {
+  background: #111;
+  color: rgba(255,255,255,0.4);
+  text-align: center;
+  padding: 2rem;
+  font-size: 0.8rem;
+}
+.site-footer strong {
+  color: rgba(255,255,255,0.75);
+  font-weight: 700;
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.88rem;
+}
+
+/* ── LOADING / ERROR ── */
+.loading-state {
+  text-align: center;
+  padding: 6rem 2rem;
+  color: var(--text-light);
+  font-size: 0.95rem;
+}
+.error-state {
+  text-align: center;
+  padding: 6rem 2rem;
+  color: var(--text-light);
+}
+.error-state h2 { margin-bottom: 0.5rem; font-size: 1.2rem; color: var(--text); }
+.error-state p { font-size: 0.9rem; }
+.error-state a { color: var(--blue); text-decoration: none; display: inline-block; margin-top: 1.5rem; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .header-inner { padding: 0 1rem; height: 48px; }
+  .site-logo img { height: 26px; }
+  .article-header { padding: 2rem 1.2rem 1.8rem; }
+  .article-title { font-size: clamp(1.3rem, 6vw, 1.8rem); }
+  .article-container { padding: 1.5rem 1.2rem 3rem; }
+  .article-body { font-size: 0.9rem; }
+  .article-body h2 { font-size: 1rem; }
+  .bottom-nav { padding: 0 1.2rem 3rem; }
+  .site-footer { padding: 1.5rem 1rem; }
+  .series-nav { padding: 0 1.2rem 0; }
+  .series-nav-box { margin-bottom: 1.2rem; }
+  .series-nav-header { padding: 0.75rem 1rem; }
+  .series-nav-title { font-size: 0.88rem; }
+  .series-nav-ep { padding: 0.65rem 1rem; gap: 0.75rem; }
+  .series-pager { flex-direction: column; }
+  .pager-btn { justify-content: flex-start; }
+  .pager-btn.next { justify-content: flex-start; text-align: left; }
+  .pager-btn-title { max-width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<div class="read-progress" id="readProgress"></div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="site-logo">
+      <img src="../assets/logo/logo.png" alt="マネーヒーローズ">
+    </a>
+    <a href="index.html" class="back-link">← 記事一覧に戻る</a>
+  </div>
+</header>
+
+<div id="articleContent">
+  <div class="loading-state">読み込み中...</div>
+</div>
+
+<footer class="site-footer">
+  <strong>マネーヒーローズ</strong>
+  &copy; 2026 MoneyHeroes. All rights reserved.
+</footer>
+
+<script>
+const params = new URLSearchParams(location.search);
+const articleId = params.get('id');
+const articleSlug = params.get('slug');
+
+function formatDate(iso) {
+  const d = new Date(iso);
+  return `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`;
+}
+
+async function loadArticle() {
+  if (!articleId && !articleSlug) { renderError(); return; }
+  try {
+    const query = articleSlug ? `slug=${articleSlug}` : `id=${articleId}`;
+    const res = await fetch(`../api/articles.php?action=get&${query}`);
+    if (!res.ok) throw new Error('Not found');
+    const article = await res.json();
+    fetch(`../api/articles.php?action=view&${query}`, { method: 'POST' }).catch(() => {});
+    document.title = `${article.title} | マネーヒーローズ`;
+
+    let seriesData = null;
+    let seriesArticles = [];
+    if (article.seriesId) {
+      try {
+        const [sRes, saRes] = await Promise.all([
+          fetch(`../api/articles.php?action=series_list`),
+          fetch(`../api/articles.php?action=series_articles&id=${article.seriesId}`)
+        ]);
+        const allSeries = await sRes.json();
+        seriesData = allSeries.find(s => s.id === article.seriesId) || null;
+        seriesArticles = await saRes.json();
+      } catch(e) {}
+    }
+
+    renderArticle(article, seriesData, seriesArticles);
+  } catch (e) {
+    renderError();
+  }
+}
+
+function renderArticle(article, seriesData, seriesArticles) {
+  const el = document.getElementById('articleContent');
+  const authorHtml = article.author ? `
+    <div class="article-author">
+      <img src="../assets/logo/makoto.png" alt="${article.author.name}">
+      <div>
+        <div class="article-author-name">${article.author.name}</div>
+        <div class="article-author-title">元金融関連会社リサーチャー／マネーヒーローズ編集長</div>
+      </div>
+    </div>` : '';
+
+  // 連載バッジ（ヘッダー内）
+  const seriesBadgeHtml = (seriesData && article.seriesOrder)
+    ? `<span class="article-category" style="background:rgba(255,255,255,0.2)">${seriesData.title} 第${article.seriesOrder}回</span>`
+    : (article.category ? `<span class="article-category">${article.category}</span>` : '');
+
+  // 連載ナビゲーションボックス
+  let seriesNavHtml = '';
+  if (seriesData && seriesArticles.length > 0) {
+    const color = seriesData.color || '#0C6FD4';
+    const darkenColor = (hex) => {
+      const r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
+      return `rgb(${Math.max(0,r-30)},${Math.max(0,g-30)},${Math.max(0,b-30)})`;
+    };
+
+    const epList = Array.from({ length: seriesData.totalCount }, (_, i) => {
+      const ep = seriesArticles.find(a => Number(a.seriesOrder) === i + 1);
+      const isCurrent = ep && ep.id === article.id;
+      if (ep) {
+        const link = ep.slug ? `../gen/${ep.slug}` : `../article.html?id=${ep.id}`;
+        return `<a class="series-nav-ep${isCurrent ? ' current' : ''}" href="${isCurrent ? '#' : link}">
+          <div class="ep-num-badge">${i+1}</div>
+          <div class="ep-info">
+            <div class="ep-label">第${i+1}回</div>
+            <div class="ep-name">${ep.title}</div>
+          </div>
+          ${isCurrent ? '<span style="font-size:0.72rem;color:var(--blue);font-weight:700;white-space:nowrap;">読中</span>' : '→'}
+        </a>`;
+      } else {
+        return `<div class="series-nav-ep not-published">
+          <div class="ep-num-badge">${i+1}</div>
+          <div class="ep-info">
+            <div class="ep-label">第${i+1}回</div>
+            <div class="ep-name">近日公開</div>
+          </div>
+        </div>`;
+      }
+    }).join('');
+
+    // 前回・次回リンク
+    const order = Number(article.seriesOrder) || 0;
+    const prevEp = seriesArticles.find(a => Number(a.seriesOrder) === order - 1);
+    const nextEp = seriesArticles.find(a => Number(a.seriesOrder) === order + 1);
+    const pagerHtml = (prevEp || nextEp) ? `
+      <div class="series-pager">
+        ${prevEp
+          ? `<a class="pager-btn" href="${prevEp.slug ? `../gen/${prevEp.slug}` : `../article.html?id=${prevEp.id}`}">
+              <span>←</span>
+              <span><span class="pager-btn-label">前回（第${order-1}回）</span><span class="pager-btn-title">${prevEp.title}</span></span>
+            </a>`
+          : '<div style="flex:1"></div>'}
+        ${nextEp
+          ? `<a class="pager-btn next" href="${nextEp.slug ? `../gen/${nextEp.slug}` : `../article.html?id=${nextEp.id}`}">
+              <span><span class="pager-btn-label">次回（第${order+1}回）</span><span class="pager-btn-title">${nextEp.title}</span></span>
+              <span>→</span>
+            </a>`
+          : '<div style="flex:1"></div>'}
+      </div>` : '';
+
+    seriesNavHtml = `
+      <div class="series-nav">
+        ${pagerHtml}
+        <div class="series-nav-box">
+          <div class="series-nav-header" style="background:${color}">
+            <div>
+              <div class="series-nav-label">特別連載</div>
+              <div class="series-nav-title">${seriesData.title}</div>
+            </div>
+            <div class="series-nav-progress">全${seriesData.totalCount}回</div>
+          </div>
+          <div class="series-nav-list">${epList}</div>
+        </div>
+      </div>`;
+  }
+
+  // 過去記事リセクション（現在回より前の記事のみ）
+  let recapHtml = '';
+  if (seriesData && seriesArticles.length > 0) {
+    const currentOrder = Number(article.seriesOrder) || 0;
+    const past = seriesArticles
+      .filter(a => Number(a.seriesOrder) < currentOrder)
+      .sort((a, b) => Number(a.seriesOrder) - Number(b.seriesOrder));
+    if (past.length > 0) {
+      const items = past.map(a => {
+        const link = a.slug ? `../gen/${a.slug}` : `../article.html?id=${a.id}`;
+        return `<li><a href="${link}">${a.title}</a></li>`;
+      }).join('');
+      recapHtml = `<div class="series-recap">
+        <div class="series-recap-series">${seriesData.title}（全${seriesData.totalCount}回）</div>
+        <div class="series-recap-label">これまでの記事はこちら！</div>
+        <ul class="series-recap-list">${items}</ul>
+      </div>`;
+    }
+  }
+
+  el.innerHTML = `
+    <div class="article-header">
+      <div class="article-header-inner">
+        <div class="article-meta-top">
+          ${seriesBadgeHtml}
+          <span class="article-date">${formatDate(article.publishedAt)}</span>
+        </div>
+        <h1 class="article-title">${article.title}</h1>
+        ${article.excerpt ? `<p class="article-excerpt">${article.excerpt}</p>` : ''}
+        ${authorHtml}
+      </div>
+    </div>
+
+    ${seriesNavHtml}
+
+    <div class="article-container">
+      ${article.coverImage ? `<img class="cover-image" src="${article.coverImage}" alt="${article.title}">` : ''}
+      ${recapHtml}
+      <div class="article-body">${article.body}</div>
+    </div>
+
+    ${seriesNavHtml ? seriesNavHtml.replace('class="series-nav"', 'class="series-nav" style="padding-top:0"') : ''}
+
+    <div class="bottom-nav">
+      <a class="back-btn" href="index.html">← バックナンバー一覧に戻る</a>
+    </div>
+  `;
+}
+
+function renderError() {
+  document.getElementById('articleContent').innerHTML = `
+    <div class="error-state">
+      <h2>記事が見つかりませんでした</h2>
+      <p>URLが正しいか確認してください。</p>
+      <a href="index.html">← バックナンバー一覧に戻る</a>
+    </div>`;
+}
+
+window.addEventListener('scroll', () => {
+  const el = document.documentElement;
+  const pct = el.scrollHeight - el.clientHeight > 0
+    ? (el.scrollTop / (el.scrollHeight - el.clientHeight)) * 100 : 0;
+  document.getElementById('readProgress').style.width = pct + '%';
+});
+
+loadArticle();
+</script>
+</body>
+</html>
